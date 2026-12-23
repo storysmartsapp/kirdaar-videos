@@ -1,0 +1,784 @@
+{
+ "n": 1,
+ "topic": "sharing something small",
+ "title": {
+  "en": "Ayaan and the Tiny Red Car",
+  "hi": "अयान और छोटी लाल कार",
+  "ur": "ایان اور چھوٹی لال کار",
+  "ar": "أيان والسيارة الحمراء الصغيرة"
+ },
+ "lesson": {
+  "en": "Sharing turns a tiny toy into a big game.",
+  "hi": "चीज़ें बांटने से खेल और भी बड़ा और मज़ेदार हो जाता है।",
+  "ur": "چیزیں بانٹنے سے چھوٹا کھیل بھی بڑا مزہ بن جاتا ہے۔",
+  "ar": "المشاركة تحول اللعبة الصغيرة إلى متعة كبيرة."
+ },
+ "cast": {
+  "ayaan": {
+   "kind": "boy",
+   "top": "#E8622B"
+  },
+  "zayd": {
+   "kind": "boy",
+   "top": "#2E7D32"
+  },
+  "ammi": {
+   "kind": "mother",
+   "top": "#8E24AA"
+  }
+ },
+ "lines": [
+  {
+   "place": "kitchen",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "look surprised",
+    "ammi": "stand happy"
+   },
+   "prop": [
+    "cup@ammi"
+   ],
+   "en": "What was hidden inside the blue kitchen cup?",
+   "hi": "रसोई के नीले कप के अंदर क्या छिपा था?",
+   "ur": "کچن کے نیلے کپ کے اندر کیا چھپا تھا؟",
+   "ar": "ما الذي كان مخبأ داخل كوب المطبخ الأزرق؟"
+  },
+  {
+   "place": "kitchen",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "jump happy",
+    "ammi": "hold happy"
+   },
+   "prop": [
+    "car@ammi"
+   ],
+   "en": "A little red car! It fit right in Ayaan's hand.",
+   "hi": "एक छोटी सी लाल कार! यह अयान की हथेली में पूरी आ गई।",
+   "ur": "ایک چھوٹی سی لال کار!",
+   "ar": "سيارة حمراء صغيرة! كانت بحجم كف أيان تماما."
+  },
+  {
+   "place": "kitchen",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "hold happy",
+    "ammi": "stand happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "For me? Thank you, Ammi! I will zoom it all day!",
+   "hi": "मेरे लिए? शुक्रिया अम्मी! मैं इससे सारा दिन खेलूँगा!",
+   "ur": "میرے لیے؟ شکریہ امی! میں سارا دن اس سے کھیلوں گا!",
+   "ar": "لي؟ شكرا لك يا أمي! سأسابق بها طوال اليوم."
+  },
+  {
+   "place": "kitchen",
+   "time": "day",
+   "who": "ammi",
+   "on": {
+    "ayaan": "stand happy",
+    "ammi": "point calm"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "It is tiny, Ayaan. Keep it safe in your pocket.",
+   "hi": "यह बहुत छोटी है अयान। इसे संभाल कर अपनी जेब में रखना।",
+   "ur": "یہ بہت چھوٹی ہے ایان۔ اسے اپنی جیب میں سنبھال کر رکھو۔",
+   "ar": "إنها صغيرة يا أيان، حافظ عليها في جيبك."
+  },
+  {
+   "place": "kitchen",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "dance happy",
+    "ammi": "stand happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Zoom, zoom! The tiny wheels spin so fast!",
+   "hi": "ज़ूम, ज़ूम! इसके छोटे पहिए कितनी तेज़ी से घूम रहे हैं!",
+   "ur": "زوں، زوں! چھوٹے پہیے کتنی تیزی سے گھوم رہے ہیں!",
+   "ar": "زووم، زووم! العجلات الصغيرة تدور بسرعة كبيرة."
+  },
+  {
+   "place": "kitchen",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "stand happy",
+    "zayd": "run happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Little brother Zayd ran into the kitchen.",
+   "hi": "छोटा भाई ज़ैद दौड़कर रसोई में आ गया।",
+   "ur": "چھوٹا بھائی زید دوڑتا ہوا کچن میں آگیا۔",
+   "ar": "دخل الصغير زيد إلى المطبخ راكضا."
+  },
+  {
+   "place": "kitchen",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "ayaan": "hold surprised",
+    "zayd": "point happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "A red car! Can I zoom it too, Ayaan?",
+   "hi": "एक लाल कार! क्या मैं भी इसे चला सकता हूँ, अयान?",
+   "ur": "ایک لال کار! کیا میں بھی اس سے کھیل سکتا ہوں، ایان؟",
+   "ar": "سيارة حمراء! هل يمكنني قيادتها أيضا يا أيان؟"
+  },
+  {
+   "place": "kitchen",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "think sad",
+    "zayd": "stand calm"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Ayaan looked at his tiny car. His hands covered it completely.",
+   "hi": "अयान ने अपनी छोटी कार को देखा। उसके हाथों ने उसे पूरी तरह ढक लिया।",
+   "ur": "ایان نے اپنی چھوٹی کار کو دیکھا۔ اس کے ہاتھوں نے اسے پوری طرح چھپا لیا۔",
+   "ar": "نظر أيان إلى سيارته الصغيرة وغطاها بيديه تماما."
+  },
+  {
+   "place": "livingroom",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "stand sad",
+    "zayd": "look sad"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "It is too small, Zayd. There is only room for my fingers!",
+   "hi": "यह बहुत छोटी है, ज़ैद। इस पर सिर्फ मेरी उँगलियों की जगह है!",
+   "ur": "یہ بہت چھوٹی ہے، زید۔ یہاں صرف میری انگلیوں کے لیے جگہ ہے!",
+   "ar": "إنها أصغر من أن تلعب بها يا زيد، ولا توجد مساحة إلا لأصابعي."
+  },
+  {
+   "place": "livingroom",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "ayaan": "think calm",
+    "zayd": "stand sad"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Please? Just one tiny turn on the rug?",
+   "hi": "प्लीज़? कालीन पर बस एक छोटा सा चक्कर लगाने दो?",
+   "ur": "پلیز؟ بس ایک بار قالین پر چلانے دو؟",
+   "ar": "من فضلك؟ دورة صغيرة واحدة فقط على السجادة؟"
+  },
+  {
+   "place": "livingroom",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "hold calm",
+    "zayd": "look happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Ayaan wanted to be kind. He held out the little car.",
+   "hi": "अयान अच्छा बनना चाहता था। उसने छोटी सी कार आगे बढ़ा दी।",
+   "ur": "ایان اچھا بھائی بننا چاہتا تھا۔ اس نے چھوٹی کار آگے بڑھا دی۔",
+   "ar": "أراد أيان أن يكون طيبا فمد يده بالسيارة الصغيرة."
+  },
+  {
+   "place": "livingroom",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point happy",
+    "zayd": "clap happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Okay! We will both drive it at the very same time!",
+   "hi": "ठीक है! हम दोनों इसे बिल्कुल एक साथ चलाएंगे!",
+   "ur": "ٹھیک ہے! ہم دونوں ایک ہی وقت میں اسے چلائیں گے!",
+   "ar": "حسنا! سنقودها معا في نفس الوقت تماما!"
+  },
+  {
+   "place": "livingroom",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "ayaan": "stand happy",
+    "zayd": "jump happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Yes! Team drivers! Ready, set, go!",
+   "hi": "हाँ! हम दोनों ड्राइवर हैं! तैयार, शुरू, चलो!",
+   "ur": "ہاں! ٹیم ڈرائیورز! تیار، ہوشیار، چلو!",
+   "ar": "نعم! فريق السائقين! جاهز، استعد، انطلق!"
+  },
+  {
+   "place": "livingroom",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "sit calm",
+    "zayd": "sit calm"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "Both boys squeezed their fingers onto the tiny car.",
+   "hi": "दोनों भाइयों ने अपनी उँगलियाँ उस छोटी सी कार पर सटा दीं।",
+   "ur": "دونوں بچوں نے اپنی انگلیاں اس چھوٹی کار پر رکھ لیں۔",
+   "ar": "وضع الولدان أصابعهما معا على السيارة الصغيرة."
+  },
+  {
+   "place": "livingroom",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "sit angry",
+    "zayd": "sit angry"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "Turn left, Zayd! You are pushing too hard!",
+   "hi": "बाएँ मुड़ो, ज़ैद! तुम बहुत ज़ोर से धक्का दे रहे हो!",
+   "ur": "بائیں طرف موڑو، زید! تم بہت زور سے دھکا دے رہے ہو!",
+   "ar": "انعطف لليسار يا زيد! أنت تدفع بقوة شديدة!"
+  },
+  {
+   "place": "livingroom",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "ayaan": "sit surprised",
+    "zayd": "sit angry"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "No, turn right! My fingers are squished!",
+   "hi": "नहीं, दाएँ मुड़ो! मेरी उँगलियाँ दब रही हैं!",
+   "ur": "نہیں، دائیں طرف! میری انگلیاں دب رہی ہیں!",
+   "ar": "لا، انعطف لليمين! أصابعي محشورة!"
+  },
+  {
+   "place": "livingroom",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "fall surprised",
+    "zayd": "fall surprised"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "Bump! Their elbows hit, and both boys fell backward onto the rug.",
+   "hi": "धम्म! दोनों की कोहनियाँ टकराईं और दोनों बच्चे कालीन पर पीछे की तरफ गिर गए।",
+   "ur": "دھم! ان کی کہنیاں ٹکرا گئیں اور دونوں بچے پیچھے قالین پر گر پڑے۔",
+   "ar": "طاخ! اصطدم مرفقاهما، وسقط الولدان إلى الخلف على السجادة."
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ammi": "walk calm",
+    "ayaan": "stand sad",
+    "zayd": "stand sad"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Ammi stepped outside into the warm sunny garden.",
+   "hi": "अम्मी धूप वाले सुंदर बगीचे में बाहर आ गईं।",
+   "ur": "امی باہر دھوپ والے باغ میں آئیں۔",
+   "ar": "خرجت أمي إلى الحديقة المشمسة الدافئة."
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "ammi",
+   "on": {
+    "ammi": "point calm",
+    "ayaan": "look sad",
+    "zayd": "look sad"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Four hands cannot fit on one tiny car, boys.",
+   "hi": "बच्चों, एक छोटी सी कार पर चारों हाथ एक साथ नहीं आ सकते।",
+   "ur": "چار ہاتھ ایک چھوٹی کار پر نہیں سما سکتے، بچو!",
+   "ar": "لا تتسع سيارة صغيرة واحدة لأربع أيادٍ يا صغار."
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "hold sad",
+    "zayd": "look sad"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "See, Zayd? It really is too small to share.",
+   "hi": "देखा, ज़ैद? यह सच में बाँटने के लिए बहुत छोटी है।",
+   "ur": "دیکھا، زید؟ یہ واقعی بانٹنے کے لیے بہت چھوٹی ہے۔",
+   "ar": "أرأيت يا زيد؟ إنها أصغر من أن نتشاركها."
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "stand calm",
+    "zayd": "sit sad"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Zayd looked at the green grass and sighed.",
+   "hi": "ज़ैद ने हरी घास की तरफ़ देखा और एक लंबी साँस ली।",
+   "ur": "زید نے ہری گھاس کو دیکھا اور لمبی سانس لی۔",
+   "ar": "نظر زيد إلى العشب الأخضر وتنهد."
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "jump happy",
+    "zayd": "look surprised"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Wait! I have another idea! A better one!",
+   "hi": "रुको! मेरे पास एक और तरकीब है! इससे भी अच्छी!",
+   "ur": "رکو! میرے پاس ایک اور ترکیب ہے! اس سے بھی بہتر!",
+   "ar": "انتظر! عندي فكرة أخرى أفضل!"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point happy",
+    "zayd": "stand happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "I will do all the steering, and you make the engine sound!",
+   "hi": "मैं कार चलाऊँगा, और तुम गाड़ी की आवाज़ निकालना!",
+   "ur": "میں کار چلاؤں گا، اور تم انجن کی آواز نکالنا!",
+   "ar": "سأقود أنا، وأنت تصدر صوت المحرك!"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "ayaan": "hold happy",
+    "zayd": "clap happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "I know loud car sounds! Watch me!",
+   "hi": "मुझे ज़ोरदार कार की आवाज़ें निकालनी आती हैं! मुझे देखो!",
+   "ur": "مجھے زور دار کار کی آوازیں آتی ہیں! مجھے دیکھو!",
+   "ar": "أنا أعرف أصوات السيارات العالية، انظر إلي!"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "run happy",
+    "zayd": "walk happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Ayaan zoomed the car across the stone path.",
+   "hi": "अयान ने कार को पत्थर वाले रास्ते पर आगे बढ़ाया।",
+   "ur": "ایان نے کار کو پتھر کے راستے پر دوڑایا۔",
+   "ar": "دحرج أيان السيارة مسرعة عبر الممر الحجري."
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "ayaan": "look surprised",
+    "zayd": "jump happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "HONK HONK! QUACK QUACK! BEEP BEEP MOOOO!",
+   "hi": "पों-पों! क्वैक-क्वैक! बीप-बीप! मू-ऊ-ऊ!",
+   "ur": "پوں پوں! قیں قیں! بیپ بیپ! موووو!",
+   "ar": "طوط طوط! واق واق! بيب بيب مووو!"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "stand happy",
+    "zayd": "dance happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Quack? Cars do not quack like ducks, Zayd!",
+   "hi": "क्वैक? कारें बत्तख की तरह क्वैक थोड़ी करती हैं, ज़ैद!",
+   "ur": "قیں قیں؟ کاریں بطخ کی طرح قیں قیں نہیں کرتیں، زید!",
+   "ar": "واق؟ السيارات لا تصيح كالبط يا زيد!"
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ammi": "walk calm",
+    "ayaan": "walk happy",
+    "zayd": "run happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "They followed Ammi into the big grassy park.",
+   "hi": "वे अम्मी के पीछे-पीछे बड़े और हरे-भरे पार्क में आ गए।",
+   "ur": "وہ امی کے پیچھے بڑے ہرے بھرے پارک میں گئے۔",
+   "ar": "تبعا أمي إلى الحديقة العشبية الكبيرة."
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "ayaan": "look surprised",
+    "zayd": "jump happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "QUACK CHIRP ROAR! The duck-car is coming!",
+   "hi": "क्वैक! चीं-चीं! दहाड़! बत्तख-कार आ रही है!",
+   "ur": "قیں قیں! چوں چوں! دھاڑ! بطخ والی کار آ رہی ہے!",
+   "ar": "واق! صوصو! غرااار! سيارة البط قادمة!"
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "clap happy",
+    "zayd": "stand happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Ayaan laughed so hard his knees shook!",
+   "hi": "अयान इतनी ज़ोर से हँसा कि उसके घुटने हिलने लगे!",
+   "ur": "ایان اتنی زور سے ہنسا کہ اس کے گھٹنے ہلنے لگے۔",
+   "ar": "ضحك أيان بقوة حتى اهتزت ركبتاه."
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "look surprised",
+    "zayd": "look surprised"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "Oops! The tiny car slipped from his giggling fingers!",
+   "hi": "ओह! हँसते-हँसते छोटी कार अयान के हाथ से फिसल गई!",
+   "ur": "اوہو! ہنستے ہنستے چھوٹی کار اس کی انگلیوں سے پھسل گئی!",
+   "ar": "أوه! انزلقت السيارة الصغيرة من بين أصابعه المرتعشة من الضحك!"
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ammi": "stand surprised",
+    "ayaan": "point surprised",
+    "zayd": "look surprised"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "It rolled right between Ammi's yellow shoes and stopped.",
+   "hi": "यह सीधे अम्मी के पीले जूतों के बीच जाकर रुक गई।",
+   "ur": "یہ سیدھا امی کے پیلے جوتوں کے درمیان جا کر رک گئی۔",
+   "ar": "تدحرجت مباشرة بين فردتي حذاء أمي الأصفر وتوقفت."
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ammi": "hold happy",
+    "ayaan": "stand calm",
+    "zayd": "stand calm"
+   },
+   "prop": [
+    "car@ammi"
+   ],
+   "en": "Ammi smiled and picked up the little car.",
+   "hi": "अम्मी मुस्कुराईं और उन्होंने छोटी कार को उठा लिया।",
+   "ur": "امی مسکرائیں اور چھوٹی کار اٹھا لی۔",
+   "ar": "ابتسمت أمي والتقطت السيارة الصغيرة."
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "ammi",
+   "on": {
+    "ammi": "point calm",
+    "ayaan": "think surprised",
+    "zayd": "think calm"
+   },
+   "prop": [
+    "car@ammi"
+   ],
+   "en": "Can two drivers work together without touching the wheels?",
+   "hi": "क्या दोनों ड्राइवर बिना पहियों को छुए मिलकर काम कर सकते हैं?",
+   "ur": "کیا دو ڈرائیور پہیوں کو چھوئے بغیر اکٹھے کھیل سکتے ہیں؟",
+   "ar": "هل يستطيع سائقان أن يتعاونا دون لمس العجلات؟"
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "jump happy",
+    "zayd": "look surprised"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Ayaan thought hard. Then his eyes lit up.",
+   "hi": "अयान ने गहराई से सोचा। फिर उसकी आँखें चमक उठीं।",
+   "ur": "ایان نے خوب سوچا۔ پھر اس کی آنکھیں چمک اٹھیں۔",
+   "ar": "فكر أيان جيدا ثم لمعت عيناه."
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point happy",
+    "zayd": "stand happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Zayd! Make a bridge with your arms! A tunnel!",
+   "hi": "ज़ैद! अपनी बाहों से एक पुल बनाओ! एक सुरंग!",
+   "ur": "زید! اپنے بازوؤں سے ایک پل بناؤ! ایک سرنگ!",
+   "ar": "يا زيد! اصنع جسرا بذراعيك، نفقا!"
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "stand happy",
+    "zayd": "sit happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Zayd knelt down and made a round arch with his hands.",
+   "hi": "ज़ैद घुटनों के बल बैठा और अपने हाथों से एक गोल पुल बना लिया।",
+   "ur": "زید گھٹنوں کے بل بیٹھ گیا اور اپنے ہاتھوں سے ایک گول محراب بنا دی۔",
+   "ar": "جثا زيد على ركبتيه وصنع قوسا مستديرا بيديه."
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "run happy",
+    "zayd": "sit surprised"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Whoosh! Ayaan zoomed the car straight through the tunnel!",
+   "hi": "हूश! अयान ने कार को सीधे सुरंग के पार भगाया!",
+   "ur": "شُوں! ایان نے کار کو سیدھا سرنگ کے اندر دوڑا دیا!",
+   "ar": "فووووش! انطلق أيان بالسيارة مباشرة عبر النفق!"
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "sit happy",
+    "zayd": "hold happy"
+   },
+   "prop": [
+    "car@zayd"
+   ],
+   "en": "Now trade! I will make the biggest bridge in the park!",
+   "hi": "अब बारी बदलो! मैं पार्क का सबसे बड़ा पुल बनाऊँगा!",
+   "ur": "اب باری بدلو! میں پارک کا سب سے بڑا پل بناؤں گا!",
+   "ar": "الآن لنتبادل الأدوار! سأصنع أكبر جسر في الحديقة!"
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "sit happy",
+    "zayd": "run happy"
+   },
+   "prop": [
+    "car@zayd"
+   ],
+   "en": "Zayd rolled the tiny red car smoothly under Ayaan's arms.",
+   "hi": "ज़ैद ने छोटी लाल कार को अयान की बाहों के नीचे से आसानी से गुज़ार दिया।",
+   "ur": "زید نے چھوٹی لال کار کو ایان کے بازوؤں کے نیچے سے آرام سے گزار دیا۔",
+   "ar": "دحرج زيد السيارة الحمراء الصغيرة بسلاسة تحت ذراعي أيان."
+  },
+  {
+   "place": "park",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "ayaan": "clap happy",
+    "zayd": "wave happy",
+    "ammi": "stand happy"
+   },
+   "prop": [
+    "car@zayd"
+   ],
+   "en": "Look, Ammi! We are both playing with one tiny car!",
+   "hi": "देखो अम्मी! हम दोनों एक ही छोटी कार से खेल रहे हैं!",
+   "ur": "دیکھو، امی! ہم دونوں ایک چھوٹی کار کے ساتھ کھیل رہے ہیں!",
+   "ar": "انظري يا أمي! نحن نلعب معا بسيارة صغيرة واحدة!"
+  },
+  {
+   "place": "bedroom",
+   "time": "evening",
+   "who": "narrator",
+   "on": {
+    "ayaan": "walk calm",
+    "zayd": "walk calm"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "The stars began to blink outside the bedroom window.",
+   "hi": "बेडरूम की खिड़की के बाहर तारे टिमटिमाने लगे।",
+   "ur": "بیڈروم کی کھڑکی کے باہر تارے ٹمٹمانے لگے۔",
+   "ar": "بدأت النجوم تلمع خارج نافذة غرفة النوم."
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "narrator",
+   "on": {
+    "ayaan": "hold calm",
+    "zayd": "sit calm"
+   },
+   "prop": [
+    "car@ayaan",
+    "lamp@ground"
+   ],
+   "en": "Ayaan parked the tiny car softly beside their night lamp.",
+   "hi": "अयान ने अपने नाइट लैंप के पास छोटी कार को धीरे से खड़ा कर दिया।",
+   "ur": "ایان نے چھوٹی کار کو آرام سے اپنے نائٹ لیمپ کے پاس کھڑا کر دیا۔",
+   "ar": "ركن أيان السيارة الصغيرة برفق بجانب مصباح السرير."
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "sit calm",
+    "zayd": "sit calm"
+   },
+   "prop": [
+    "lamp@ground"
+   ],
+   "en": "Goodnight, little car. Tomorrow we build a mountain road.",
+   "hi": "शुभ रात्रि, छोटी कार। कल हम पहाड़ों वाला रास्ता बनाएंगे।",
+   "ur": "شب بخیر، چھوٹی کار۔ کل ہم پہاڑی راستہ بنائیں گے۔",
+   "ar": "طابت ليلتكِ أيتها السيارة الصغيرة، غدا سنبني طريقا جبليا."
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "ammi",
+   "on": {
+    "ammi": "hug calm",
+    "ayaan": "sleep calm",
+    "zayd": "sleep calm"
+   },
+   "prop": [
+    "lamp@ground"
+   ],
+   "en": "Sleep well, my drivers. Tomorrow has more roads.",
+   "hi": "आराम से सो जाओ, मेरे ड्राइवरो। कल और भी रास्ते मिलेंगे।",
+   "ur": "سو جاؤ، میرے ننھے ڈرائیورو! کل کے لیے اور بھی راستے ہیں۔",
+   "ar": "نوما هنيئا يا سائقيّ الصغيرين، فالغد يحمل طرقا أخرى."
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "narrator",
+   "on": {
+    "ayaan": "sleep calm",
+    "zayd": "sleep calm"
+   },
+   "prop": [
+    "star@sky"
+   ],
+   "en": "What tiny treasure could you share with someone tomorrow?",
+   "hi": "कल आप किसी के साथ कौन सी छोटी सी चीज़ बांटना चाहेंगे?",
+   "ur": "کل آپ کسی کے ساتھ کون سا چھوٹا خزانہ بانٹ سکتے ہیں؟",
+   "ar": "ما هو الكنز الصغير الذي يمكنك مشاركته مع شخص ما غدا؟"
+  }
+ ],
+ "sent": {
+  "ur": {
+   "id": "kBxNEmKz-O4",
+   "at": "2026-12-23T09:59:02.850Z",
+   "short": "9HnEBsGLb_E"
+  }
+ }
+}
