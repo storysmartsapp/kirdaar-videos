@@ -1,0 +1,311 @@
+// backend/animated/makeAnimated.js
+// Turns a story file into an animated video with separate character voices.
+//   node animated/makeAnimated.js animated/stories/little-umbrella.json ur [outDir]
+// makes <id>-ur.mp4, a short upright <id>-ur-short.mp4 and <id>-ur-thumb.png.
+// What a story may contain is listed in world.js (WORDS).
+// Voices are Gemini's (free plan, see free.js), drawing is done in the browser,
+// and music and sounds made here from scratch (so no copyright claims).
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const { execFileSync, spawn } = require('child_process');
+require('dotenv').config({ path: path.join(__dirname, '..', '..', '.env'), quiet: true });
+const { call, SMALL, LISTENER } = require('./free');
+
+const FPS = 24, RATE = 44100, PAUSE = 0.45, START = 0.9, OUTRO = 4.2;
+// Gemini's acting voices: a voice for each kind of character, and how it should be played.
+// The founder chose these by ear for Urdu. Never stretch or pitch them: that sounded broken.
+const SPOKEN = { en: 'clear, simple English', ur: 'natural Pakistani Urdu', ar: 'clear Modern Standard Arabic', hi: 'natural, simple Hindi' };
+const VOICES = {
+  narrator: ['Aoede', 'a warm storyteller telling a bedtime story to small children, not too slow'], girl: ['Leda', 'a lively six year old girl'], boy: ['Puck', 'a cheerful seven year old boy'], baby: ['Leda', 'a tiny three year old child'],
+  mother: ['Sulafat', 'a loving mother talking to her child'], teacher: ['Kore', 'a kind school teacher'], grandma: ['Gacrux', 'a gentle old grandmother'], father: ['Achird', 'a kind, calm father'], grandpa: ['Algieba', 'a gentle old grandfather with a smile in his voice'],
+  cat: ['Leda', 'a small playful kitten in a cartoon'], rabbit: ['Zephyr', 'a small shy rabbit in a cartoon'], bird: ['Zephyr', 'a small cheerful bird in a cartoon'], zoya: ['Leda', 'a lively six year old girl'], noor: ['Zephyr', 'a tiny friendly spirit of light'], moon: ['Algieba', 'a gentle, shy moon'],
+};
+const FEEL = { happy: 'happy', sad: 'sad', angry: 'cross', scared: 'a little scared', surprised: 'surprised', calm: 'calm' };
+const FONTS = { en: 'Baloo2-Bold.ttf', hi: 'Baloo2-Bold.ttf', ar: 'NotoNaskhArabic-Bold.ttf', ur: 'NotoNastaliqUrdu-Bold.ttf' };
+const MORE = { en: 'See the full story on Kirdaar!', ur: 'پوری کہانی کردار پر دیکھیں!', ar: 'شاهد القصة كاملة على قناة كردار!', hi: 'पूरी कहानी किरदार पर देखें!' };
+const BYE = { en: 'A new video every day. Subscribe!', ur: 'ہر روز نئی ویڈیو۔ سبسکرائب کریں!', ar: 'فيديو جديد كل يوم. اشترك معنا!', hi: 'हर दिन नया वीडियो। सब्सक्राइब करें!' };
+const SHORT = 40; // seconds of story in the upright teaser
+
+let ffmpeg = 'ffmpeg';
+try { const p = require('ffmpeg-static'); if (p && fs.existsSync(p)) ffmpeg = p; } catch (e) { /* use the system one */ }
+
+// How much of the text was really said (0 to 1), whatever its vowel marks or commas.
+const plain = t => t.normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').replace(/ي|ى/g, 'ی').replace(/ك/g, 'ک').replace(/[هۃة]/g, 'ہ').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
+// Noises (beep, moo, quack) have no fixed spelling, so letters that sound the same count as the same.
+const sound = t => plain(t).replace(/[ںंँ]/g, '').replace(/ق/g, 'ک').replace(/[صث]/g, 'س').replace(/[ذضظ]/g, 'ز').replace(/ط/g, 'ت').replace(/ح/g, 'ہ').replace(/[ेैिी]/g, 'ी').replace(/[ोौुू]/g, 'ू').replace(/(.)\1+/gu, '$1');
+const alike = (a, b) => { const v = Math.max(near(plain(a), plain(b)), near(sound(a), sound(b)) * 0.95); return whole(a, b) ? v : Math.min(v, 0.75); };
+// A line that was cut off still looks mostly right, so its first and last letters are looked at by themselves.
+function whole(a, b) { a = sound(a); b = sound(b); const n = Math.min(6, a.length); return near(a.slice(0, n), b.slice(0, n)) >= 0.5 && near(a.slice(-n), b.slice(-n)) >= 0.5; }
+function near(a, b) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
+  return 1 - row[b.length] / Math.max(a.length, b.length, 1);
+}
+
+// The free plan allows about 10 recordings a day, and one film has 46 lines. So up to 16 lines of
+// one voice are recorded together, cut apart at the pauses, and each one is listened back to.
+// Good lines are kept in output/voices: a film that is not finished today goes on from there tomorrow.
+const VOICE_MODEL = process.env.KIRDAAR_VOICE_MODEL || 'gemini-3.8-flash-tts', TOGETHER = +process.env.KIRDAAR_TOGETHER || 16;
+const asked = ({ text, voice: [, role], mood }, lang) => `Speak in ${SPOKEN[lang]}, with clear correct pronunciation, as ${role}${mood ? `, feeling ${mood}` : ''}: ${text}`;
+const keptAt = (item, lang) => path.join(__dirname, '..', 'output', 'voices', `${require('crypto').createHash('sha1').update((/2\.5-flash/.test(VOICE_MODEL) ? '' : VOICE_MODEL) + item.voice[0] + asked(item, lang)).digest('hex')}.pcm`);
+const record = async (text, name) => { const d = (await call(VOICE_MODEL, { contents: [{ parts: [{ text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: name } } } } })).inlineData?.data; return d && Buffer.from(d, 'base64'); };
+
+// The listener made for this comes first; when it cannot, a small general one does it. It writes Urdu in Hindi letters, so it is not asked for Urdu.
+let deaf = false;
+async function hear(pcm, lang) {
+  const wav = execFileSync(ffmpeg, ['-v', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-f', 'wav', '-'], { input: pcm, maxBuffer: 1 << 28 }).toString('base64');
+  const how = { en: 'The speaker speaks English.', ur: 'The speaker speaks Pakistani Urdu; write it in Urdu (Arabic letters), as in an Urdu newspaper. Borrowed English words too: پلیز، ٹیم، کار.', ar: 'The speaker speaks Arabic; write it in Arabic letters.', hi: 'The speaker speaks Hindi; write it in Devanagari. Borrowed English words too: प्लीज़, टीम, कार.' }[lang];
+  // Letters of another script say nothing about the voice, only about the listener, so it is asked again.
+  const wrong = { en: /(?!\p{Script=Latin})\p{L}/u, ur: /(?!\p{Script=Arabic})\p{L}/u, ar: /(?!\p{Script=Arabic})\p{L}/u, hi: /(?!\p{Script=Devanagari})\p{L}/u }[lang]; let said = '';
+  for (let go = 1; go <= 3; go++) { said = (await call(go === 1 && !deaf && lang !== 'ur' ? LISTENER : SMALL, { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav } }, { text: `Write down everything that is said, from the first second to the last, also when it sounds odd or wrong. ${how} If whole sentences are spoken in another language, such as instructions in English, write them down too, as they are. Only the words.` }] }], generationConfig: { temperature: go === 1 ? 0 : 0.6 } }).catch(e => { if (go > 1 || deaf) throw e; deaf = !!e.stop; return {}; })).text || ''; if (said && (!wrong.test(said) || /pause/i.test(said))) break; }
+  return said.trim();
+}
+
+// Cuts a recording at every pause. An actor also pauses inside a line, so these are pieces, not lines yet.
+function pieces(pcm, most) {
+  const a = new Int16Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + (pcm.length & ~1))), W = 480, n = Math.floor(a.length / W), loud = Array.from({ length: n }, (_, i) => { let sum = 0; for (let k = 0; k < W; k++) sum += a[i * W + k] ** 2; return Math.sqrt(sum / W) >= 200; });
+  for (let least = 15; ; least += 5) {
+    const at = [0]; let from = -1;
+    for (let i = 0; i < n; i++) { if (!loud[i]) { if (from < 0) from = i; } else { if (from > 0 && i - from >= least) at.push(Math.round((from + i) / 2)); from = -1; } }
+    at.push(n); if (at.length - 1 > most && least < 60) continue;
+    // a click or a breath is not a piece
+    return at.slice(1).map((end, i) => [at[i], end]).filter(([p, q]) => loud.slice(p, q).filter(Boolean).length >= 6).map(([p, q]) => Buffer.from(a.slice(p * W, q * W).buffer));
+  }
+}
+// Joins the pieces to lines, in order, in the way that fits the written words best: for each line [first, last], or nothing.
+function fit(heard, lines) {
+  const n = heard.length, m = lines.length, best = Array.from({ length: n + 1 }, () => Array(m + 1).fill(null)); best[0][0] = { v: 0 };
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
+    const b = best[i][j]; if (!b) continue; const better = (x, y, v, line) => { if (!best[x][y] || best[x][y].v < v) best[x][y] = { v, from: [i, j], line }; };
+    if (i < n) better(i + 1, j, b.v - 0.1, null); // something that is not in the script, such as a sigh or a spoken "long pause"
+    if (j < m) { better(i, j + 1, b.v - 0.5, null); for (let k = i + 1; k <= Math.min(n, i + 8); k++) better(k, j + 1, b.v + alike(lines[j], heard.slice(i, k).join(' ')), [i, k]); }
+  }
+  const out = Array(m).fill(null); let at = [n, m]; while (at[0] || at[1]) { const b = best[at[0]][at[1]]; if (b.line) out[at[1] - 1] = b.line; at = b.from; } return out;
+}
+
+// The voice once read its own instructions aloud before the line. Nobody needs that long for so few words.
+const tooLong = (text, pcm) => { const a = new Int16Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + (pcm.length & ~1))); let loud = 0; for (let i = 0; i + 480 <= a.length; i += 480) { let sum = 0; for (let k = 0; k < 480; k++) sum += a[i + k] ** 2; if (Math.sqrt(sum / 480) > 200) loud++; } return loud * 0.02 > 2.5 + text.length / 6; };
+
+// The pitch of a voice in Hz. A sleepy child once came out as a grown man.
+function pitch(pcm) {
+  const a = new Int16Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + (pcm.length & ~1))), d = new Float32Array(Math.floor(a.length / 3)), W = 400, found = [];
+  for (let i = 0; i < d.length; i++) d[i] = (a[3 * i] + a[3 * i + 1] + a[3 * i + 2]) / 3;
+  for (let i = 0; i + W + 130 < d.length; i += 160) {
+    let e = 0; for (let k = 0; k < W; k++) e += d[i + k] ** 2; if (Math.sqrt(e / W) < 400) continue;
+    const c = []; let top = 0; for (let L = 18; L <= 115; L++) { let x = 0, y = 0; for (let k = 0; k < W; k++) { x += d[i + k] * d[i + k + L]; y += d[i + k + L] ** 2; } c[L] = x / Math.sqrt(e * y + 1); if (c[L] > top) top = c[L]; }
+    if (top >= 0.6) for (let L = 19; L < 115; L++) if (c[L] > 0.9 * top && c[L] >= c[L - 1] && c[L] >= c[L + 1]) { found.push(8000 / L); break; }
+  }
+  return found.length < 8 ? 0 : found.sort((x, y) => x - y)[found.length >> 1];
+}
+
+// What the voice is asked to say. Its instructions stand apart, or it reads them aloud.
+const script = (lines, lang) => `# Notes for the actor (not spoken)\nVoice: ${lines[0].voice[1]}\nLanguage: ${SPOKEN[lang]}, clear correct pronunciation\nFeeling: as in the brackets\n\n# Script (speak only this)\n${lines.map(v => `[${v.mood || 'warm'}] ${v.text}`).join('\n[long pause]\n')}`;
+
+async function speakAll(items, lang) {
+  fs.mkdirSync(path.join(__dirname, '..', 'output', 'voices'), { recursive: true });
+  const missing = () => items.filter((v, i) => !fs.existsSync(keptAt(v, lang)) && items.findIndex(q => keptAt(q, lang) === keptAt(v, lang)) === i);
+  // The best take so far of every line that is not good enough yet. It is kept, also for tomorrow.
+  const note = k => k.replace(/\.pcm$/, '.maybe'), held = v => { const f = note(keptAt(v, lang)); try { return JSON.parse(fs.readFileSync(`${f}.json`, 'utf-8')); } catch (e) { return { score: -1 }; } };
+  const settle = v => { const k = keptAt(v, lang), f = note(k), { score, heard } = held(v); if (score < 0.85) console.log(`   ⚠️ listen to this line (${score.toFixed(2)}): ${v.text}\n      heard: ${heard}`); fs.renameSync(`${f}.pcm`, k); fs.rmSync(`${f}.json`); };
+  const rate = async (item, pcm, known) => {
+    if (tooLong(item.text, pcm)) return console.log(`   far too long for: ${item.text}`);
+    const heard = known && alike(item.text, known) >= 0.85 ? known : await hear(pcm, lang), score = alike(item.text, heard), f = note(keptAt(item, lang));
+    if (score > held(item).score) { fs.writeFileSync(`${f}.pcm`, pcm); fs.writeFileSync(`${f}.json`, JSON.stringify({ score, heard })); }
+    if (score >= 0.85) settle(item);
+  };
+  // Below 0.85 a line is said once more; from ENOUGH on nothing is missing in it, only the listener spelled it differently.
+  const ENOUGH = 0.78;
+  for (let round = 1; round <= 3; round++) {
+    for (const v of missing()) if (held(v).score >= ENOUGH) settle(v);
+    const groups = [], need = missing();
+    for (const name of new Set(need.map(v => v.voice[0]))) { const own = need.filter(v => v.voice[0] === name), many = Math.ceil(own.length / TOGETHER); for (let i = 0; i < many; i++) groups.push(own.slice(Math.floor(own.length * i / many), Math.floor(own.length * (i + 1) / many))); }
+    // All of them are finished before an error is passed on, so that no good recording is thrown away.
+    const done = await Promise.allSettled(groups.map(async want => {
+      // A line said all alone comes out strange (20 seconds long, or with its instructions). So it always
+      // has company: lines of the same person, which are left out again afterwards.
+      const g = [...want], pals = items.filter(v => v.voice[0] === want[0].voice[0] && !want.some(q => keptAt(q, lang) === keptAt(v, lang)));
+      while (g.length < 4 && pals.length) { const v = pals.splice(((round - 1) * 2) % pals.length, 1)[0]; if (g.length % 2) g.unshift(v); else g.push(v); }
+      // The rest of the recording costs nothing extra: the lines are said again, and the best take of each is kept.
+      for (let i = 0, n = g.length; g.length < TOGETHER; i++) g.push(g[i % n]);
+      // Kept until every line of it has been judged: a recording is worth more than anything else here.
+      const raw = path.join(__dirname, '..', 'output', 'voices', `raw-${require('crypto').createHash('sha1').update(VOICE_MODEL + g[0].voice[0] + round + script(g, lang)).digest('hex')}.pcm`);
+      const pcm = fs.existsSync(raw) ? fs.readFileSync(raw) : await record(script(g, lang), g[0].voice[0]); if (!pcm) return; fs.writeFileSync(raw, pcm);
+      const cut = g.length === 1 ? [pcm] : pieces(pcm, g.length * 3), heard = await Promise.all(cut.map(c => hear(c, lang))), at = fit(heard, g.map(v => v.text));
+      for (const [k, p] of at.entries()) if (p && want.includes(g[k]) && !fs.existsSync(keptAt(g[k], lang))) await rate(g[k], Buffer.concat(cut.slice(...p)), heard.slice(...p).join(' '));
+      fs.rmSync(raw, { force: true });
+    }));
+    const bad = done.find(d => d.status === 'rejected'); if (bad) throw bad.reason;
+  }
+  const lost = missing().filter(v => held(v).score < 0.7); missing().filter(v => !lost.includes(v)).forEach(settle);
+  if (lost.length) throw Object.assign(new Error(`${lang}: the voice could not say ${lost.map(v => `"${v.text}" (heard: ${held(v).heard || 'nothing'})`).join(', ')}`), { unsaid: lost.map(v => v.text) });
+  // Every line must sound like the same person as that person's other lines.
+  for (const name of new Set(items.map(v => v.voice.join()))) {
+    const own = items.filter(v => v.voice.join() === name), at = v => pitch(fs.readFileSync(keptAt(v, lang))), all = own.map(at), known = all.filter(Boolean).sort((x, y) => x - y), usual = known[known.length >> 1];
+    if (known.length < 3) continue;
+    const deep = () => own.filter((v, i) => all[i] && all[i] < usual * 0.72);
+    for (let take = 1; take <= 2 && deep().length; take++) {
+      const want = deep().slice(0, 4), g = [...want, ...own.filter(v => !want.includes(v)).slice(0, 3)].map(v => ({ ...v, mood: 'gentle', voice: [v.voice[0], `${v.voice[1]}, always in the same light, clear voice, not deep and not whispering`] }));
+      for (let i = 0, n = g.length; g.length < 12; i++) g.push(g[i % n]);
+      const pcm = await record(script(g, lang), g[0].voice[0]); if (!pcm) continue;
+      const cut = pieces(pcm, g.length * 3), heard = await Promise.all(cut.map(c => hear(c, lang))), at = fit(heard, g.map(v => v.text));
+      at.forEach((p, k) => {
+        const v = want.find(q => q.text === g[k].text); if (!p || !v) return; const one = Buffer.concat(cut.slice(...p)), i = own.indexOf(v), next = pitch(one);
+        if (next > all[i] && !tooLong(v.text, one) && alike(v.text, heard.slice(...p).join(' ')) >= 0.85) { fs.writeFileSync(keptAt(v, lang), one); all[i] = next; }
+      });
+    }
+    deep().forEach(v => console.log(`   ⚠️ sounds deeper than usual (usually ${Math.round(usual)}): ${v.text}`));
+  }
+  return items.map(v => keptAt(v, lang));
+}
+
+function decode(file) {
+  const trim = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=stop_periods=-1:stop_duration=0.55:stop_silence=0.45:stop_threshold=-42dB';
+  const raw = execFileSync(ffmpeg, ['-v', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', file, '-af', trim, '-ac', '1', '-ar', String(RATE), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
+  return new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
+}
+
+// A gentle music box in 3/4 time, plus chimes and wind where the story needs them.
+function music(total, scenes, seed = 0) {
+  const out = new Float32Array(Math.ceil(total * RATE));
+  const note = (at, midi, len, vol, soft) => {
+    const f = 440 * 2 ** ((midi - 69 + [0, 2, -3, 4, -1, 3, -4][seed % 7]) / 12), s = Math.floor(at * RATE), n = Math.min(out.length - s, Math.floor(len * RATE));
+    for (let i = 0; i < n; i++) {
+      const t = i / RATE, w = 2 * Math.PI * f * t;
+      out[s + i] += soft ? vol * Math.min(1, t * 2) * Math.min(1, (len - t) * 2) * Math.sin(w) * 0.6
+        : vol * Math.exp(-t * 3.2) * (Math.sin(w) + 0.35 * Math.sin(w * 2.01) * Math.exp(-t * 5) + 0.12 * Math.sin(w * 5.4) * Math.exp(-t * 14));
+    }
+  };
+  const bars = [[60, [76, 79, 84]], [57, [72, 76, 81]], [53, [69, 72, 77]], [55, [71, 74, 79]], [60, [79, 76, 72]], [64, [76, 71, 79]], [53, [77, 72, 69]], [55, [74, 79, 71]]];
+  const beat = [0.56, 0.5, 0.62, 0.53][seed % 4], turn = seed % 8;
+  for (let b = 0; b * beat * 3 < total; b++) {
+    const [root, tune] = bars[(b + turn) % bars.length], at = b * beat * 3;
+    note(at, root - 12, beat * 3.2, 0.10, true); note(at, root - 5, beat * 3.2, 0.06, true);
+    tune.forEach((m, i) => note(at + i * beat, m, 2, i ? 0.075 : 0.1));
+  }
+  const book = scenes.find(s => s.scene === 'book'), shine = scenes.find(s => s.scene === 'shine'), boat = scenes.find(s => s.scene === 'boat');
+  if (book) [84, 88, 91, 96, 100, 103].forEach((m, i) => note(book.start + (book.end - book.start) * 0.56 + i * 0.08, m, 1.8, 0.13));
+  if (shine) [72, 76, 79, 84, 88, 91, 96, 100].forEach((m, i) => note(shine.start + 1.1 + i * 0.09, m, 2.6, 0.17));
+  if (boat) { // wind
+    let low = 0, seed = 7; const s = Math.floor(boat.start * RATE), n = Math.floor((boat.end - boat.start) * RATE);
+    for (let i = 0; i < n && s + i < out.length; i++) { seed = (seed * 16807) % 2147483647; low += 0.02 * ((seed / 1073741823 - 1) - low); out[s + i] += low * 0.5 * Math.sin(Math.PI * i / n); }
+  }
+  return out;
+}
+
+function writeWav(file, a) {
+  const b = Buffer.alloc(44 + a.length * 2);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + a.length * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(RATE, 24); b.writeUInt32LE(RATE * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(a.length * 2, 40);
+  a.forEach((v, i) => b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, v)) * 32000), 44 + i * 2));
+  fs.writeFileSync(file, b);
+}
+
+async function openBrowser() {
+  return require('puppeteer').launch({ protocolTimeout: 60000, args: ['--no-sandbox', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows'] });
+}
+
+const inline = (type, file) => `data:${type};base64,${fs.readFileSync(file).toString('base64')}`;
+const BRAND = [inline('font/ttf', path.join(__dirname, '..', 'fonts', 'Baloo2-ExtraBold.ttf')), inline('image/png', path.join(__dirname, '..', '..', 'public', 'logo512.png'))];
+async function openStage(page, story) {
+  await page.goto(require('url').pathToFileURL(path.join(__dirname, 'stage.html')).href);
+  await page.evaluate(async d => { const f = new FontFace('Story', `url(${d})`); await f.load(); document.fonts.add(f); }, story.fontData);
+  await page.evaluate(async ([d, l]) => { const f = new FontFace('Brand', `url(${d})`); await f.load(); document.fonts.add(f); await window.setLogo(l); }, BRAND);
+  await page.evaluate(s => window.setStory(s), { ...story, fontData: null });
+}
+
+async function poster(story, at, file, tmp) {
+  const browser = await openBrowser();
+  try {
+    const page = await browser.newPage(); await openStage(page, story);
+    const big = path.join(tmp, 'poster.png'); fs.writeFileSync(big, Buffer.from((await page.evaluate(t => window.poster(t), at)).slice(22), 'base64'));
+    execFileSync(ffmpeg, ['-v', 'error', '-y', '-i', big, '-vf', 'scale=1280:720', file]);
+  } finally { await browser.close(); }
+}
+
+async function render(story, outFile, tmp, sound = 'mix.wav') {
+  const total = Math.ceil(story.end * FPS), workers = Math.min(6, Math.max(2, os.cpus().length));
+  // Each worker has a browser of its own: pages behind the front one fall asleep.
+  const draw = async w => {
+    const from = Math.floor(total * w / workers), to = Math.floor(total * (w + 1) / workers), part = path.join(tmp, `${story.tall ? 't' : 'p'}${w}.mp4`), browser = await openBrowser();
+    const enc = spawn(ffmpeg, ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', part], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const done = new Promise((ok, bad) => enc.on('close', code => (code ? bad(new Error('video encoding failed')) : ok()))); done.catch(() => {}); enc.stdin.on('error', () => {});
+    try {
+      const page = await browser.newPage(); await openStage(page, story);
+      for (let f = from; f < to; f++) {
+        const url = await page.evaluate(t => window.shot(t), f / FPS);
+        if (!enc.stdin.write(Buffer.from(url.slice(23), 'base64'))) await new Promise(r => enc.stdin.once('drain', r));
+      }
+      enc.stdin.end(); await done;
+    } catch (e) { enc.kill(); throw e; } finally { await browser.close().catch(() => {}); }
+    return part;
+  };
+  const parts = await Promise.all(Array.from({ length: workers }, async (_, w) => { for (let go = 1; ; go++) try { return await draw(w); } catch (e) { if (go === 3) throw e; console.log(`   part ${w} again: ${e.message.split('\n')[0]}`); } }));
+  const list = path.join(tmp, story.tall ? 'tall.txt' : 'parts.txt');
+  fs.writeFileSync(list, parts.map(p => `file '${p}'`).join('\n'));
+  execFileSync(ffmpeg, ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-i', path.join(tmp, sound), '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', outFile]);
+}
+
+// Lays the voices on a time line and mixes in the music.
+function timeline(story, lang, clips, outro) {
+  const same = (a, b) => (a.scene ? a.scene === b.scene : a.place === b.place && a.time === b.time);
+  let t = START;
+  const lines = clips.map((clip, i) => {
+    const l = story.lines[i], next = clips[i + 1] && story.lines[i + 1], start = t, end = start + clip.length / RATE;
+    t = end + (next && !same(next, l) ? PAUSE * 2.2 : PAUSE);
+    return { scene: l.scene, place: l.place, time: l.time, on: l.on, at: l.at, prop: l.prop, zoom: l.zoom, who: l.who, text: l[lang], start, end };
+  });
+  const end = lines[lines.length - 1].end + outro, voice = new Float32Array(Math.ceil(end * RATE));
+  clips.forEach((c, i) => { let peak = 0; for (const v of c) peak = Math.max(peak, Math.abs(v)); const g = 0.75 / (peak || 1), s = Math.floor(lines[i].start * RATE); c.forEach((v, j) => { voice[s + j] = v * g; }); });
+  // Mouths follow the real loudness of each voice.
+  const step = RATE / FPS, rms = Array.from({ length: Math.ceil(end * FPS) }, (_, f) => { let q = 0; for (let i = Math.floor(f * step); i < (f + 1) * step; i++) q += (voice[i] || 0) ** 2; return +Math.min(1, Math.sqrt(q / step) * 4).toFixed(3); });
+  const bed = music(end, lines, [...story.title.en].reduce((a, q) => a + q.codePointAt(0), 0));
+  return { lines, rms, end, mix: voice.map((v, i) => v + bed[i] * 0.55 * Math.min(1, (end - i / RATE) / 2)) };
+}
+
+// Makes the film, the upright teaser and the picture for one language.
+// Two boys or two girls in one story must not sound the same: the second one gets a voice nobody has yet.
+function voiceFor(story, who) {
+  const cast = story.cast || {}, kind = (cast[who] || {}).kind, mine = VOICES[kind] || VOICES[who] || VOICES.narrator, same = Object.keys(cast).filter(q => cast[q].kind === kind), place = same.indexOf(who);
+  if (place < 1 || !/^(boy|girl)$/.test(kind)) return mine;
+  const taken = Object.keys(cast).filter(q => same.indexOf(q) < 1).map(q => (VOICES[cast[q].kind] || VOICES.narrator)[0]), free = ['Leda', 'Zephyr', 'Puck'].filter(v => !taken.includes(v));
+  return [free[(place - 1) % free.length] || mine[0], `a cheerful little five year old ${kind} with a light high voice`];
+}
+
+async function makeStory(story, lang, names) {
+  if (!SPOKEN[lang]) throw new Error(`No voices set up for "${lang}"`);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kirdaar-'));
+  try {
+    const voiceOf = who => voiceFor(story, who);
+    const clips = (await speakAll(story.lines.map(l => ({ text: l[lang], voice: voiceOf(l.who), mood: FEEL[String((l.on || {})[l.who]).split(' ')[1]] })), lang)).map(decode);
+    const look = { fps: FPS, lang, cast: story.cast || {}, font: 'Story', name: story.title[lang], bye: BYE[lang], fontData: 'data:font/ttf;base64,' + fs.readFileSync(path.join(__dirname, '..', 'fonts', FONTS[lang])).toString('base64') };
+    const film = timeline(story, lang, clips, OUTRO); writeWav(path.join(tmp, 'mix.wav'), film.mix);
+    await render({ ...look, ...film, mix: null }, names.film, tmp);
+    console.log(`✅ ${names.film} (${Math.round(film.end)} seconds)`);
+    if (story.cast) {
+      // the picture shows the busiest happy moment, but never the very end
+      const best = film.lines.slice(1, -2).reduce((a, l) => { const v = Object.values(l.on), n = v.length + v.filter(q => /jump|dance|surprised/.test(q)).length + (l.prop ? 1 : 0); return n > a[0] ? [n, l] : a; }, [0, film.lines[0]])[1];
+      await poster({ ...look, ...film, mix: null }, (best.start + best.end) / 2, names.thumb, tmp);
+      if (!names.short) return;
+      let sum = 0; const few = []; for (const c of clips) { sum += c.length / RATE + PAUSE; if (sum > SHORT) break; few.push(c); }
+      const teaser = timeline(story, lang, few, OUTRO); writeWav(path.join(tmp, 'tall.wav'), teaser.mix);
+      await render({ ...look, ...teaser, mix: null, tall: true, title: story.title[lang], hook: 2.6, bye: MORE[lang] }, names.short, tmp, 'tall.wav');
+      console.log(`✅ ${names.short} (${Math.round(teaser.end)} seconds)`);
+    }
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
+// A film must have its full length, a picture and a sound that can be heard, or it is not sent.
+function checkFilm(file, least, size = '1920x1080') {
+  const said = require('child_process').spawnSync(ffmpeg, ['-i', file, '-af', 'volumedetect', '-vn', '-f', 'null', '-'], { encoding: 'utf8' }).stderr || '';
+  const [, h, m, s] = said.match(/Duration: (\d+):(\d+):([\d.]+)/) || [], long = h * 3600 + m * 60 + +s, loud = +(said.match(/mean_volume: (-?[\d.]+)/) || [])[1];
+  if (!(long >= least) || !(loud > -30) || !/Video: h264/.test(said) || !said.includes(size)) throw new Error(`${path.basename(file)} is not right: ${Math.round(long)} seconds, sound ${loud} dB`);
+}
+
+module.exports = { FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
+if (require.main === module) {
+  const [file, lang = 'ur', outDir = path.join(__dirname, '..', 'output')] = process.argv.slice(2);
+  const story = JSON.parse(fs.readFileSync(file, 'utf-8')), base = path.join(outDir, `${story.id}-${lang}`);
+  fs.mkdirSync(outDir, { recursive: true });
+  makeStory(story, lang, { film: `${base}.mp4`, short: `${base}-short.mp4`, thumb: `${base}-thumb.png` }).catch(e => { console.error('❌', e.message); process.exit(1); });
+}

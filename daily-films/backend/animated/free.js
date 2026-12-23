@@ -1,0 +1,45 @@
+// backend/animated/free.js — every AI request of the daily film goes through here, and only with
+// GEMINI_FREE_KEY: a key without a payment card. So nothing can ever be billed. When Google's
+// daily free amount is used up, the work stops calmly and goes on the next day.
+const { fetchWithTimeout } = require('../fetchWithTimeout');
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
+// Each has a free daily amount of its own (about 20 for a writer). The best comes first.
+const WRITERS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3-flash-preview'];
+const SMALL = process.env.KIRDAAR_SMALL_MODEL || 'gemini-3.5-flash-lite', LISTENER = process.env.KIRDAAR_LISTENER || 'gemini-transcribe-1';
+// The free plan also counts requests per minute; this is the time between two of them.
+const gap = m => (/tts/.test(m) ? 21000 : /lite/.test(m) ? 4500 : /transcribe/.test(m) ? 2200 : 13000);
+const next = {}, spent = new Set(), used = {};
+const over = model => Object.assign(new Error(`Today's free amount of ${model} is used up`), { daily: true, stop: true });
+
+async function call(model, body, { timeout = 180000, tries = 10 } = {}) {
+  const key = process.env.GEMINI_FREE_KEY;
+  if (!key) throw Object.assign(new Error('GEMINI_FREE_KEY is missing'), { stop: true });
+  for (let attempt = 1; ; attempt++) {
+    if (spent.has(model)) throw over(model);
+    const at = Math.max(Date.now(), next[model] || 0); next[model] = at + call.gap(model); await wait(Math.max(0, at - Date.now()));
+    let res, why;
+    try { res = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': key }, body: JSON.stringify(body) }, timeout); used[model] = (used[model] || 0) + 1; } catch (e) { why = e.message; }
+    if (res && res.ok) return ((await res.json()).candidates?.[0]?.content?.parts || []).find(p => !p.thought) || {};
+    if (res) {
+      const said = await res.text(); why = `${model} ${res.status}: ${said.replace(/\s+/g, ' ').slice(0, 200)}`;
+      if (res.status === 429 && /limit: 0\b/.test(said)) throw Object.assign(new Error(`${model} is not in the free plan of this key`), { stop: true });
+      if (res.status === 429 && /per_?day/i.test(said)) { spent.add(model); throw over(model); }
+      if (res.status >= 400 && res.status < 429) throw Object.assign(new Error(why), { stop: true });
+    }
+    // The free plan is often busy for some minutes. If it stays busy, tomorrow is another day.
+    if (attempt === tries) throw Object.assign(new Error(`Google is too busy (${why})`), { busy: true, daily: true, stop: true });
+    await wait(call.rest * Math.min(attempt, 8));
+  }
+}
+// Asks the first of these that answers. A busy one costs its free amount too, so it is not asked again and again.
+async function any(models, body) {
+  let last; for (let round = 1; round <= 4; round++) {
+    let busy = false;
+    for (const m of models) try { return await call(m, body, { tries: 1 }); } catch (e) { if (!e.stop || /missing/.test(e.message)) throw e; busy = busy || !!e.busy; if (!last || !e.daily || e.busy) last = e; if (!e.daily && models.length > 1) console.log(`   ${e.message.slice(0, 120)}`); }
+    if (!busy) break; await wait(call.rest * 4 * round);
+  }
+  throw Object.assign(new Error(`No free writer has time today (${last.message})`), { daily: true, stop: true });
+}
+const write = body => any(WRITERS, body);
+call.gap = gap; call.rest = 15000;
+module.exports = { call, any, write, used, spent, SMALL, LISTENER };

@@ -1,0 +1,34 @@
+// backend/animated/channel.js — the queue of finished films. It lives on YouTube itself: each film
+// is uploaded privately with a publishing time, and YouTube makes it public by itself, also when
+// this system, GitHub or the laptop is off. The last line of every description says which film it is.
+const DAY = 864e5, HOUR = 14; // 14:00 UTC = 5 pm in Qatar, 7 pm in Pakistan
+const FIRST = 4; // the very first film waits this many days, so that others stand behind it
+const mark = (n, lang, short) => `Kirdaar story ${n} · ${lang}${short ? ' short' : ''}`;
+const markOf = text => { const m = /Kirdaar story (\d+) · (ar|hi|ur|en)( short)?\s*$/.exec(text || ''); return m && { n: +m[1], lang: m[2], short: !!m[3] }; };
+
+// When the next film comes out: the day after the last one, never two on one day.
+function slot(films, now = Date.now()) {
+  const at = d => { const t = new Date(d); return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), HOUR); };
+  const mine = films.filter(v => v.mark && !v.mark.short), last = Math.max(0, ...mine.map(v => +new Date(v.at)));
+  let next = mine.length ? at(last) + DAY : at(now) + FIRST * DAY;
+  while (next < now + 2 * 36e5) next += DAY;
+  return new Date(next).toISOString();
+}
+const waiting = (films, now = Date.now()) => films.filter(v => v.mark && !v.mark.short && new Date(v.at) > now).length;
+
+// The old system sends several films within one hour. While it runs, this one keeps its hands off.
+function rival(films, now = Date.now()) {
+  const other = films.filter(v => !v.mark && now - new Date(v.at) < 40 * 36e5 && new Date(v.at) <= now).sort((a, b) => new Date(a.at) - new Date(b.at));
+  const i = other.findIndex((v, k) => other[k + 1] && new Date(other[k + 1].at) - new Date(v.at) < 36e5);
+  return i < 0 ? '' : `another system is uploading too ("${other[i].title}"). Pause that one first`;
+}
+
+// Our newest videos, private ones with their publishing time too.
+async function films(youtube) {
+  const opt = { timeout: 30000 }, me = (await youtube.channels.list({ part: ['contentDetails'], mine: true }, opt)).data.items[0], ids = []; let page;
+  for (let i = 0; i < 4; i++) { const r = (await youtube.playlistItems.list({ part: ['contentDetails'], playlistId: me.contentDetails.relatedPlaylists.uploads, maxResults: 50, pageToken: page }, opt)).data; ids.push(...r.items.map(v => v.contentDetails.videoId)); page = r.nextPageToken; if (!page) break; }
+  const out = [];
+  for (let i = 0; i < ids.length; i += 50) for (const v of (await youtube.videos.list({ part: ['snippet', 'status'], id: ids.slice(i, i + 50), maxResults: 50 }, opt)).data.items) out.push({ id: v.id, title: v.snippet.title, at: v.status.publishAt || v.snippet.publishedAt, mark: markOf(v.snippet.description) });
+  return out;
+}
+module.exports = { mark, markOf, slot, waiting, rival, films };
