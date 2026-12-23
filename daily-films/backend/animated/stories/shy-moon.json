@@ -1,0 +1,18 @@
+{
+  "id": "shy-moon",
+  "title": { "ur": "زویا اور شرمیلا چاند", "en": "Zoya and the Shy Moon" },
+  "lines": [
+    { "scene": "window", "who": "narrator", "ur": "ایک رات، زویا نے کھڑکی کھولی… اور حیران رہ گئی۔", "en": "One night, Zoya opened her window… and gasped." },
+    { "scene": "window", "who": "zoya", "ur": "ارے! آج چاند کہاں ہے؟", "en": "Oh! Where is the moon tonight?" },
+    { "scene": "book", "who": "narrator", "ur": "اچانک اُس کی کتاب کانپنے لگی… اور اندر سے نکلی ایک ننھی سی روشنی!", "en": "Suddenly her storybook began to shake… and out popped a tiny light!" },
+    { "scene": "book", "who": "noor", "ur": "السلام علیکم! میں ہوں نور۔ چلو، چاند کو ڈھونڈتے ہیں!", "en": "Hello! I'm Noor. Come on, let's find the moon!" },
+    { "scene": "boat", "who": "narrator", "ur": "کاغذ کی کشتی ہوا میں اُٹھی، اور دونوں بادلوں کے سمندر میں نکل پڑے۔", "en": "A paper boat rose into the air, and off they sailed across a sea of clouds." },
+    { "scene": "hidden", "who": "narrator", "ur": "تبھی ایک بڑے سے بادل کے پیچھے سے آواز آئی… سُوں، سُوں۔", "en": "Then, from behind a big cloud, came a sound… sniff, sniff." },
+    { "scene": "moon", "who": "zoya", "ur": "چاند! تم رو کیوں رہے ہو؟", "en": "Moon! Why are you crying?" },
+    { "scene": "moon", "who": "moon", "ur": "دیکھو نا، آج میں آدھا ہوں۔ سب مجھ پر ہنسیں گے۔", "en": "Look at me. I'm only half tonight. Everyone will laugh." },
+    { "scene": "moon", "who": "zoya", "ur": "آدھے ہو تو کیا ہوا؟ میرا کمرہ تو تم ہی روشن کرتے ہو!", "en": "So what if you're half? You still light up my whole room!" },
+    { "scene": "shine", "who": "narrator", "ur": "چاند مسکرایا۔ اور پھر… پورا آسمان جگمگا اُٹھا!", "en": "The moon smiled. And then… the whole sky lit up!" },
+    { "scene": "sleep", "who": "narrator", "ur": "اُس رات زویا نے جانا: چمکنے کے لیے پورا ہونا ضروری نہیں۔", "en": "That night Zoya learned: you don't have to be perfect to shine." },
+    { "scene": "sleep", "who": "noor", "ur": "شب بخیر! اب تم بتاؤ، کل چاند کیسا نظر آئے گا؟", "en": "Good night! Now you tell me: what will the moon look like tomorrow?" }
+  ]
+}
