@@ -17,8 +17,10 @@ function slot(films, now = Date.now()) {
 const waiting = (films, now = Date.now()) => films.filter(v => v.mark && !v.mark.short && new Date(v.at) > now).length;
 
 // The old system sends several films within one hour. While it runs, this one keeps its hands off.
+// It was paused on 24 December 2026; what it sent before that no longer counts.
+const PAUSED = Date.UTC(2026, 11, 24, 10);
 function rival(films, now = Date.now()) {
-  const other = films.filter(v => !v.mark && now - new Date(v.at) < 40 * 36e5 && new Date(v.at) <= now).sort((a, b) => new Date(a.at) - new Date(b.at));
+  const other = films.filter(v => !v.mark && new Date(v.at) > PAUSED && now - new Date(v.at) < 40 * 36e5 && new Date(v.at) <= now).sort((a, b) => new Date(a.at) - new Date(b.at));
   const i = other.findIndex((v, k) => other[k + 1] && new Date(other[k + 1].at) - new Date(v.at) < 36e5);
   return i < 0 ? '' : `another system is uploading too ("${other[i].title}"). Pause that one first`;
 }

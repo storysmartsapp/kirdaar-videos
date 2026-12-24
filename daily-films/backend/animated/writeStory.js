@@ -76,6 +76,8 @@ function faults(s) {
   lines.forEach((l, i) => { const n = lines[i + 1], m = lines[i + 2]; need(!n || !m || JSON.stringify([l.on, l.place]) !== JSON.stringify([n.on, n.place]) || JSON.stringify(n.on) !== JSON.stringify(m.on), `lines ${i + 1} to ${i + 3} show the same picture`); });
   return bad;
 }
+// In Arabic "أمي" always means the speaker's own mother, so the storyteller must not say it.
+const MOTHER = l => (l === 'ar' ? ' Only a child speaking says "أمي" or "أبي"; in the lines of the narrator Ammi is "الأم" and Abbu is "الأب".' : '');
 const SCRIPT = { ur: /[\u0600-\u06ff]/, ar: /[\u0600-\u06ff]/, hi: /[\u0900-\u097f]/ };
 // What is wrong with a translation, or nothing.
 function wordFaults(t, l, n) {
@@ -87,7 +89,7 @@ function wordFaults(t, l, n) {
 }
 // The last reader goes through every line and hands back only the ones that needed mending.
 async function proofread(name, l, english, t, n) {
-  const got = await ask(`You are a strict native proofreader of ${name} children's books. Go through every line slowly, one by one. Mend: wrong meaning compared with the English, spelling, gender and plural agreement, verb forms, letters of another script, words that do not exist, and phrases that sound translated. Sound words (honk, quack) must be ones that ${name} children know and that are easy to say aloud. Keep the names, keep the lines short, and leave a line that is already right alone. Return only the lines you changed, with their number n (0 = title, 1 = first line).\n${[`0 | ${english.title} | ${t.title}`, ...english.lines.map((e, i) => `${i + 1} | ${typeof e === 'string' ? e : e.text || e.en || JSON.stringify(e)} | ${t.lines[i]}`)].join('\n')}`, obj({ fixes: list(obj({ n: { type: 'INTEGER' }, text: str, why: str })) }));
+  const got = await ask(`You are a strict native proofreader of ${name} children's books. Go through every line slowly, one by one. Mend: wrong meaning compared with the English, spelling, gender and plural agreement, verb forms, letters of another script, words that do not exist, and phrases that sound translated. Sound words (honk, quack) must be ones that ${name} children know and that are easy to say aloud. ${MOTHER(l).trim()} Keep the names, keep the lines short, and leave a line that is already right alone. Return only the lines you changed, with their number n (0 = title, 1 = first line).\n${[`0 | ${english.title} | ${t.title}`, ...english.lines.map((e, i) => `${i + 1} | ${typeof e === 'string' ? e : e.text || e.en || JSON.stringify(e)} | ${t.lines[i]}`)].join('\n')}`, obj({ fixes: list(obj({ n: { type: 'INTEGER' }, text: str, why: str })) }));
   const out = { ...t, lines: [...t.lines] };
   for (const f of got.fixes || []) { if (wordFaults({ title: f.text, lesson: f.text, lines: [] }, l, 0).length) continue; if (f.n === 0) out.title = f.text; else if (f.n >= 1 && f.n <= n) out.lines[f.n - 1] = f.text; }
   return wordFaults(out, l, n).length ? t : Object.assign(out, { changed: got.fixes || [] });
@@ -118,10 +120,10 @@ async function write(topic, seen, turn = 0, draft = {}, keep = () => {}) {
 
 // Adds one language to a story, on the day that language is filmed.
 async function translate(film, l) {
-  const name = LANGS[l], n = film.lines.length, english = { title: film.title.en, lesson: film.lesson.en, lines: film.lines.map(v => v.en) }, text = JSON.stringify(english);
+  const name = LANGS[l], n = film.lines.length, english = { title: film.title.en, lesson: film.lesson.en, lines: film.lines.map(v => (l === 'ar' ? `(${v.who}) ${v.en}` : v.en)) }, text = JSON.stringify(english);
   const kids = Object.entries(film.cast).map(([id, c]) => `${id} is a ${c.kind}`).join(', '); let more = '', best = null;
   for (let i = 0; i < 6; i++) {
-    let t = null, bad; try { t = await ask(`Translate this children's film into ${name}. Write what a warm parent would really say aloud, not word for word. Names stay the same names, written in that script. Match he and she to these characters: ${kids}. Use only the letters of that script. "lines" must have exactly ${n} strings in the same order.\n${text}${more}`, obj({ title: str, lesson: str, lines: list(str) })); bad = wordFaults(t, l, n); if (!bad.length) { best = t; bad = await judgeWords(name, english, t); } } catch (e) { if (e.stop) throw e; bad = [e.message]; }
+    let t = null, bad; try { t = await ask(`Translate this children's film into ${name}. Write what a warm parent would really say aloud, not word for word. Names stay the same names, written in that script. ${l === 'ar' ? 'The name in brackets only says who is speaking; never write it. ' : ''}Match he and she to these characters: ${kids}. Use only the letters of that script.${MOTHER(l)} "lines" must have exactly ${n} strings in the same order.\n${text}${more}`, obj({ title: str, lesson: str, lines: list(str) })); bad = wordFaults(t, l, n); if (!bad.length) { best = t; bad = await judgeWords(name, english, t); } } catch (e) { if (e.stop) throw e; bad = [e.message]; }
     if (!bad.length) break;
     console.log(`   ${l} try ${i + 1}: ${bad.slice(0, 3).join('; ')}`);
     // after two rounds of repairs the editor is only arguing about taste
@@ -131,7 +133,7 @@ async function translate(film, l) {
   if (!best) throw new Error(`No usable ${l} words`);
   // twice, because a second look still finds things
   for (let i = 0; i < 2; i++) best = await proofread(name, l, english, best, n);
-  film.title[l] = best.title; film.lesson[l] = best.lesson; best.lines.forEach((v, j) => { film.lines[j][l] = v; });
+  film.title[l] = best.title; film.lesson[l] = best.lesson; best.lines.forEach((v, j) => { film.lines[j][l] = v.replace(/^\s*\([^)]*\)\s*/, ''); });
   return film;
 }
 

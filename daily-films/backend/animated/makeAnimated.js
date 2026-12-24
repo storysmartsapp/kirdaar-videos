@@ -58,7 +58,7 @@ async function hear(pcm, lang) {
   const how = { en: 'The speaker speaks English.', ur: 'The speaker speaks Pakistani Urdu; write it in Urdu (Arabic letters), as in an Urdu newspaper. Borrowed English words too: پلیز، ٹیم، کار.', ar: 'The speaker speaks Arabic; write it in Arabic letters.', hi: 'The speaker speaks Hindi; write it in Devanagari. Borrowed English words too: प्लीज़, टीम, कार.' }[lang];
   // Letters of another script say nothing about the voice, only about the listener, so it is asked again.
   const wrong = { en: /(?!\p{Script=Latin})\p{L}/u, ur: /(?!\p{Script=Arabic})\p{L}/u, ar: /(?!\p{Script=Arabic})\p{L}/u, hi: /(?!\p{Script=Devanagari})\p{L}/u }[lang]; let said = '';
-  for (let go = 1; go <= 3; go++) { said = (await call(go === 1 && !deaf && lang !== 'ur' ? LISTENER : SMALL, { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav } }, { text: `Write down everything that is said, from the first second to the last, also when it sounds odd or wrong. ${how} If whole sentences are spoken in another language, such as instructions in English, write them down too, as they are. Only the words.` }] }], generationConfig: { temperature: go === 1 ? 0 : 0.6 } }).catch(e => { if (go > 1 || deaf) throw e; deaf = !!e.stop; return {}; })).text || ''; if (said && (!wrong.test(said) || /pause/i.test(said))) break; }
+  for (let go = 1; go <= 3; go++) { const best = go === 1 && !deaf && lang !== 'ur'; said = (await call(best ? LISTENER : SMALL, { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav } }, { text: `Write down everything that is said, from the first second to the last, also when it sounds odd or wrong. ${how} If whole sentences are spoken in another language, such as instructions in English, write them down too, as they are. Only the words.` }] }], generationConfig: { temperature: go === 1 ? 0 : 0.6 } }).catch(e => { if (!best) throw e; deaf = deaf || !!e.stop; return {}; })).text || ''; if (said && (!wrong.test(said) || /pause/i.test(said))) break; }
   return said.trim();
 }
 
@@ -218,7 +218,7 @@ async function poster(story, at, file, tmp) {
   const browser = await openBrowser();
   try {
     const page = await browser.newPage(); await openStage(page, story);
-    const big = path.join(tmp, 'poster.png'); fs.writeFileSync(big, Buffer.from((await page.evaluate(t => window.poster(t), at)).slice(22), 'base64'));
+    const big = path.join(tmp, 'poster.png'); fs.writeFileSync(big, Buffer.from((await page.evaluate(t => { window.still = true; return window.poster(t); }, at)).slice(22), 'base64'));
     execFileSync(ffmpeg, ['-v', 'error', '-y', '-i', big, '-vf', 'scale=1280:720', file]);
   } finally { await browser.close(); }
 }

@@ -13,7 +13,7 @@ function glow(a,b,r,rgb,o){const g=x.createRadialGradient(a,b,0,a,b,r);g.addColo
 function vgrad(...s){const g=x.createLinearGradient(0,0,0,H);s.forEach((k,i)=>g.addColorStop(i/(s.length-1),k));return g}
 const who=t=>S.lines.find(l=>t>=l.start&&t<l.end);
 const talk=(t,n)=>{const l=who(t);return l&&l.who===n?cl((S.rms[Math.floor(t*S.fps)]||0)*1.5):0};
-const blink=(t,o)=>{const p=(t+o)%3.7;return p<.14?Math.abs(p-.07)/.07:1};
+const blink=(t,o)=>{if(window.still)return 1;const p=(t+o)%3.7;return p<.14?Math.abs(p-.07)/.07:1};
 
 function stars(t,n,k,dx=0){for(let i=0;i<n;i++){const a=(rnd(i)*W*1.2+dx*(.3+rnd(i+9)*.5))%(W*1.2),b=rnd(i+500)*H*.75,o=(.35+.65*Math.abs(sin(t*(.6+rnd(i+90))+i)))*k,r=1.5+rnd(i+70)*3;x.globalAlpha=o;P('#FFF1C2',()=>E(a<0?a+W*1.2:a,b,r));if(i%9==0){x.globalAlpha=o*.7;P(null,()=>{x.moveTo(a-r*5,b);x.lineTo(a+r*5,b);x.moveTo(a,b-r*5);x.lineTo(a,b+r*5)},'#FFF1C2',2)}}x.globalAlpha=1}
 function cloud(a,b,s,col,sh){at(a,b,s,0,()=>{const f=()=>{E(0,0,150,60);x.closePath();E(-85,-28,75,62);x.closePath();E(15,-62,98,84);x.closePath();E(108,-18,72,56)};x.save();x.translate(0,14);P(sh,f);x.restore();P(col,f)})}
