@@ -1,624 +1,568 @@
 {
  "n": 2,
- "topic": "tasting a new food",
+ "topic": "taking care of a library book",
  "title": {
-  "en": "Ibrahim Tastes a Sprout",
-  "ar": "إبراهيم يتذوق حبة الكرنب"
+  "en": "The Leafy Library Book"
+ },
+ "hook": {
+  "en": "Why is the library book wearing leaves?"
  },
  "lesson": {
-  "en": "Trying new things in small steps makes it easier.",
-  "ar": "تجربة الأشياء الجديدة بخطوات صغيرة تجعل الأمر أسهل."
+  "en": "Hiding a tiny mark takes far more work than fixing it."
  },
  "cast": {
-  "ibrahim": {
-   "kind": "boy",
-   "top": "#D94F70"
-  },
-  "mama": {
-   "kind": "mother"
-  },
-  "zainab": {
+  "layla": {
    "kind": "girl",
-   "top": "#4A90E2"
+   "top": "#4C7DD0"
+  },
+  "mother": {
+   "kind": "mother",
+   "top": "#E06060"
+  },
+  "teacher": {
+   "kind": "teacher",
+   "top": "#50B080"
   }
  },
  "lines": [
   {
-   "place": "kitchen",
+   "place": "garden",
    "time": "day",
    "who": "narrator",
    "on": {
-    "ibrahim": "look surprised"
+    "layla": "sit happy"
    },
    "prop": [
-    "sprout@ground"
+    "book@layla"
    ],
-   "en": "What was that little green thing on the kitchen table?",
-   "ar": "ما هذا الشيء الأخضر الصغير على طاولة المطبخ؟"
+   "en": "Layla smoothed the cover of her blue library book."
   },
   {
-   "place": "kitchen",
+   "place": "garden",
    "time": "day",
-   "who": "mama",
+   "who": "layla",
    "on": {
-    "ibrahim": "look surprised",
-    "mama": "hold happy"
+    "layla": "hold happy"
    },
    "prop": [
-    "sprout@mama"
+    "book@layla"
    ],
-   "en": "This is a sprout, Ibrahim. It is like a tiny green tree.",
-   "ar": "هذه حبة كرنب يا إبراهيم. إنها تشبه شجرة خضراء صغيرة."
+   "en": "Teacher will see how clean I kept page five!"
   },
   {
-   "place": "kitchen",
+   "place": "garden",
    "time": "day",
-   "who": "ibrahim",
+   "who": "narrator",
    "on": {
-    "ibrahim": "think sad",
-    "mama": "stand calm"
-   },
-   "prop": [],
-   "en": "I wish I could be brave and eat a tiny tree.",
-   "ar": "أتمنى أن أكون شجاعاً وآكل شجرة صغيرة."
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "zainab",
-   "on": {
-    "ibrahim": "stand calm",
-    "zainab": "clap happy"
-   },
-   "prop": [],
-   "en": "I love sprouts! They make you strong and fast.",
-   "ar": "أنا أحب الكرنب! إنه يجعلك قوياً وسريعاً."
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "point happy",
-    "zainab": "look happy"
-   },
-   "prop": [],
-   "en": "I want to be big and strong too.",
-   "ar": "أريد أن أكون كبيراً وقوياً أيضاً."
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "mama",
-   "on": {
-    "ibrahim": "look happy",
-    "mama": "stand happy"
-   },
-   "prop": [],
-   "en": "Then we must go find more sprouts for our dinner.",
-   "ar": "إذاً علينا أن نذهب لنجد المزيد من الكرنب لعشائنا."
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "jump happy",
-    "mama": "stand happy"
-   },
-   "prop": [],
-   "en": "Can we go to the market right now?",
-   "ar": "هل يمكننا الذهاب إلى السوق الآن؟"
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "mama",
-   "on": {
-    "ibrahim": "stand happy",
-    "mama": "hold happy"
+    "layla": "look surprised"
    },
    "prop": [
-    "bag@mama"
+    "pencil@layla",
+    "book@ground"
    ],
-   "en": "Yes! Grab your shoes and let us walk together.",
-   "ar": "نعم! البس حذاءك ولنمشِ معاً."
+   "en": "Slip! Her pencil skittered right across the paper."
   },
   {
-   "place": "kitchen",
+   "place": "garden",
    "time": "day",
-   "who": "zainab",
+   "who": "layla",
    "on": {
-    "ibrahim": "run happy",
-    "zainab": "run happy"
+    "layla": "think scared"
    },
-   "prop": [],
-   "en": "I will race you to the door, Ibrahim!",
-   "ar": "سأسبقك إلى الباب يا إبراهيم!"
+   "prop": [
+    "book@layla"
+   ],
+   "en": "Oh no, a long grey streak!"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "layla": "hold scared"
+   },
+   "prop": [
+    "leaf@layla",
+    "book@ground"
+   ],
+   "en": "Layla picked a green leaf from the shrub and laid it over the mark."
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "layla",
+   "on": {
+    "layla": "point scared"
+   },
+   "prop": [
+    "leaf@layla"
+   ],
+   "en": "What if this leaf blows off on the walkway?"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "layla": "hold scared"
+   },
+   "prop": [
+    "book@layla"
+   ],
+   "en": "Layla stuffed another leaf inside, then five more, then twenty."
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "layla",
+   "on": {
+    "layla": "hug scared"
+   },
+   "prop": [
+    "book@layla",
+    "leaves@ground"
+   ],
+   "en": "Stay inside, leaves! Cover every bit of pencil."
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "layla": "hold scared"
+   },
+   "prop": [
+    "umbrella@layla"
+   ],
+   "en": "She picked up the wide umbrella standing by the garden gate."
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "layla",
+   "on": {
+    "layla": "look scared"
+   },
+   "prop": [
+    "umbrella@layla",
+    "book@layla"
+   ],
+   "en": "I will hide my fat book under this big shade so Mama will not see!"
   },
   {
    "place": "street",
    "time": "day",
    "who": "narrator",
    "on": {
-    "ibrahim": "walk happy",
-    "mama": "walk happy"
+    "layla": "walk scared"
    },
    "prop": [
-    "bag@mama"
+    "book@layla"
    ],
-   "en": "The family walked down the street to the big market.",
-   "ar": "مشت العائلة في الشارع إلى السوق الكبير."
+   "en": "The library book bulged wide like a plump green bird under her arm."
   },
   {
-   "place": "market",
+   "place": "street",
+   "time": "day",
+   "who": "mother",
+   "on": {
+    "layla": "stand scared",
+    "mother": "wave surprised"
+   },
+   "prop": [
+    "umbrella@layla"
+   ],
+   "en": "Layla, why are you carrying our wide garden umbrella?"
+  },
+  {
+   "place": "street",
+   "time": "day",
+   "who": "layla",
+   "on": {
+    "layla": "hold scared",
+    "mother": "look surprised"
+   },
+   "prop": [
+    "umbrella@layla"
+   ],
+   "en": "Just keeping my book dry, Mama!"
+  },
+  {
+   "place": "street",
    "time": "day",
    "who": "narrator",
    "on": {
-    "ibrahim": "look surprised",
-    "mama": "stand happy"
-   },
-   "prop": [],
-   "en": "The market was full of colors and many new sounds.",
-   "ar": "كان السوق مليئاً بالألوان والأصوات الجديدة الكثيرة."
-  },
-  {
-   "place": "market",
-   "time": "day",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "point happy",
-    "zainab": "stand happy"
+    "layla": "run scared"
    },
    "prop": [
-    "sprout@ground"
+    "umbrella@layla"
    ],
-   "en": "Look! A whole mountain of tiny green trees!",
-   "ar": "انظر! جبل كامل من الأشجار الخضراء الصغيرة!"
+   "en": "Layla hurried ahead under the red and yellow umbrella."
   },
   {
-   "place": "market",
+   "place": "street",
    "time": "day",
-   "who": "mama",
+   "who": "layla",
    "on": {
-    "ibrahim": "look happy",
-    "mama": "hold happy"
+    "layla": "walk scared"
    },
    "prop": [
-    "sprout@mama",
-    "bag@mama"
+    "umbrella@layla"
    ],
-   "en": "These are fresh sprouts. Let us put some in our bag.",
-   "ar": "هذه حبات كرنب طازجة. لنضع بعضاً منها في حقيبتنا."
+   "en": "Nobody can look inside while this umbrella is over me."
   },
   {
-   "place": "market",
-   "time": "day",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "hold happy",
-    "mama": "stand happy"
-   },
-   "prop": [
-    "sprout@ibrahim"
-   ],
-   "en": "I will help you pick the best ones, Mama.",
-   "ar": "سأساعدكِ في اختيار الأفضل يا ماما."
-  },
-  {
-   "place": "market",
-   "time": "day",
-   "who": "zainab",
-   "on": {
-    "zainab": "wave happy",
-    "mama": "walk happy"
-   },
-   "prop": [
-    "bag@mama"
-   ],
-   "en": "Now our bag is heavy. Let us go home to eat!",
-   "ar": "حقيبتنا ثقيلة الآن. لنعد إلى المنزل لنأكل!"
-  },
-  {
-   "place": "kitchen",
+   "place": "street",
    "time": "day",
    "who": "narrator",
    "on": {
-    "ibrahim": "look happy",
-    "mama": "stand calm"
+    "layla": "walk scared"
    },
    "prop": [
-    "sprout@ground"
+    "umbrella@layla"
    ],
-   "en": "Back home, Ibrahim put one sprout on a clean plate.",
-   "ar": "في المنزل، وضع إبراهيم حبة كرنب واحدة في طبق نظيف."
+   "en": "The thick leaves rustled loudly under her arm."
   },
   {
-   "place": "kitchen",
+   "place": "street",
    "time": "day",
-   "who": "ibrahim",
+   "who": "layla",
    "on": {
-    "ibrahim": "think calm",
-    "mama": "look happy"
+    "layla": "think sad"
    },
    "prop": [
-    "plate@ibrahim"
+    "umbrella@layla"
    ],
-   "en": "I am going to try it now. It looks very crunchy.",
-   "ar": "سأجربها الآن. تبدو مقرمشة جداً."
+   "en": "My arm feels like I am carrying a sleeping sheep."
   },
   {
-   "place": "kitchen",
-   "time": "day",
-   "who": "mama",
-   "on": {
-    "ibrahim": "stand calm",
-    "mama": "hold happy"
-   },
-   "prop": [],
-   "en": "Wait, let me wash them first to make them clean.",
-   "ar": "انتظر، دعني أغسلها أولاً لتصبح نظيفة."
-  },
-  {
-   "place": "kitchen",
+   "place": "street",
    "time": "day",
    "who": "narrator",
    "on": {
-    "mama": "hold calm",
-    "ibrahim": "look happy"
-   },
-   "prop": [],
-   "en": "Splash, splash! The water was very cold on the green sprouts.",
-   "ar": "طش طش! كان الماء بارداً جداً على حبات الكرنب الخضراء."
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "hold calm",
-    "mama": "look happy"
+    "layla": "run scared"
    },
    "prop": [
-    "sprout@ibrahim"
+    "umbrella@layla"
    ],
-   "en": "I will just lick this cold sprout to see how it tastes.",
-   "ar": "سألحس حبة الكرنب الباردة هذه فقط لأعرف طعمها."
+   "en": "She ducked past the bakery window, hiding the puffy volume."
   },
   {
-   "place": "kitchen",
+   "place": "street",
    "time": "day",
-   "who": "ibrahim",
+   "who": "layla",
    "on": {
-    "ibrahim": "look surprised",
-    "zainab": "look happy"
+    "layla": "look scared"
    },
    "prop": [
-    "sprout@ibrahim"
+    "umbrella@layla"
    ],
-   "en": "Bleah! It is very bitter and hard like a stone!",
-   "ar": "يع! إنها مُرّة جداً وقاسية مثل الحجر!"
+   "en": "Almost at the school gate now."
   },
   {
-   "place": "kitchen",
-   "time": "day",
-   "who": "zainab",
-   "on": {
-    "ibrahim": "look surprised",
-    "zainab": "clap happy"
-   },
-   "prop": [],
-   "en": "Your face looks like a squeezed lemon, Ibrahim!",
-   "ar": "وجهك يبدو مثل ليمونة معصورة يا إبراهيم!"
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "think sad",
-    "mama": "stand calm"
-   },
-   "prop": [],
-   "en": "I do not like raw sprouts. They are too strong.",
-   "ar": "لا أحب الكرنب النيئ. طعمه قوي جداً."
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "point happy",
-    "mama": "stand calm"
-   },
-   "prop": [],
-   "en": "Mama, please cook it so it is not so hard.",
-   "ar": "ماما، من فضلكِ اطبخيها لكي لا تكون قاسية."
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "mama",
-   "on": {
-    "ibrahim": "look happy",
-    "mama": "hold happy"
-   },
-   "prop": [
-    "cup@mama"
-   ],
-   "en": "I will put it in this cup of warm water for a moment.",
-   "ar": "سأضعها في كوب الماء الدافئ هذا للحظة."
-  },
-  {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
    "who": "narrator",
    "on": {
-    "ibrahim": "sit calm",
-    "zainab": "sit calm"
-   },
-   "prop": [],
-   "en": "Ibrahim sat down at the table to wait for his snack.",
-   "ar": "جلس إبراهيم إلى الطاولة لينتظر وجبته الخفيفة."
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "look surprised",
-    "zainab": "look happy"
+    "layla": "walk scared",
+    "teacher": "sit happy"
    },
    "prop": [
-    "cup@ibrahim"
+    "umbrella@layla"
    ],
-   "en": "Is it soft yet? It still looks the same.",
-   "ar": "هل أصبحت طرية بعد؟ ما زال شكلها كما هو."
+   "en": "Crunch! The leaves made noise as Layla marched into classroom three."
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
-   "who": "zainab",
+   "who": "teacher",
    "on": {
-    "ibrahim": "sit calm",
-    "zainab": "point happy"
+    "layla": "stand scared",
+    "teacher": "wave happy"
    },
    "prop": [
-    "cup@ibrahim"
+    "umbrella@layla"
    ],
-   "en": "Poke it with your finger to see if it is squishy.",
-   "ar": "المسها بإصبعك لترى إن كانت لينة."
+   "en": "Good morning, Layla! Did you bring your library book?"
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
-   "who": "ibrahim",
+   "who": "layla",
    "on": {
-    "ibrahim": "hold surprised",
-    "zainab": "look happy"
+    "layla": "hold scared",
+    "teacher": "look happy"
    },
    "prop": [
-    "sprout@ibrahim"
+    "umbrella@layla"
    ],
-   "en": "It is not squishy. It is still very bouncy!",
-   "ar": "ليست لينة. لا تزال تقفز كثيراً!"
+   "en": "Yes, Teacher! It is... very full today."
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
    "who": "narrator",
    "on": {
-    "ibrahim": "stand happy",
-    "zainab": "clap happy"
+    "layla": "fall surprised",
+    "teacher": "stand surprised"
    },
-   "prop": [],
-   "en": "Ibrahim tapped the sprout on the wooden table.",
-   "ar": "نقر إبراهيم حبة الكرنب على الطاولة الخشبية."
+   "prop": [
+    "umbrella@ground"
+   ],
+   "en": "Whoosh! The wide umbrella slipped from her hand to the floor."
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
-   "who": "ibrahim",
+   "who": "layla",
    "on": {
-    "ibrahim": "look surprised",
-    "zainab": "jump happy"
+    "layla": "look scared",
+    "teacher": "look surprised"
    },
-   "prop": [],
-   "en": "Boing! The sprout is like a little green ball.",
-   "ar": "بونغ! حبة الكرنب مثل كرة خضراء صغيرة."
+   "prop": [
+    "leaves@ground"
+   ],
+   "en": "Oh dear!"
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
    "who": "narrator",
    "on": {
-    "ibrahim": "look surprised",
-    "zainab": "look surprised"
+    "layla": "stand surprised",
+    "teacher": "jump surprised"
    },
    "prop": [
-    "sprout@ground"
+    "leaves@ground"
    ],
-   "en": "The sprout bounced right off the table and onto the floor.",
-   "ar": "قفزت حبة الكرنب عن الطاولة إلى الأرض."
+   "en": "Green leaves burst out of the book like a green storm!"
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
-   "who": "ibrahim",
+   "who": "teacher",
    "on": {
-    "ibrahim": "think calm",
-    "mama": "walk calm"
+    "layla": "stand surprised",
+    "teacher": "clap happy"
    },
-   "prop": [],
-   "en": "The warm water was not enough. It needs to be soft like soup.",
-   "ar": "الماء الدافئ لم يكن كافياً. يجب أن تكون طرية مثل الحساء."
+   "prop": [
+    "leaves@ground"
+   ],
+   "en": "Goodness! It is raining garden leaves in our classroom!"
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
-   "who": "mama",
+   "who": "layla",
    "on": {
-    "ibrahim": "stand happy",
-    "mama": "stand happy"
+    "layla": "point sad",
+    "teacher": "look calm"
    },
-   "prop": [],
-   "en": "I will cook them on the stove for a long time for you.",
-   "ar": "سأطبخها على الموقد لفترة طويلة من أجلك."
+   "prop": [
+    "leaves@ground"
+   ],
+   "en": "They were protecting page five!"
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
    "who": "narrator",
    "on": {
-    "ibrahim": "look happy",
-    "mama": "hold calm"
-   },
-   "prop": [],
-   "en": "Sizzle, pop! The kitchen smells very good now.",
-   "ar": "تششش، طق! رائحة المطبخ جميلة جداً الآن."
-  },
-  {
-   "place": "kitchen",
-   "time": "day",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "sit happy",
-    "mama": "stand happy"
+    "layla": "stand sad",
+    "teacher": "hold calm"
    },
    "prop": [
-    "plate@ibrahim"
+    "book@teacher"
    ],
-   "en": "They look darker and very soft now, Mama.",
-   "ar": "تبدو أغمق وطرية جداً الآن يا ماما."
+   "en": "Teacher picked up the puffing book and blew away three last leaves."
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
-   "who": "mama",
+   "who": "teacher",
    "on": {
-    "ibrahim": "sit calm",
-    "mama": "hold happy"
+    "layla": "look calm",
+    "teacher": "look happy"
    },
    "prop": [
-    "sprout@mama"
+    "book@teacher"
    ],
-   "en": "Now it is ready. It will melt in your mouth.",
-   "ar": "الآن أصبحت جاهزة. ستذوب في فمك."
+   "en": "Ah, a little grey pencil line right here."
   },
   {
-   "place": "kitchen",
-   "time": "day",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "hold calm",
-    "zainab": "look happy"
-   },
-   "prop": [
-    "sprout@ibrahim"
-   ],
-   "en": "I will take one tiny piece and chew it very slowly.",
-   "ar": "سآخذ قطعة صغيرة جداً وأمضغها ببطء شديد."
-  },
-  {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
    "who": "narrator",
    "on": {
-    "ibrahim": "look surprised",
-    "zainab": "look surprised"
+    "layla": "look surprised",
+    "teacher": "hold happy"
    },
    "prop": [
-    "sprout@ibrahim"
+    "eraser@teacher"
    ],
-   "en": "Ibrahim took a small bite of the warm, soft sprout.",
-   "ar": "أخذ إبراهيم قضمة صغيرة من حبة الكرنب الدافئة والطرية."
+   "en": "Teacher took a pink eraser from her desk drawer."
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
-   "who": "ibrahim",
+   "who": "teacher",
    "on": {
-    "ibrahim": "jump happy",
-    "zainab": "dance happy"
+    "layla": "look surprised",
+    "teacher": "hold happy"
    },
-   "prop": [],
-   "en": "Yum! It is not bitter anymore. It is delicious!",
-   "ar": "يم! لم تعد مُرّة بعد الآن. إنها لذيذة!"
+   "prop": [
+    "eraser@teacher"
+   ],
+   "en": "Rub, rub, rub! See?"
   },
   {
-   "place": "kitchen",
+   "place": "school",
    "time": "day",
-   "who": "mama",
+   "who": "narrator",
    "on": {
-    "ibrahim": "hug happy",
-    "mama": "hold happy"
+    "layla": "jump happy",
+    "teacher": "hold happy"
+   },
+   "prop": [
+    "book@teacher"
+   ],
+   "en": "The grey line vanished in two quick swipes."
+  },
+  {
+   "place": "school",
+   "time": "day",
+   "who": "layla",
+   "on": {
+    "layla": "clap happy",
+    "teacher": "stand happy"
    },
    "prop": [],
-   "en": "I am so proud of you for trying a new food your own way.",
-   "ar": "أنا فخورة جداً بك لأنك جربت طعاماً جديداً بطريقتك الخاصة."
+   "en": "It went away just like that?"
+  },
+  {
+   "place": "school",
+   "time": "day",
+   "who": "teacher",
+   "on": {
+    "layla": "stand happy",
+    "teacher": "wave happy"
+   },
+   "prop": [],
+   "en": "Just like that."
+  },
+  {
+   "place": "school",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "layla": "look happy",
+    "teacher": "look happy"
+   },
+   "prop": [
+    "leaves@ground"
+   ],
+   "en": "Layla looked at the giant pile of leaves on her shoes."
+  },
+  {
+   "place": "school",
+   "time": "day",
+   "who": "layla",
+   "on": {
+    "layla": "dance happy",
+    "teacher": "stand happy"
+   },
+   "prop": [
+    "leaves@ground"
+   ],
+   "en": "I carried a whole tree for one pencil line!"
+  },
+  {
+   "place": "school",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "layla": "hold happy",
+    "teacher": "wave happy"
+   },
+   "prop": [
+    "broom@layla"
+   ],
+   "en": "Teacher smiled and handed Layla a little sweeping broom."
   },
   {
    "place": "bedroom",
    "time": "night",
    "who": "narrator",
    "on": {
-    "ibrahim": "sit calm"
-   },
-   "prop": [
-    "lamp@ground"
-   ],
-   "en": "The moon was high in the sky as Ibrahim got ready for sleep.",
-   "ar": "كان القمر عالياً في السماء بينما كان إبراهيم يستعد للنوم."
-  },
-  {
-   "place": "bedroom",
-   "time": "night",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "look happy",
-    "mama": "sit happy"
+    "layla": "sit calm",
+    "mother": "sit happy"
    },
    "prop": [],
-   "en": "Mama, the tiny trees were actually very good.",
-   "ar": "ماما، كانت الأشجار الصغيرة طيبة جداً في الحقيقة."
+   "en": "At bedtime, Mama brushed Layla's hair."
   },
   {
    "place": "bedroom",
    "time": "night",
-   "who": "mama",
+   "who": "mother",
    "on": {
-    "ibrahim": "sleep calm",
-    "mama": "look happy"
-   },
-   "prop": [],
-   "en": "They were, my brave boy. Now it is time to rest.",
-   "ar": "لقد كانت كذلك يا ولدي الشجاع. الآن حان وقت الراحة."
-  },
-  {
-   "place": "bedroom",
-   "time": "night",
-   "who": "ibrahim",
-   "on": {
-    "ibrahim": "sleep happy"
+    "layla": "sit calm",
+    "mother": "hold happy"
    },
    "prop": [
-    "star@sky"
+    "book@mother"
    ],
-   "en": "Goodnight, Mama. I am a big boy who eats sprouts.",
-   "ar": "تصبحين على خير يا ماما. أنا ولد كبير يأكل الكرنب."
+   "en": "Did your book make it back to the shelf?"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "layla",
+   "on": {
+    "layla": "hug happy",
+    "mother": "sit happy"
+   },
+   "prop": [],
+   "en": "Yes, flat and neat, without twenty leaves inside!"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "mother",
+   "on": {
+    "layla": "sit surprised",
+    "mother": "hold happy"
+   },
+   "prop": [
+    "leaf@mother"
+   ],
+   "en": "Look, one little green leaf was still hiding in your sock."
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "layla",
+   "on": {
+    "layla": "point happy",
+    "mother": "sit happy"
+   },
+   "prop": [
+    "leaf@layla"
+   ],
+   "en": "Put it in your notebook, Mama!"
   },
   {
    "place": "bedroom",
    "time": "night",
    "who": "narrator",
    "on": {
-    "ibrahim": "sleep calm"
+    "layla": "sleep calm",
+    "mother": "sit calm"
    },
    "prop": [
-    "star@sky"
+    "book@mother"
    ],
-   "en": "What new food would you like to try tomorrow?",
-   "ar": "ما هو الطعام الجديد الذي تود تجربته غداً؟"
+   "en": "Mama slipped the green leaf between her own pages."
   }
- ]
+ ],
+ "looked": true
 }
