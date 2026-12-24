@@ -6,6 +6,8 @@ const wait = ms => new Promise(ok => setTimeout(ok, ms));
 // Each has a free daily amount of its own (about 20 for a writer). The best comes first.
 const WRITERS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3-flash-preview'];
 const SMALL = process.env.KIRDAAR_SMALL_MODEL || 'gemini-3.5-flash-lite', LISTENER = process.env.KIRDAAR_LISTENER || 'gemini-transcribe-1';
+// Who listens to the recordings, best first. The two transcribers write Urdu in Hindi letters, so only the general ones hear Urdu.
+const GENERAL = [SMALL, 'gemini-3.1-flash-lite'], EARS = [LISTENER, 'gemini-3.5-transcribe', ...GENERAL];
 // The free plan also counts requests per minute; this is the time between two of them.
 const gap = m => (/tts/.test(m) ? 21000 : /lite/.test(m) ? 4500 : /transcribe/.test(m) ? 2200 : 13000);
 const next = {}, spent = new Set(), used = {};
@@ -42,4 +44,4 @@ async function any(models, body) {
 }
 const write = body => any(WRITERS, body);
 call.gap = gap; call.rest = 15000;
-module.exports = { call, any, write, used, spent, SMALL, LISTENER };
+module.exports = { call, any, write, used, spent, SMALL, LISTENER, GENERAL, EARS };

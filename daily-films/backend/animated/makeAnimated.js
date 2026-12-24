@@ -10,7 +10,7 @@ const path = require('path');
 const os = require('os');
 const { execFileSync, spawn } = require('child_process');
 require('dotenv').config({ path: path.join(__dirname, '..', '..', '.env'), quiet: true });
-const { call, SMALL, LISTENER } = require('./free');
+const { call, spent, GENERAL, EARS } = require('./free');
 
 const FPS = 24, RATE = 44100, PAUSE = 0.45, START = 0.9, OUTRO = 4.2;
 // Gemini's acting voices: a voice for each kind of character, and how it should be played.
@@ -49,16 +49,22 @@ function near(a, b) {
 const VOICE_MODEL = process.env.KIRDAAR_VOICE_MODEL || 'gemini-3.8-flash-tts', TOGETHER = +process.env.KIRDAAR_TOGETHER || 16;
 const asked = ({ text, voice: [, role], mood }, lang) => `Speak in ${SPOKEN[lang]}, with clear correct pronunciation, as ${role}${mood ? `, feeling ${mood}` : ''}: ${text}`;
 const keptAt = (item, lang) => path.join(__dirname, '..', 'output', 'voices', `${require('crypto').createHash('sha1').update((/2\.5-flash/.test(VOICE_MODEL) ? '' : VOICE_MODEL) + item.voice[0] + asked(item, lang)).digest('hex')}.pcm`);
-const record = async (text, name) => { const d = (await call(VOICE_MODEL, { contents: [{ parts: [{ text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: name } } } } })).inlineData?.data; return d && Buffer.from(d, 'base64'); };
+// The same voices also exist in a smaller model with a free amount of its own. It says what is left of a film
+// when the best one is used up for today, so that a day never passes without a film because of a few lines.
+const SPARE_VOICE = 'gemini-3.8-flash-lite-tts';
+const record = async (text, name, model = VOICE_MODEL) => { const d = (await call(model, { contents: [{ parts: [{ text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: name } } } } }).catch(e => { if (model === SPARE_VOICE || !e.daily) throw e; console.log('   the rest is said by the spare voice model'); return { spare: true }; })); if (d.spare) return record(text, name, SPARE_VOICE); return d.inlineData && Buffer.from(d.inlineData.data, 'base64'); };
 
-// The listener made for this comes first; when it cannot, a small general one does it. It writes Urdu in Hindi letters, so it is not asked for Urdu.
-let deaf = false;
+// The listener made for this comes first. One film needs up to 400 answers, so when the free amount of one is used up, the next takes over.
+async function listen(models, body) {
+  let last; for (const m of models) { if (spent.has(m)) { last = last || Object.assign(new Error(`Today's free amount of ${m} is used up`), { daily: true, stop: true }); continue; } try { return await call(m, body, { tries: 4 }); } catch (e) { last = e; } }
+  throw last;
+}
 async function hear(pcm, lang) {
   const wav = execFileSync(ffmpeg, ['-v', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-f', 'wav', '-'], { input: pcm, maxBuffer: 1 << 28 }).toString('base64');
   const how = { en: 'The speaker speaks English.', ur: 'The speaker speaks Pakistani Urdu; write it in Urdu (Arabic letters), as in an Urdu newspaper. Borrowed English words too: پلیز، ٹیم، کار.', ar: 'The speaker speaks Arabic; write it in Arabic letters.', hi: 'The speaker speaks Hindi; write it in Devanagari. Borrowed English words too: प्लीज़, टीम, कार.' }[lang];
   // Letters of another script say nothing about the voice, only about the listener, so it is asked again.
   const wrong = { en: /(?!\p{Script=Latin})\p{L}/u, ur: /(?!\p{Script=Arabic})\p{L}/u, ar: /(?!\p{Script=Arabic})\p{L}/u, hi: /(?!\p{Script=Devanagari})\p{L}/u }[lang]; let said = '';
-  for (let go = 1; go <= 3; go++) { const best = go === 1 && !deaf && lang !== 'ur'; said = (await call(best ? LISTENER : SMALL, { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav } }, { text: `Write down everything that is said, from the first second to the last, also when it sounds odd or wrong. ${how} If whole sentences are spoken in another language, such as instructions in English, write them down too, as they are. Only the words.` }] }], generationConfig: { temperature: go === 1 ? 0 : 0.6 } }).catch(e => { if (!best) throw e; deaf = deaf || !!e.stop; return {}; })).text || ''; if (said && (!wrong.test(said) || /pause/i.test(said))) break; }
+  for (let go = 1; go <= 3; go++) { said = (await listen(go > 1 || lang === 'ur' ? GENERAL : EARS, { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav } }, { text: `Write down everything that is said, from the first second to the last, also when it sounds odd or wrong. ${how} If whole sentences are spoken in another language, such as instructions in English, write them down too, as they are. Only the words.` }] }], generationConfig: { temperature: go === 1 ? 0 : 0.6 } })).text || ''; if (said && (!wrong.test(said) || /pause/i.test(said))) break; }
   return said.trim();
 }
 
@@ -108,16 +114,19 @@ async function speakAll(items, lang) {
   // The best take so far of every line that is not good enough yet. It is kept, also for tomorrow.
   const note = k => k.replace(/\.pcm$/, '.maybe'), held = v => { const f = note(keptAt(v, lang)); try { return JSON.parse(fs.readFileSync(`${f}.json`, 'utf-8')); } catch (e) { return { score: -1 }; } };
   const settle = v => { const k = keptAt(v, lang), f = note(k), { score, heard } = held(v); if (score < 0.85) console.log(`   ⚠️ listen to this line (${score.toFixed(2)}): ${v.text}\n      heard: ${heard}`); fs.renameSync(`${f}.pcm`, k); fs.rmSync(`${f}.json`); };
+  // What was heard is kept next to the recording: a film that stops halfway does not listen to it all again.
+  const hearOnce = async (pcm, f) => { if (fs.existsSync(f)) return fs.readFileSync(f, 'utf-8'); const said = await hear(pcm, lang); fs.writeFileSync(f, said); return said; };
   const rate = async (item, pcm, known) => {
     if (tooLong(item.text, pcm)) return console.log(`   far too long for: ${item.text}`);
     const heard = known && alike(item.text, known) >= 0.85 ? known : await hear(pcm, lang), score = alike(item.text, heard), f = note(keptAt(item, lang));
     if (score > held(item).score) { fs.writeFileSync(`${f}.pcm`, pcm); fs.writeFileSync(`${f}.json`, JSON.stringify({ score, heard })); }
     if (score >= 0.85) settle(item);
   };
-  // Below 0.85 a line is said once more; from ENOUGH on nothing is missing in it, only the listener spelled it differently.
+  // Below 0.85 a line is said again. Only before the last round is ENOUGH accepted: then the listener
+  // probably spells it differently each time. (Two mumbled words once got through because this came too early.)
   const ENOUGH = 0.78;
   for (let round = 1; round <= 3; round++) {
-    for (const v of missing()) if (held(v).score >= ENOUGH) settle(v);
+    if (round === 3) for (const v of missing()) if (held(v).score >= ENOUGH) settle(v);
     const groups = [], need = missing();
     for (const name of new Set(need.map(v => v.voice[0]))) { const own = need.filter(v => v.voice[0] === name), many = Math.ceil(own.length / TOGETHER); for (let i = 0; i < many; i++) groups.push(own.slice(Math.floor(own.length * i / many), Math.floor(own.length * (i + 1) / many))); }
     // All of them are finished before an error is passed on, so that no good recording is thrown away.
@@ -131,9 +140,9 @@ async function speakAll(items, lang) {
       // Kept until every line of it has been judged: a recording is worth more than anything else here.
       const raw = path.join(__dirname, '..', 'output', 'voices', `raw-${require('crypto').createHash('sha1').update(VOICE_MODEL + g[0].voice[0] + round + script(g, lang)).digest('hex')}.pcm`);
       const pcm = fs.existsSync(raw) ? fs.readFileSync(raw) : await record(script(g, lang), g[0].voice[0]); if (!pcm) return; fs.writeFileSync(raw, pcm);
-      const cut = g.length === 1 ? [pcm] : pieces(pcm, g.length * 3), heard = await Promise.all(cut.map(c => hear(c, lang))), at = fit(heard, g.map(v => v.text));
+      const cut = g.length === 1 ? [pcm] : pieces(pcm, g.length * 3), heard = await Promise.all(cut.map((c, i) => hearOnce(c, `${raw}.${i}.txt`))), at = fit(heard, g.map(v => v.text));
       for (const [k, p] of at.entries()) if (p && want.includes(g[k]) && !fs.existsSync(keptAt(g[k], lang))) await rate(g[k], Buffer.concat(cut.slice(...p)), heard.slice(...p).join(' '));
-      fs.rmSync(raw, { force: true });
+      fs.rmSync(raw, { force: true }); cut.forEach((c, i) => fs.rmSync(`${raw}.${i}.txt`, { force: true }));
     }));
     const bad = done.find(d => d.status === 'rejected'); if (bad) throw bad.reason;
   }
