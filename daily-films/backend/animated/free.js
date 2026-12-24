@@ -44,4 +44,4 @@ async function any(models, body) {
 }
 const write = body => any(WRITERS, body);
 call.gap = gap; call.rest = 15000;
-module.exports = { call, any, write, used, spent, SMALL, LISTENER, GENERAL, EARS };
+module.exports = { WRITERS, call, any, write, used, spent, SMALL, LISTENER, GENERAL, EARS };

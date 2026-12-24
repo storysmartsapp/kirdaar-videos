@@ -16,7 +16,7 @@ const STOCK = 8, LOW = 3, MINUTES = +process.env.KIRDAAR_MINUTES || 100; // no n
 
 // Everything that touches the world, so that a test can put something else in its place.
 function real(upload) {
-  const { makeStory, checkFilm } = require('./makeAnimated'), seo = require('../generateSEO'), tube = upload && require('../uploadYouTube');
+  const { makeStory, checkFilm, sheets } = require('./makeAnimated'), seo = require('../generateSEO'), editor = require('./editor'), tube = upload && require('../uploadYouTube');
   let youtube; if (upload) youtube = require('googleapis').google.youtube({ version: 'v3', auth: tube.getAuth() });
   const text = (s, l) => ({ title: s.title[l], lesson: s.lesson[l], scenes: s.lines.map(v => v[l]), audience: 'kids' });
   return {
@@ -26,6 +26,8 @@ function real(upload) {
     keep: s => { fs.mkdirSync(TOLD, { recursive: true }); fs.writeFileSync(path.join(TOLD, `${s.n}.json`), JSON.stringify(s, null, 1)); },
     draft: () => { const f = path.join(TOLD, 'draft.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf-8')) : null; },
     keepDraft: v => { const f = path.join(TOLD, 'draft.json'); fs.mkdirSync(TOLD, { recursive: true }); if (v) fs.writeFileSync(f, JSON.stringify(v, null, 1)); else fs.rmSync(f, { force: true }); },
+    // the content editor: first the drawn story, later the finished film
+    edit: async s => editor.pictures(s, sheets), approve: (s, l, f) => editor.approve(s, l, f),
     films: () => (upload ? queue.films(youtube) : []),
     film: async (s, l) => {
       fs.mkdirSync(OUT, { recursive: true }); const f = { film: path.join(OUT, `kirdaar-${s.n}-${l}.mp4`), short: path.join(OUT, `kirdaar-${s.n}-${l}-short.mp4`), thumb: path.join(OUT, `kirdaar-${s.n}-${l}.png`) };
@@ -49,12 +51,12 @@ function real(upload) {
 
 // The first film that is not made yet: story by story, language by language.
 function nextFilm(told, films) {
-  for (const s of told) for (const l of ORDER) if (!(s.sent && s.sent[l]) && !films.some(v => v.mark && v.mark.n === s.n && v.mark.lang === l && !v.mark.short)) return [s, l];
+  for (const s of told) if (!s.refused) for (const l of ORDER) if (!(s.sent && s.sent[l]) && !films.some(v => v.mark && v.mark.n === s.n && v.mark.lang === l && !v.mark.short)) return [s, l];
   return null;
 }
 
 async function run(d, upload, say = console.log) {
-  await d.ready(); const begun = d.now(), fresh = []; let made = 0;
+  await d.ready(); const begun = d.now(), fresh = []; let made = 0, refused = 0;
   // YouTube may need some minutes before it lists what was just sent.
   const all = async () => { const seen = await d.films(); return [...seen, ...fresh.filter(v => !seen.some(q => q.id === v.id))]; };
   for (;;) {
@@ -64,16 +66,23 @@ async function run(d, upload, say = console.log) {
     try {
       const told = d.told(); let work = nextFilm(told, films);
       if (!work) {
-        const n = (told.length ? told[told.length - 1].n : 0) + 1, seen = told.slice(-40).map(s => s.title.en), draft = d.draft() || {}; const turn = Math.floor(d.now() / 864e5);
+        const n = (told.length ? told[told.length - 1].n : 0) + 1, seen = told.slice(-40).map(s => [s.title.en, (s.lines[0] || {}).en, (s.lines[0] || {}).place, Object.entries(s.lines.reduce((a, v) => ({ ...a, [v.place]: (a[v.place] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1])[0][0]].join(' | ')), draft = d.draft() || {}; const turn = Math.floor(d.now() / 864e5);
         // A topic not told lately. The day chooses it, so one that gave no good story today is not tried again tomorrow.
         const lately = told.slice(-Math.floor(d.TOPICS.length * 0.7)).map(s => s.topic), left = d.TOPICS.filter(t => !lately.includes(t)), topic = draft.topic || left[turn % left.length];
         const s = { n, topic, ...await d.write(topic, seen, draft.turn || turn, draft, d.keepDraft) }; d.keep(s); d.keepDraft(null); say(`📖 Story ${n}: ${s.title.en}`); work = [s, ORDER[0]];
       }
       const [s, l] = work;
+      if (d.edit && !s.looked && Object.keys(s.title).length === 1) { const n = await d.edit(s); d.keep(s); say(`🧐 The editor has seen every picture of story ${s.n}, ${n} lines mended`); }
       if (!s.title[l]) { await d.translate(s, l); d.keep(s); }
       let files; for (let go = 1; !files; go++) try { files = await d.film(s, l); } catch (e) {
         if (e.stop || go === 4) throw e;
         say(`   ${e.message}`); for (const text of e.unsaid || []) if (await d.reword(s, l, text)) d.keep(s);
+      }
+      if (d.approve) try { await d.approve(s, l, files); say(`👍 The editor lets story ${s.n} ${l} go out`); } catch (e) {
+        if (!e.refused) throw e;
+        s.refused = e.message; d.keep(s); say(`✋ Story ${s.n} ${l}: ${e.message}. The next story is told instead.`);
+        if (++refused > 2) throw new Error(`Three films in a row were held back: ${e.message}`);
+        continue;
       }
       if (upload) {
         const at = queue.slot(films, d.now()), id = await d.send(s, l, files, at); s.sent = { ...s.sent, [l]: { id, at } }; d.keep(s); fresh.push({ id, at, title: s.title[l], mark: { n: s.n, lang: l, short: false } });
