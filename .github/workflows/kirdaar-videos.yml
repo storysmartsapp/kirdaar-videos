@@ -98,6 +98,13 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: node daily-films/backend/syncVideos.js
+      - name: Test the YouTube keys
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node -e "require('./daily-films/backend/syncVideos.js').readLogin(fetch, process.env).then(v => console.log('The YouTube keys work, films seen:', v.length))"
       - name: Send the lists to the app
         working-directory: app
         run: |
