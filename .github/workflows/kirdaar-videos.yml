@@ -1,0 +1,110 @@
+name: Kirdaar videos
+
+# All of Kirdaar's video work, from the story to the app:
+#   films  once a day: makes the next film (one story, a new language each day: Arabic, Hindi,
+#          Urdu, English) with its short, and queues both on YouTube, which makes them public.
+#   app    three times a day: tells the app which videos are public. This is the only thing
+#          that reaches the app's own project (kirdaarapp/Kirdaar), and only its two video lists.
+# Uses only GEMINI_FREE_KEY, a key without a payment card, so it can never cost anything.
+# To pause it, press "Disable workflow" on its page. If a run fails, GitHub sends an email.
+on:
+  schedule:
+    - cron: '17 9 * * *' # just after Google's free daily amounts start again
+    - cron: '40 14,20 * * *' # films come out at 14:00
+  workflow_dispatch:
+    inputs:
+      part:
+        description: What to do
+        type: choice
+        options: [everything, only the app list]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kirdaar-videos
+
+jobs:
+  films:
+    if: github.event.schedule != '40 14,20 * * *' && inputs.part != 'only the app list'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the tools
+        working-directory: daily-films
+        run: |
+          npm ci
+          node node_modules/ffmpeg-static/install.js
+          npx puppeteer browsers install chrome
+      - name: Bring back the voice lines recorded so far
+        uses: actions/cache/restore@v4
+        with:
+          path: daily-films/backend/output/voices
+          key: voices-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: voices-
+      - name: Make the next film and queue it
+        working-directory: daily-films/backend
+        env:
+          KIRDAAR_MINUTES: 40
+          GEMINI_FREE_KEY: ${{ secrets.GEMINI_FREE_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node animated/makeDaily.js --upload
+      - name: Remember the stories
+        if: always()
+        run: |
+          mkdir -p daily-films/backend/output/voices && find daily-films/backend/output/voices -type f -mtime +14 -delete
+          git config user.name "Kirdaar Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily-films/backend/animated/told
+          git diff --staged --quiet && exit 0
+          git commit -m "Remember the daily story"
+          git pull --rebase --autostash
+          git push
+      - name: Keep the voice lines for tomorrow
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: daily-films/backend/output/voices
+          key: voices-${{ github.run_id }}-${{ github.run_attempt }}
+
+  app:
+    needs: films
+    if: always() # also when no film could be made
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the app's two video lists
+        uses: actions/checkout@v4
+        with:
+          repository: kirdaarapp/Kirdaar
+          ref: main
+          ssh-key: ${{ secrets.KIRDAAR_APP_KEY }}
+          path: app
+          sparse-checkout: public
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Add the videos that are public now
+        env:
+          KIRDAAR_APP: ${{ github.workspace }}/app
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node daily-films/backend/syncVideos.js
+      - name: Send the lists to the app
+        working-directory: app
+        run: |
+          git config user.name "Kirdaar Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/videos.json public/parent-videos.json
+          git diff --staged --quiet && exit 0
+          git commit -m "New videos in the app"
+          git pull --rebase
+          git push
