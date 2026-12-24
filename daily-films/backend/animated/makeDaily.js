@@ -95,6 +95,7 @@ async function run(d, upload, say = console.log) {
   if (!upload) return;
   // An early warning by email, long before the channel runs dry.
   const films = await all(), left = queue.waiting(films, d.now()); say(`${made} made now, ${left} waiting.`);
+  if (!left) throw new Error('No film is waiting: tomorrow would stay empty. The next run tries again');
   // Not in the first days, while the stock is still being built.
   if (left < LOW && films.filter(v => v.mark && !v.mark.short).length > STOCK) throw new Error(`Only ${left} films are waiting. Please look at the last runs`);
 }
