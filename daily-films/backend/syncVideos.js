@@ -25,6 +25,7 @@ const SAME_STORY_MS = 45 * 60 * 1000;
 const SETTLE_MS = 60 * 60 * 1000;
 
 function detectLang(title) {
+  title = title.replace(/کردار/g, ''); // the channel's own name, also written this way in Arabic titles
   if (/[\u0900-\u097F]/.test(title)) return 'hi';
   if (/[ٹڈڑںےہکگچپھی]/.test(title)) return 'ur'; // letters Arabic doesn't use
   if (/[\u0600-\u06FF]/.test(title)) return 'ar';
@@ -97,8 +98,17 @@ function apart(items, list) {
   return list.filter(e => { const ids = Object.values(e.videos).filter(Boolean).map(v => v.youtubeId); return /^kirdaar-/.test(e.id) || !ids.length || !ids.every(id => ours.has(id)); });
 }
 
+// A film that was put under the wrong language button moves to its own, if that place is free.
+function rightButton(e) {
+  if (/^kirdaar-/.test(e.id)) return e;
+  const videos = { ...e.videos };
+  for (const [lang, v] of Object.entries(e.videos)) { const own = v && detectLang(v.title); if (own && own !== lang && !videos[own]) { videos[own] = v; videos[lang] = null; } }
+  return { ...e, videos };
+}
+
 function mergeFeed(items, kids, parents, now = Date.now()) {
-  kids = apart(items, kids); parents = apart(items, parents);
+  const moved = kids.filter(e => JSON.stringify(rightButton(e)) !== JSON.stringify(e)).length;
+  kids = apart(items, kids.map(rightButton)); parents = apart(items, parents);
   const known = new Set([...kids, ...parents].flatMap(e => Object.values(e.videos).filter(Boolean).map(v => v.youtubeId)));
   const daily = addDaily(items.filter(v => v.story && !known.has(v.youtubeId)), kids, now);
   const fresh = groupStories(items.filter(v => !v.story))
@@ -109,7 +119,7 @@ function mergeFeed(items, kids, parents, now = Date.now()) {
     .map(toEntry);
   const newest = list => [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
   return {
-    added: fresh.length + daily.added,
+    added: fresh.length + daily.added + moved,
     kids: newest([...daily.list, ...fresh.filter(e => isKidsStory(e.videos))]),
     parents: newest([...parents, ...fresh.filter(e => !isKidsStory(e.videos))]),
   };
@@ -161,5 +171,5 @@ async function run() {
   console.log(`✅ ${out.added} new. App now has ${out.kids.length} children's stories, ${out.parents.length} parenting videos set aside.`);
 }
 
-module.exports = { readChannel, readLogin, detectLang, isKidsStory, parseFeed, groupStories, toEntry, mergeFeed, readList, writeList, KIDS_FILE, PARENTS_FILE };
+module.exports = { rightButton, readChannel, readLogin, detectLang, isKidsStory, parseFeed, groupStories, toEntry, mergeFeed, readList, writeList, KIDS_FILE, PARENTS_FILE };
 if (require.main === module) run().catch(e => { console.error('❌ Sync failed:', e.message); process.exit(1); });
