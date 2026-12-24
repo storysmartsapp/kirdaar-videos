@@ -6,6 +6,8 @@ name: Kirdaar videos
 #   app    three times a day: tells the app which videos are public. This is the only thing
 #          that reaches the app's own project (kirdaarapp/Kirdaar), and only its two video lists.
 # Uses only GEMINI_FREE_KEY, a key without a payment card, so it can never cost anything.
+# It learns by itself: what people watched decides theme, kind of story, title and ending of the next films
+# (backend/animated/learn.js; what it knows is in daily-films/backend/animated/told/learned.md).
 # To pause it, press "Disable workflow" on its page. If a run fails, GitHub sends an email.
 on:
   schedule:
@@ -61,7 +63,7 @@ jobs:
           mkdir -p daily-films/backend/output/voices && find daily-films/backend/output/voices -type f -mtime +14 -delete
           git config user.name "Kirdaar Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daily-films/backend/animated/told
+          git add daily-films/backend/animated/told daily-films/backend/animated/invite
           git diff --staged --quiet && exit 0
           git commit -m "Remember the daily story"
           git pull --rebase --autostash
@@ -115,3 +117,21 @@ jobs:
           git commit -m "New videos in the app"
           git pull --rebase
           git push
+      - name: Check that the app really shows them
+        # reads the same address as the app; if a video is missing there, this run fails and GitHub sends an email
+        run: |
+          cat > check.mjs <<'END'
+          import { readFileSync } from 'node:fs';
+          const films = (list) => list.flatMap(s => Object.values(s.videos || {}).filter(Boolean).map(v => v.youtubeId));
+          const sent = films(JSON.parse(readFileSync('app/public/videos.json', 'utf8')));
+          if (!sent.length) throw new Error('The list of videos is empty.');
+          let missing = sent;
+          for (let turn = 0; turn < 16; turn++) {
+            if (turn) await new Promise(r => setTimeout(r, 15000));
+            try { const live = films(await (await fetch('https://kirdaarapp.vercel.app/videos.json?' + Date.now())).json()); missing = sent.filter(id => !live.includes(id)); } catch (e) { console.log('Not reached yet:', e.message); }
+            if (!missing.length) break;
+          }
+          if (missing.length) throw new Error('These public videos are not in the app: ' + missing.join(', '));
+          console.log('The app shows all', sent.length, 'videos.');
+          END
+          node check.mjs
