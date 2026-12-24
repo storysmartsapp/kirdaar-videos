@@ -13,8 +13,20 @@ const gap = m => (/tts/.test(m) ? 21000 : /lite/.test(m) ? 4500 : /transcribe/.t
 const next = {}, spent = new Set(), used = {};
 const over = model => Object.assign(new Error(`Today's free amount of ${model} is used up`), { daily: true, stop: true });
 
+// Google switches old models off after a while. Then the newest one of the same kind takes its place by itself.
+const gone = new Set(), heirs = {}; let known;
+function heir(model, names) {
+  const kind = m => (/tts/.test(m) ? 'tts' : /image|audio|live|embed|robot|computer|native|transcribe/.test(m) ? '' : /flash-lite/.test(m) ? 'lite' : /flash/.test(m) ? 'flash' : ''), want = /transcribe/.test(model) ? 'lite' : kind(model), v = m => +(/gemini-(\d+(?:\.\d+)?)/.exec(m) || [])[1] || 0;
+  return names.filter(m => want && kind(m) === want && v(m) && !/pro/.test(m) && !gone.has(m)).sort((a, b) => v(b) - v(a) || a.length - b.length)[0];
+}
+async function follow(model, key) {
+  gone.add(model);
+  if (!known) try { const r = await fetchWithTimeout('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000', { headers: { 'X-Goog-Api-Key': key } }, 30000); known = ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', '')); } catch (e) { return undefined; }
+  const next = heir(model, known); if (next) { heirs[model] = next; console.log(`   ${model} no longer exists; ${next} does its work`); } return next;
+}
+
 async function call(model, body, { timeout = 180000, tries = 10 } = {}) {
-  const key = process.env.GEMINI_FREE_KEY;
+  const key = process.env.GEMINI_FREE_KEY; while (heirs[model]) model = heirs[model];
   if (!key) throw Object.assign(new Error('GEMINI_FREE_KEY is missing'), { stop: true });
   for (let attempt = 1; ; attempt++) {
     if (spent.has(model)) throw over(model);
@@ -26,6 +38,7 @@ async function call(model, body, { timeout = 180000, tries = 10 } = {}) {
       const said = await res.text(); why = `${model} ${res.status}: ${said.replace(/\s+/g, ' ').slice(0, 200)}`;
       if (res.status === 429 && /limit: 0\b/.test(said)) throw Object.assign(new Error(`${model} is not in the free plan of this key`), { stop: true });
       if (res.status === 429 && /per_?day/i.test(said)) { spent.add(model); throw over(model); }
+      if (res.status === 404 && await follow(model, key)) return call(model, body, { timeout, tries });
       if (res.status >= 400 && res.status < 429) throw Object.assign(new Error(why), { stop: true });
     }
     // The free plan is often busy for some minutes. If it stays busy, tomorrow is another day.
@@ -44,4 +57,4 @@ async function any(models, body) {
 }
 const write = body => any(WRITERS, body);
 call.gap = gap; call.rest = 15000;
-module.exports = { WRITERS, call, any, write, used, spent, SMALL, LISTENER, GENERAL, EARS };
+module.exports = { heir, WRITERS, call, any, write, used, spent, SMALL, LISTENER, GENERAL, EARS };

@@ -47,8 +47,8 @@ function frames(file, count, tall) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kirdaar-look-'));
   try {
     const said = require('child_process').spawnSync(ffmpeg, ['-i', file], { encoding: 'utf8' }).stderr || '', [, h, m, s] = said.match(/Duration: (\d+):(\d+):([\d.]+)/) || [], long = h * 3600 + m * 60 + +s, out = path.join(dir, 'a.jpg');
-    // the closing card (3.6 seconds) belongs to every film
-    execFileSync(ffmpeg, ['-v', 'error', '-y', '-ss', '1', '-i', file, '-vf', `fps=${count}/${Math.max(4, long - 5)},scale=${tall ? 270 : 480}:-2,tile=${tall ? count : 4}x${tall ? 1 : Math.ceil(count / 4)}:padding=8:color=white`, '-frames:v', '1', out]);
+    // the closing card (up to 11 seconds) belongs to every film
+    execFileSync(ffmpeg, ['-v', 'error', '-y', '-ss', '1', '-i', file, '-vf', `fps=${count}/${Math.max(4, long - 12)},scale=${tall ? 270 : 480}:-2,tile=${tall ? count : 4}x${tall ? 1 : Math.ceil(count / 4)}:padding=8:color=white`, '-frames:v', '1', out]);
     return fs.readFileSync(out).toString('base64');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }

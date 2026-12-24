@@ -25,6 +25,21 @@ const FEEL = { happy: 'happy', sad: 'sad', angry: 'cross', scared: 'a little sca
 const FONTS = { en: 'Baloo2-Bold.ttf', hi: 'Baloo2-Bold.ttf', ar: 'NotoNaskhArabic-Bold.ttf', ur: 'NotoNastaliqUrdu-Bold.ttf' };
 const MORE = { en: 'See the full story on Kirdaar!', ur: 'پوری کہانی کردار پر دیکھیں!', ar: 'شاهد القصة كاملة على قناة كردار!', hi: 'पूरी कहानी किरदार पर देखें!' };
 const BYE = { en: 'A new video every day. Subscribe!', ur: 'ہر روز نئی ویڈیو۔ سبسکرائب کریں!', ar: 'فيديو جديد كل يوم. اشترك معنا!', hi: 'हर दिन नया वीडियो। सब्सक्राइब करें!' };
+// The hook at the end of every film and short: the real app being played on a phone, and one friendly line. It names mum and dad,
+// because YouTube does not allow children's videos to push children to get something. The recordings are kept in animated/invite/,
+// so each is made only once; as long as one is missing the words are only shown.
+const APP = { en: 'Free on Google Play', ur: 'گوگل پلے پر مفت', ar: 'مجانًا على جوجل بلاي', hi: 'गूगल प्ले पर मुफ़्त' };
+const FORYOU = { en: 'Play and learn with Kirdaar!', ur: 'کردار کے ساتھ کھیلیں اور سیکھیں!', ar: 'العب وتعلّم مع كردار!', hi: 'किरदार के साथ खेलो और सीखो!' };
+const INVITE = {
+  en: 'This app is for you! Play, and learn lots of new things. Get Kirdaar together with Mum or Dad.', ur: 'یہ ایپ آپ کے لیے ہے! کھیلیں، اور بہت کچھ سیکھیں۔ امی ابو کے ساتھ کردار ڈاؤن لوڈ کریں۔',
+  ar: 'هذا التطبيق لك! العب، وتعلّم أشياء كثيرة. حمّل كردار مع ماما أو بابا.', hi: 'यह ऐप आपके लिए है! खेलो, और बहुत कुछ सीखो। मम्मी पापा के साथ किरदार डाउनलोड करो।',
+};
+const HOOKS = ['paint', 'balloon', 'monster']; // animated/invite/<name>.jpg: 72 pictures of the app, 12 a second
+const invitation = async lang => {
+  const f = path.join(__dirname, 'invite', `${lang}.pcm`);
+  if (!fs.existsSync(f)) try { const [made] = await speakAll([{ text: INVITE[lang], voice: VOICES.narrator, mood: 'happy' }], lang); fs.copyFileSync(made, f); } catch (e) { console.log(`   the invitation is only shown today: ${e.message.slice(0, 80)}`); return null; }
+  return decode(f);
+};
 const SHORT = [24, 55]; // the upright teaser stops somewhere between these seconds of the story
 
 let ffmpeg = 'ffmpeg';
@@ -241,6 +256,7 @@ async function openStage(page, story) {
   await page.goto(require('url').pathToFileURL(path.join(__dirname, 'stage.html')).href);
   await page.evaluate(async d => { const f = new FontFace('Story', `url(${d})`); await f.load(); document.fonts.add(f); }, story.fontData);
   await page.evaluate(async ([d, l]) => { const f = new FontFace('Brand', `url(${d})`); await f.load(); document.fonts.add(f); await window.setLogo(l); }, BRAND);
+  if (story.play) await page.evaluate(u => window.setPlay(u), inline('image/jpeg', path.join(__dirname, 'invite', `${story.play}.jpg`)));
   await page.evaluate(s => window.setStory(s), { ...story, fontData: null });
 }
 
@@ -312,7 +328,9 @@ async function render(story, outFile, tmp, sound = 'mix.wav') {
 }
 
 // Lays the voices on a time line and mixes in the music.
-function timeline(story, lang, clips, outro) {
+function timeline(story, lang, clips, outro, last) {
+  // the closing card stays until the invitation has been said
+  if (last) outro = Math.max(outro, last.length / RATE + 2);
   const same = (a, b) => (a.scene ? a.scene === b.scene : a.place === b.place && a.time === b.time);
   let t = START;
   const lines = clips.map((clip, i) => {
@@ -322,10 +340,11 @@ function timeline(story, lang, clips, outro) {
   });
   const end = lines[lines.length - 1].end + outro, voice = new Float32Array(Math.ceil(end * RATE));
   clips.forEach((c, i) => { let peak = 0; for (const v of c) peak = Math.max(peak, Math.abs(v)); const g = 0.75 / (peak || 1), s = Math.floor(lines[i].start * RATE); c.forEach((v, j) => { voice[s + j] = v * g; }); });
+  if (last) { let peak = 0; for (const v of last) peak = Math.max(peak, Math.abs(v)); const g = 0.75 / (peak || 1), s = Math.floor((lines[lines.length - 1].end + 1.2) * RATE); for (let j = 0; j < last.length && s + j < voice.length; j++) voice[s + j] += last[j] * g; }
   // Mouths follow the real loudness of each voice.
   const step = RATE / FPS, rms = Array.from({ length: Math.ceil(end * FPS) }, (_, f) => { let q = 0; for (let i = Math.floor(f * step); i < (f + 1) * step; i++) q += (voice[i] || 0) ** 2; return +Math.min(1, Math.sqrt(q / step) * 4).toFixed(3); });
   const bed = music(end, lines, [...story.title.en].reduce((a, q) => a + q.codePointAt(0), 0));
-  return { lines, rms, end, mix: voice.map((v, i) => v + bed[i] * 0.55 * Math.min(1, (end - i / RATE) / 2)) };
+  return { lines, rms, end, card: outro - 0.6, mix: voice.map((v, i) => v + bed[i] * 0.55 * Math.min(1, (end - i / RATE) / 2)) };
 }
 
 // Makes the film, the upright teaser and the picture for one language.
@@ -354,8 +373,8 @@ async function makeStory(story, lang, names) {
   try {
     const voiceOf = who => voiceFor(story, who);
     const clips = (await speakAll(story.lines.map(l => ({ text: l[lang], voice: voiceOf(l.who), mood: FEEL[String((l.on || {})[l.who]).split(' ')[1]] })), lang)).map(decode);
-    const look = { fps: FPS, lang, seed: story.n || 1, title: (story.hook || {})[lang], hook: 3.2, cast: story.cast || {}, font: 'Story', name: story.title[lang], bye: BYE[lang], fontData: 'data:font/ttf;base64,' + fs.readFileSync(path.join(__dirname, '..', 'fonts', FONTS[lang])).toString('base64') };
-    const film = timeline(story, lang, clips, OUTRO); writeWav(path.join(tmp, 'mix.wav'), film.mix);
+    const look = { fps: FPS, lang, seed: story.n || 1, title: (story.hook || {})[lang], hook: 3.2, cast: story.cast || {}, font: 'Story', name: story.title[lang], bye: BYE[lang], app: APP[lang], forYou: FORYOU[lang], play: HOOKS.includes(story.app) ? story.app : HOOKS[(story.n || 0) % HOOKS.length], fontData: 'data:font/ttf;base64,' + fs.readFileSync(path.join(__dirname, '..', 'fonts', FONTS[lang])).toString('base64') };
+    const last = await invitation(lang), film = timeline(story, lang, clips, OUTRO, last); writeWav(path.join(tmp, 'mix.wav'), film.mix);
     if (story.cast) { const air = await floats({ ...look, ...film, mix: null }); if (air.length) throw new Error(`Somebody hangs in the air (${air.join('; ')})`); }
     { const cut = await cutOff({ ...look, ...film, mix: null }); if (cut.length) console.log(`   ⚠️ not wholly in the film: ${cut.join(', ')}`); }
     if (names.film) { // without it, only the short and the picture are made again
@@ -368,7 +387,7 @@ async function makeStory(story, lang, names) {
       await poster({ ...look, ...film, mix: null }, (best.start + best.end) / 2, names.thumb, tmp);
       if (!names.short) return;
       const few = clips.slice(0, cliff(story.lines, clips.map(c => c.length / RATE)));
-      const teaser = timeline(story, lang, few, OUTRO); writeWav(path.join(tmp, 'tall.wav'), teaser.mix);
+      const teaser = timeline(story, lang, few, OUTRO, last); writeWav(path.join(tmp, 'tall.wav'), teaser.mix);
       const upright = { ...look, ...teaser, mix: null, tall: true, title: (story.hook || {})[lang] || story.title[lang], hook: 3.2, bye: MORE[lang] };
       const cut = await cutOff(upright); if (cut.length) console.log(`   ⚠️ not wholly in the short: ${cut.join(', ')}`);
       await render(upright, names.short, tmp, 'tall.wav');
@@ -384,7 +403,7 @@ function checkFilm(file, least, size = '1920x1080') {
   if (!(long >= least) || !(loud > -30) || !/Video: h264/.test(said) || !said.includes(size)) throw new Error(`${path.basename(file)} is not right: ${Math.round(long)} seconds, sound ${loud} dB`);
 }
 
-module.exports = { hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
+module.exports = { HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
 if (require.main === module) {
   const [file, lang = 'ur', outDir = path.join(__dirname, '..', 'output')] = process.argv.slice(2);
   const story = JSON.parse(fs.readFileSync(file, 'utf-8')), base = path.join(outDir, `${story.id}-${lang}`);

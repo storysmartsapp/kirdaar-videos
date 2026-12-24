@@ -28,9 +28,9 @@ function rival(films, now = Date.now()) {
 // Our newest videos, private ones with their publishing time too.
 async function films(youtube) {
   const opt = { timeout: 30000 }, me = (await youtube.channels.list({ part: ['contentDetails'], mine: true }, opt)).data.items[0], ids = []; let page;
-  for (let i = 0; i < 4; i++) { const r = (await youtube.playlistItems.list({ part: ['contentDetails'], playlistId: me.contentDetails.relatedPlaylists.uploads, maxResults: 50, pageToken: page }, opt)).data; ids.push(...r.items.map(v => v.contentDetails.videoId)); page = r.nextPageToken; if (!page) break; }
+  for (let i = 0; i < 6; i++) { const r = (await youtube.playlistItems.list({ part: ['contentDetails'], playlistId: me.contentDetails.relatedPlaylists.uploads, maxResults: 50, pageToken: page }, opt)).data; ids.push(...r.items.map(v => v.contentDetails.videoId)); page = r.nextPageToken; if (!page) break; }
   const out = [];
-  for (let i = 0; i < ids.length; i += 50) for (const v of (await youtube.videos.list({ part: ['snippet', 'status'], id: ids.slice(i, i + 50), maxResults: 50 }, opt)).data.items) out.push({ id: v.id, title: v.snippet.title, at: v.status.publishAt || v.snippet.publishedAt, mark: markOf(v.snippet.description) });
+  for (let i = 0; i < ids.length; i += 50) for (const v of (await youtube.videos.list({ part: ['snippet', 'status', 'statistics'], id: ids.slice(i, i + 50), maxResults: 50 }, opt)).data.items) { const m = markOf(v.snippet.description); out.push({ id: v.id, title: v.snippet.title, at: v.status.publishAt || v.snippet.publishedAt, mark: m, lang: m ? m.lang : v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage, short: m ? m.short : /#shorts/i.test(v.snippet.title + v.snippet.description), views: v.status.privacyStatus === 'public' ? +(v.statistics || {}).viewCount || 0 : undefined }); }
   return out;
 }
 module.exports = { mark, markOf, slot, waiting, rival, films };

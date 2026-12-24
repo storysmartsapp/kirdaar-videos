@@ -7,30 +7,21 @@ const free = require('./free');
 
 const LANGS = { ur: 'Urdu (as spoken in Pakistan, in Urdu script)', ar: 'simple Modern Standard Arabic', hi: 'Hindi (in Devanagari)' };
 // Things small children live through every week. No topic asks for religious rulings.
-const TOPICS = ['sharing something small', 'telling the truth after breaking something', 'a first day at school', 'being scared of the dark', 'waiting for your turn', 'losing a game kindly', 'saying sorry to a friend', 'helping a grandparent', 'trying again after falling', 'being kind to an animal', 'a new baby in the house', 'missing someone who is far away', 'keeping a promise', 'being the new child', 'planting and waiting', 'cleaning up together', 'feeling jealous', 'feeling angry and calming down', 'getting lost and asking the right person for help', 'crossing the road safely', 'washing hands', 'tasting a new food', 'sleeping without a screen', 'finding money that is not yours', 'speaking up when someone is teased', 'a rainy day with nothing to do', 'learning to read', 'counting while shopping', 'where the moon goes', 'why leaves fall', 'how bread is made', 'thanking someone nobody thanks', 'a visit to the doctor', 'making a gift by hand', 'taking care of a library book', 'saving water',
-  // home and family
-  "a cousin who comes to stay", "the one chair everybody wants", "grandfather's old radio", "the night the electricity went off", "a quarrel over the window seat", "a father who tries to plait hair", "packing for a journey", "the last piece of something", "a big sister who suddenly has no time", "moving to another house",
-  // school and friends
-  "a friend who moves away", "the school play and one line to say", "a child who does not speak the language yet", "being chosen last", "a borrowed pencil", "the class plant in the holidays", "a friend who uses a wheelchair and is the fastest thinker", "a secret that is not nice to keep", "a new teacher", "a team with too many captains",
-  // work people do
-  "a day with the baker before sunrise", "the woman who drives the train", "a farmer waiting for rain", "how a letter finds its house", "the man who mends shoes", "who cleans the street when we sleep", "the doctor who was once afraid of doctors", "a tailor and a coat that grew too small",
-  // nature and science
-  "a snail that crosses the path", "where rain goes", "why the moon follows us", "ants and one crumb", "a seed that does not come up", "how a shadow grows", "echoes in the mountains", "a bird that builds in a wrong place", "why the sea is salty", "bees and the garden", "what is under the snow", "the first star in the evening",
-  // body and health
-  "a loose tooth", "new glasses", "a plaster on the knee", "the hiccups", "brushing teeth when nobody looks", "being ill in bed", "a visit to the hospital to cheer someone up",
-  // town and travel
-  "a train in the wrong direction", "the longest queue", "a lost umbrella that travels", "a map drawn by a child", "the bridge over the river", "a bus full of strangers", "sleeping under the open sky on the roof",
-  // making and playing
-  "a kite that will not fly", "a boat made of paper", "a drum too loud for the house", "a game without any toys", "building a den", "a cake without the main thing in it", "a drawing nobody understands", "a race that the slowest one wins", "a puppet show for one person", "a song that got stuck in everybody's head",
-  // money and things
-  "saving coins for something and then changing one's mind", "repairing instead of buying", "a swap one regrets", "a toy that is loved too much", "a market where one can only pay with stories",
-  // pretend and wonder
-  "a cardboard box that is a rocket", "a bed that is a ship", "a town at the bottom of the sea", "a cloud that wants to come down", "a day when everything is the other way round", "a museum of little things",
-  // old times and memory
-  "a photograph with an unknown person", "grandmother as a naughty child", "a recipe nobody wrote down", "a tree that is older than the house", "a word only our family uses",
-  // feelings nobody names
-  "being proud and a little ashamed", "missing the old house", "being happy for someone and sad for oneself", "wanting to be big and small on the same day", "a silence after a quarrel", "being bored until something happens", "being brave in a very quiet way",
-];
+const THEMES = {
+  'everyday life': ['sharing something small', 'telling the truth after breaking something', 'a first day at school', 'being scared of the dark', 'waiting for your turn', 'losing a game kindly', 'saying sorry to a friend', 'helping a grandparent', 'trying again after falling', 'being kind to an animal', 'a new baby in the house', 'missing someone who is far away', 'keeping a promise', 'being the new child', 'planting and waiting', 'cleaning up together', 'feeling jealous', 'feeling angry and calming down', 'getting lost and asking the right person for help', 'crossing the road safely', 'washing hands', 'tasting a new food', 'sleeping without a screen', 'finding money that is not yours', 'speaking up when someone is teased', 'a rainy day with nothing to do', 'learning to read', 'counting while shopping', 'where the moon goes', 'why leaves fall', 'how bread is made', 'thanking someone nobody thanks', 'a visit to the doctor', 'making a gift by hand', 'taking care of a library book', 'saving water'],
+  'home and family': ["a cousin who comes to stay", "the one chair everybody wants", "grandfather's old radio", "the night the electricity went off", "a quarrel over the window seat", "a father who tries to plait hair", "packing for a journey", "the last piece of something", "a big sister who suddenly has no time", "moving to another house"],
+  'school and friends': ["a friend who moves away", "the school play and one line to say", "a child who does not speak the language yet", "being chosen last", "a borrowed pencil", "the class plant in the holidays", "a friend who uses a wheelchair and is the fastest thinker", "a secret that is not nice to keep", "a new teacher", "a team with too many captains"],
+  'work people do': ["a day with the baker before sunrise", "the woman who drives the train", "a farmer waiting for rain", "how a letter finds its house", "the man who mends shoes", "who cleans the street when we sleep", "the doctor who was once afraid of doctors", "a tailor and a coat that grew too small"],
+  'nature and science': ["a snail that crosses the path", "where rain goes", "why the moon follows us", "ants and one crumb", "a seed that does not come up", "how a shadow grows", "echoes in the mountains", "a bird that builds in a wrong place", "why the sea is salty", "bees and the garden", "what is under the snow", "the first star in the evening"],
+  'body and health': ["a loose tooth", "new glasses", "a plaster on the knee", "the hiccups", "brushing teeth when nobody looks", "being ill in bed", "a visit to the hospital to cheer someone up"],
+  'town and travel': ["a train in the wrong direction", "the longest queue", "a lost umbrella that travels", "a map drawn by a child", "the bridge over the river", "a bus full of strangers", "sleeping under the open sky on the roof"],
+  'making and playing': ["a kite that will not fly", "a boat made of paper", "a drum too loud for the house", "a game without any toys", "building a den", "a cake without the main thing in it", "a drawing nobody understands", "a race that the slowest one wins", "a puppet show for one person", "a song that got stuck in everybody's head"],
+  'money and things': ["saving coins for something and then changing one's mind", "repairing instead of buying", "a swap one regrets", "a toy that is loved too much", "a market where one can only pay with stories"],
+  'pretend and wonder': ["a cardboard box that is a rocket", "a bed that is a ship", "a town at the bottom of the sea", "a cloud that wants to come down", "a day when everything is the other way round", "a museum of little things"],
+  'old times and memory': ["a photograph with an unknown person", "grandmother as a naughty child", "a recipe nobody wrote down", "a tree that is older than the house", "a word only our family uses"],
+  'feelings nobody names': ["being proud and a little ashamed", "missing the old house", "being happy for someone and sad for oneself", "wanting to be big and small on the same day", "a silence after a quarrel", "being bored until something happens", "being brave in a very quiet way"],
+};
+const TOPICS = Object.values(THEMES).flat();
 
 // Our own story, shown to the writer as the standard to reach.
 const loose = s => ({ title: s.title.en || s.title, hook: (s.hook || {}).en || s.hook || 'Who will still be dry when it stops?', lesson: s.lesson.en || s.lesson, cast: Object.entries(s.cast).map(([id, c]) => ({ id, ...c })),
@@ -64,13 +55,13 @@ const KINDS = [
 const OPENINGS = ['a character already in the middle of doing something', 'a character saying one surprising sentence', 'a sound, and somebody wondering about it', 'a character who says no', 'two characters who are already disagreeing', 'the narrator telling one odd fact about this child', 'a promise somebody makes', 'something falling, rolling away or arriving'];
 const ENDINGS = ['a joke that comes back from the beginning', 'a quiet picture without any lesson in words', 'a new small question of the child', 'somebody else now doing what the child did', 'a thing put away carefully until tomorrow'];
 // Before the story the writer thinks of six, and takes the one a child would tell to a friend.
-const IDEAS = (topic, seen, turn) => `You are a children's author who has raised children in a big South Asian or Arab family and remembers what they really did and said.
+const IDEAS = (topic, seen, turn, learned = '') => `You are a children's author who has raised children in a big South Asian or Arab family and remembers what they really did and said.
 Think of six different ideas for a short film for children aged 3 to 8 about: ${topic}. The leading child is ${LEADS[turn % LEADS.length]}.
 Kind of story: ${KINDS[turn % KINDS.length]}
 Each idea must grow from one true little thing: a habit, a mistake, a misunderstanding, an object with a history, something only this family does. Say exactly what the child wants and why today, what goes wrong, and one picture nobody would expect but everybody understands. Not a lesson with a story around it. It must be possible with these places: ${WORDS.place.join(', ')}; these beings: ${WORDS.kind.join(', ')}; and these things: ${WORDS.prop.join(', ')}.
 Nothing dangerous to copy, nothing religious, no magic, no shopping for its own sake.
 Do not come near these stories:\n${seen.join('\n')}
-Then choose the best of the six: the one with the most surprising but logical turn, that a child would tell a friend the next day. Return the six in one sentence each, and the chosen one written out in 80 to 120 words, with its turn and its ending.`;
+${learned ? `${learned}\n` : ''}Then choose the best of the six: the one with the most surprising but logical turn, that a child would tell a friend the next day. Return the six in one sentence each, and the chosen one written out in 80 to 120 words, with its turn and its ending.`;
 const PROMPT = (topic, seen, turn = 0, idea = '') => `You write short animated films for children aged 3 to 8 on the channel Kirdaar.
 Write one new story about: ${topic}.
 ${idea ? `Tell this idea, and keep what is special in it:\n${idea}\n` : ''}
@@ -178,9 +169,9 @@ const judgeWords = (name, en, t) => judge(`You are a native editor of ${name} fo
 
 // The story in English, with its pictures. draft: what an earlier day got done before its free amount
 // was used up ({ topic, turn, note, tries, story }); keep: saves it.
-async function write(topic, seen, turn = 0, draft = {}, keep = () => {}) {
+async function write(topic, seen, turn = 0, draft = {}, keep = () => {}, learned = '') {
   let { note = '', story: begun, tries = 0, idea = '' } = draft, story;
-  if (!idea && !begun) try { idea = (await ask(IDEAS(topic, seen, turn), obj({ ideas: list(str), chosen: str }))).chosen || ''; keep({ topic, turn, note, tries, idea }); console.log(`   idea: ${idea}`); } catch (e) { if (e.stop) throw e; }
+  if (!idea && !begun) try { idea = (await ask(IDEAS(topic, seen, turn, learned), obj({ ideas: list(str), chosen: str }))).chosen || ''; keep({ topic, turn, note, tries, idea }); console.log(`   idea: ${idea}`); } catch (e) { if (e.stop) throw e; }
   for (let i = tries; ; i++) {
     // From the sixth try on only unsafe things count: by then the rest has been mended again and again.
     let bad; story = null; try { story = begun || strict(await ask(PROMPT(topic, seen, turn, idea) + note, SHAPE)); begun = null; keep({ topic, turn, note, tries: i, idea, story }); bad = faults(story); if (story.lines.length < 38) bad.push(`only ${story.lines.length} lines; write at least 42`); if (!bad.length && i < 5) bad = stale(story, seen); if (!bad.length) bad = await judgeStory(story, i >= 5); } catch (e) { if (e.stop) throw e; bad = [e.message]; }
@@ -228,4 +219,4 @@ async function reword(film, l, text) {
   if (l !== 'en' && (await judgeWords(LANGS[l], { line: film.lines[i].en }, { line: v })).length) return false;
   film.lines[i][l] = v; return true;
 }
-module.exports = { stale, KINDS, OPENINGS, ENDINGS, PROMPT, nameIn, judgeStory, write, translate, reword, faults, okWords, TOPICS };
+module.exports = { THEMES, judge, stale, KINDS, OPENINGS, ENDINGS, PROMPT, nameIn, judgeStory, write, translate, reword, faults, okWords, TOPICS };
