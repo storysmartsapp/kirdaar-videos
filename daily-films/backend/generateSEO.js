@@ -23,6 +23,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 // comes back as HTTP 200 with zero candidates, which used to look
 // identical to "the model just didn't answer" with no way to tell them apart.
 async function callGeminiJSON(prompt) {
+  if (process.env.GEMINI_FREE_KEY && process.env.KIRDAAR_SMALL_MODEL) { const free = require('./animated/free'); return JSON.parse(((await free.any(free.GENERAL, { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })).text || '').replace(/```json|```/g, '').trim()); }
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + (process.env.KIRDAAR_SMALL_MODEL || 'gemini-2.5-flash') + ':generateContent?key=' + GEMINI_KEY;
   const res = await fetchWithTimeout(url, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -160,7 +161,7 @@ async function makeSEO(story, langName, extraNote) {
 // built to drive curiosity rather than summarize — the whole point of the
 // teaser is that it does NOT give away the lesson, so viewers click through
 // to the full video for that.
-async function makeShortSEO(story, langName, fullVideoUrl) {
+async function makeShortSEO(story, langName, fullVideoUrl, extraNote) {
   const isParents = story.audience === 'parents';
   const prompt = `You are a YouTube Shorts SEO expert for a ${isParents ? 'parenting & family life-skills' : "kids' educational bedtime story"} channel called Kirdaar.
 Write a curiosity-driving, click-worthy YouTube Shorts title and description in ${langName} for a short teaser clip of this story. The teaser only shows the SETUP, not the ending or the lesson — the description should tease that there's more without revealing it, and should tell viewers to watch the full story linked below for the ending and the lesson.
@@ -169,7 +170,7 @@ Story title: ${story.title}
 Lesson (do NOT reveal this in the short's title/description): ${story.lesson}
 ${(story.scenes || []).length ? `What the teaser shows, and nothing more: ${story.scenes.slice(0, 12).join(' ')}
 Say only what really happens there. Do not invent a friend, a quarrel, magic or anything else; ask a question instead.
-` : ''}
+` : ''}${extraNote || ''}
 Return ONLY valid JSON, no extra text:
 {
   "title": "under 60 chars, curiosity-driving, must include the literal text #Shorts at the end, ${langName}",
@@ -225,7 +226,7 @@ async function run() {
   console.log('\n💾 Saved seo.json\n');
 }
 
-module.exports = { oneScript, makeSEO, makeShortSEO, finish, appendAppCTA };
+module.exports = { APP_CTA, oneScript, makeSEO, makeShortSEO, finish, appendAppCTA };
 
 // Only auto-run the full SEO generation when this file is executed
 // directly (node generateSEO.js) — uploadYouTube.js also imports

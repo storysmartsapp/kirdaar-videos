@@ -73,14 +73,17 @@ function groupStories(items) {
   return groups;
 }
 
-// The daily films: one story, a new language each day. Each joins the story it belongs to.
+// The daily films: one story, a new language each day. Each joins the story it belongs to, and the story takes the
+// date of its newest language: otherwise today's film would stand below older stories.
 function addDaily(items, kids, now) {
   let added = 0; const list = kids.map(e => ({ ...e, videos: { ...e.videos } }));
   for (const v of [...items].sort((a, b) => new Date(a.published) - new Date(b.published))) {
     if (new Date(v.published) > now) continue;
-    const id = `kirdaar-${v.story}`, { lang } = v; let e = list.find(q => q.id === id);
+    const id = `kirdaar-${v.story}`, { lang } = v; let e = list.find(q => q.id === id), fresh = false;
     if (!e) list.push(e = { id, date: new Date(v.published).toISOString(), lesson: '', category: 'Stories', videos: { en: null, ar: null, hi: null, ur: null } });
-    if (!e.videos[lang]) { e.videos[lang] = { title: v.title, youtubeId: v.youtubeId }; added++; }
+    if (!e.videos[lang]) { e.videos[lang] = { title: v.title, youtubeId: v.youtubeId }; fresh = true; }
+    if (e.videos[lang].youtubeId === v.youtubeId && new Date(v.published) > new Date(e.date)) { e.date = new Date(v.published).toISOString(); fresh = true; }
+    if (fresh) added++;
   }
   return { list, added };
 }
@@ -110,7 +113,7 @@ function mergeFeed(items, kids, parents, now = Date.now()) {
   const moved = kids.filter(e => JSON.stringify(rightButton(e)) !== JSON.stringify(e)).length;
   kids = apart(items, kids.map(rightButton)); parents = apart(items, parents);
   const known = new Set([...kids, ...parents].flatMap(e => Object.values(e.videos).filter(Boolean).map(v => v.youtubeId)));
-  const daily = addDaily(items.filter(v => v.story && !known.has(v.youtubeId)), kids, now);
+  const daily = addDaily(items.filter(v => v.story), kids, now);
   const fresh = groupStories(items.filter(v => !v.story))
     .filter(g => now - new Date(g.date) > SETTLE_MS)
     // The feed only holds 15 videos, so its oldest story can be cut in half;
@@ -118,7 +121,7 @@ function mergeFeed(items, kids, parents, now = Date.now()) {
     .filter(g => !Object.values(g.videos).some(v => known.has(v.youtubeId)))
     .map(toEntry);
   const newest = list => [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
-  return {
+  return { // `added` is 0 only when the lists stay exactly as they are
     added: fresh.length + daily.added + moved,
     kids: newest([...daily.list, ...fresh.filter(e => isKidsStory(e.videos))]),
     parents: newest([...parents, ...fresh.filter(e => !isKidsStory(e.videos))]),
