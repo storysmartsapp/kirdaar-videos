@@ -2,13 +2,19 @@
  "n": 2,
  "topic": "taking care of a library book",
  "title": {
-  "en": "The Leafy Library Book"
+  "en": "The Leafy Library Book",
+  "ar": "كتاب المكتبة المورق",
+  "hi": "पत्तियों वाली लाइब्रेरी की किताब"
  },
  "hook": {
-  "en": "Why is the library book wearing leaves?"
+  "en": "Why is the library book wearing leaves?",
+  "ar": "لماذا يرتدي كتاب المكتبة أوراق الشجر؟",
+  "hi": "लाइब्रेरी की किताब ने इतनी सारी पत्तियां क्यों ओढ़ रखी हैं?"
  },
  "lesson": {
-  "en": "Hiding a tiny mark takes far more work than fixing it."
+  "en": "Hiding a tiny mark takes far more work than fixing it.",
+  "ar": "إخفاء الخطأ الصغير يتطلب جهداً أكبر بكثير من إصلاحه.",
+  "hi": "एक छोटे से निशान को छुपाना, उसे साफ़ करने से कहीं ज़्यादा मुश्किल होता है।"
  },
  "cast": {
   "layla": {
@@ -35,7 +41,9 @@
    "prop": [
     "book@layla"
    ],
-   "en": "Layla smoothed the cover of her blue library book."
+   "en": "Layla smoothed the cover of her blue library book.",
+   "ar": "مسدت ليلى غلاف كتاب المكتبة الأزرق برفق.",
+   "hi": "लैला ने अपनी लाइब्रेरी की नीली किताब की जिल्द को प्यार से सहलाया।"
   },
   {
    "place": "garden",
@@ -47,7 +55,9 @@
    "prop": [
     "book@layla"
    ],
-   "en": "Teacher will see how clean I kept page five!"
+   "en": "Teacher will see how clean I kept page five!",
+   "ar": "سترى المعلمة كم حافظت على نظافة الصفحة الخامسة!",
+   "hi": "टीचर देखेंगी कि मैंने पांचवां पन्ना कितना साफ़-सुथरा रखा है!"
   },
   {
    "place": "garden",
@@ -60,7 +70,9 @@
     "pencil@layla",
     "book@ground"
    ],
-   "en": "Slip! Her pencil skittered right across the paper."
+   "en": "Slip! Her pencil skittered right across the paper.",
+   "ar": "وفجأة! انزلق قلم الرصاص وخط على الورقة.",
+   "hi": "फिसल! उसकी पेंसिल सरककर सीधे पन्ने पर खिंच गई।"
   },
   {
    "place": "garden",
@@ -72,7 +84,9 @@
    "prop": [
     "book@layla"
    ],
-   "en": "Oh no, a long grey streak!"
+   "en": "Oh no, a long grey streak!",
+   "ar": "أوه لا، خط رمادي طويل!",
+   "hi": "अरे नहीं, एक लंबी सलेटी लकीर!"
   },
   {
    "place": "garden",
@@ -85,7 +99,9 @@
     "leaf@layla",
     "book@ground"
    ],
-   "en": "Layla picked a green leaf from the shrub and laid it over the mark."
+   "en": "Layla picked a green leaf from the shrub and laid it over the mark.",
+   "ar": "قطفت ليلى ورقة شجر خضراء ووضعتها فوق الأثر.",
+   "hi": "लैला ने झाड़ी से एक हरी पत्ती तोड़ी और उस निशान के ऊपर रख दी।"
   },
   {
    "place": "garden",
@@ -97,7 +113,9 @@
    "prop": [
     "leaf@layla"
    ],
-   "en": "What if this leaf blows off on the walkway?"
+   "en": "What if this leaf blows off on the walkway?",
+   "ar": "وماذا لو طارت الورقة على الممر؟",
+   "hi": "अगर रास्ते में यह पत्ती हवा से उड़ गई तो क्या होगा?"
   },
   {
    "place": "garden",
@@ -109,7 +127,9 @@
    "prop": [
     "book@layla"
    ],
-   "en": "Layla stuffed another leaf inside, then five more, then twenty."
+   "en": "Layla stuffed another leaf inside, then five more, then twenty.",
+   "ar": "حشت ليلى ورقة أخرى بالداخل، ثم خمس أوراق، ثم عشرين ورقة!",
+   "hi": "लैला ने अंदर एक और पत्ती दबा दी, फिर पांच और, और फिर बीस पत्तियां!"
   },
   {
    "place": "garden",
@@ -122,7 +142,9 @@
     "book@layla",
     "leaves@ground"
    ],
-   "en": "Stay inside, leaves! Cover every bit of pencil."
+   "en": "Stay inside, leaves! Cover every bit of pencil.",
+   "ar": "ابقي في الداخل أيتها الأوراق! غطي كل أثر لقلم الرصاص.",
+   "hi": "अंदर ही दबी रहो, पत्तियों! पेंसिल का सारा निशान ढक दो।"
   },
   {
    "place": "garden",
@@ -134,7 +156,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "She picked up the wide umbrella standing by the garden gate."
+   "en": "She picked up the wide umbrella standing by the garden gate.",
+   "ar": "أخذت المظلة العريضة المستندة إلى بوابة الحديقة.",
+   "hi": "उसने बगीचे के दरवाज़े के पास रखा बड़ा सा छाता उठा लिया।"
   },
   {
    "place": "garden",
@@ -147,7 +171,9 @@
     "umbrella@layla",
     "book@layla"
    ],
-   "en": "I will hide my fat book under this big shade so Mama will not see!"
+   "en": "I will hide my fat book under this big shade so Mama will not see!",
+   "ar": "سأخبئ كتابي المنتفخ تحت هذا الظل الكبير حتى لا تراه أمي!",
+   "hi": "मैं अपनी इस मोटी किताब को इस बड़ी छांव में छुपा लूंगी ताकि माँ देख न पाएं!"
   },
   {
    "place": "street",
@@ -159,7 +185,9 @@
    "prop": [
     "book@layla"
    ],
-   "en": "The library book bulged wide like a plump green bird under her arm."
+   "en": "The library book bulged wide like a plump green bird under her arm.",
+   "ar": "انتفخ كتاب المكتبة تحت ذراعها كأنه طائر أخضر سمين.",
+   "hi": "लाइब्रेरी की वह किताब उसकी बांह के नीचे किसी मोटी हरी चिड़िया जैसी फूल गई थी।"
   },
   {
    "place": "street",
@@ -172,7 +200,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "Layla, why are you carrying our wide garden umbrella?"
+   "en": "Layla, why are you carrying our wide garden umbrella?",
+   "ar": "ليلى، لماذا تحملين مظلة الحديقة الكبيرة؟",
+   "hi": "लैला, तुम हमारा बगीचे वाला बड़ा छाता क्यों ले जा रही हो?"
   },
   {
    "place": "street",
@@ -185,7 +215,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "Just keeping my book dry, Mama!"
+   "en": "Just keeping my book dry, Mama!",
+   "ar": "أريد فقط أن أحمي كتابي من البلل يا أمي!",
+   "hi": "बस अपनी किताब को भीगने से बचा रही हूँ, माँ!"
   },
   {
    "place": "street",
@@ -197,7 +229,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "Layla hurried ahead under the red and yellow umbrella."
+   "en": "Layla hurried ahead under the red and yellow umbrella.",
+   "ar": "أسرعت ليلى تحت المظلة الحمراء والصفراء.",
+   "hi": "लैला उस लाल और पीले छाते के नीचे तेज़ी से आगे बढ़ गई।"
   },
   {
    "place": "street",
@@ -209,7 +243,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "Nobody can look inside while this umbrella is over me."
+   "en": "Nobody can look inside while this umbrella is over me.",
+   "ar": "لن يستطيع أحد النظر إلى الداخل وهذه المظلة فوقي.",
+   "hi": "जब तक ये छाता मेरे ऊपर है, कोई अंदर झांक भी नहीं सकता।"
   },
   {
    "place": "street",
@@ -221,7 +257,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "The thick leaves rustled loudly under her arm."
+   "en": "The thick leaves rustled loudly under her arm.",
+   "ar": "أحدثت الأوراق الكثيفة حفيفاً عالياً تحت ذراعها.",
+   "hi": "उसकी बांह के नीचे से पत्तियों की ज़ोरदार सरसराहट सुनाई दे रही थी।"
   },
   {
    "place": "street",
@@ -233,7 +271,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "My arm feels like I am carrying a sleeping sheep."
+   "en": "My arm feels like I am carrying a sleeping sheep.",
+   "ar": "أشعر وكأنني أحمل خروفاً نائماً في ذراعي.",
+   "hi": "मेरी बांह तो ऐसी दुख रही है जैसे मैंने कोई सोती हुई भेड़ उठा रखी हो।"
   },
   {
    "place": "street",
@@ -245,7 +285,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "She ducked past the bakery window, hiding the puffy volume."
+   "en": "She ducked past the bakery window, hiding the puffy volume.",
+   "ar": "انحنت وهي تمر أمام نافذة المخبز لتخبئ الكتاب المنتفخ.",
+   "hi": "उसने बेकरी की खिड़की के आगे झुककर अपनी उस फूली हुई किताब को छुपा लिया।"
   },
   {
    "place": "street",
@@ -257,7 +299,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "Almost at the school gate now."
+   "en": "Almost at the school gate now.",
+   "ar": "أوشكت أن أصل إلى باب المدرسة الآن!",
+   "hi": "बस, स्कूल का दरवाज़ा आ ही गया।"
   },
   {
    "place": "school",
@@ -270,7 +314,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "Crunch! The leaves made noise as Layla marched into classroom three."
+   "en": "Crunch! The leaves made noise as Layla marched into classroom three.",
+   "ar": "خش، خش! أصدرت الأوراق صوتاً وليلى تدخل الصف الثالث.",
+   "hi": "मुर-मुर! जब लैला कक्षा नंबर तीन में गई, तो पत्तियों की आवाज़ होने लगी।"
   },
   {
    "place": "school",
@@ -283,7 +329,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "Good morning, Layla! Did you bring your library book?"
+   "en": "Good morning, Layla! Did you bring your library book?",
+   "ar": "صباح الخير يا ليلى! هل أحضرتِ كتاب المكتبة؟",
+   "hi": "सुप्रभात, लैला! क्या तुम लाइब्रेरी की किताब लाई हो?"
   },
   {
    "place": "school",
@@ -296,7 +344,9 @@
    "prop": [
     "umbrella@layla"
    ],
-   "en": "Yes, Teacher! It is... very full today."
+   "en": "Yes, Teacher! It is... very full today.",
+   "ar": "نعم يا معلمتي! إنه... ممتلئ جداً اليوم.",
+   "hi": "हाँ, टीचर! यह आज... बहुत भरी हुई है।"
   },
   {
    "place": "school",
@@ -309,7 +359,9 @@
    "prop": [
     "umbrella@ground"
    ],
-   "en": "Whoosh! The wide umbrella slipped from her hand to the floor."
+   "en": "Whoosh! The wide umbrella slipped from her hand to the floor.",
+   "ar": "هوب! انزلقت المظلة العريضة من يدها وسقطت على الأرض.",
+   "hi": "सर्र! वह बड़ा सा छाता उसके हाथ से छूटकर सीधे फर्श पर गिर पड़ा।"
   },
   {
    "place": "school",
@@ -322,7 +374,9 @@
    "prop": [
     "leaves@ground"
    ],
-   "en": "Oh dear!"
+   "en": "Oh dear!",
+   "ar": "يا إلهي!",
+   "hi": "अरे बाप रे!"
   },
   {
    "place": "school",
@@ -335,7 +389,9 @@
    "prop": [
     "leaves@ground"
    ],
-   "en": "Green leaves burst out of the book like a green storm!"
+   "en": "Green leaves burst out of the book like a green storm!",
+   "ar": "تناثرت الأوراق الخضراء من الكتاب مثل عاصفة خضراء!",
+   "hi": "किताब में से हरी-हरी पत्तियां किसी हरे तूफ़ान की तरह बाहर बिखर पड़ीं!"
   },
   {
    "place": "school",
@@ -348,7 +404,9 @@
    "prop": [
     "leaves@ground"
    ],
-   "en": "Goodness! It is raining garden leaves in our classroom!"
+   "en": "Goodness! It is raining garden leaves in our classroom!",
+   "ar": "يا للعجب! إنها تمطر أوراق شجر في صفنا!",
+   "hi": "हे भगवान! हमारी कक्षा में तो बगीचे की पत्तियों की बारिश हो रही है!"
   },
   {
    "place": "school",
@@ -361,7 +419,9 @@
    "prop": [
     "leaves@ground"
    ],
-   "en": "They were protecting page five!"
+   "en": "They were protecting page five!",
+   "ar": "كانت تحمي الصفحة الخامسة!",
+   "hi": "वे तो बस पांचवें पन्ने को बचा रही थीं!"
   },
   {
    "place": "school",
@@ -374,7 +434,9 @@
    "prop": [
     "book@teacher"
    ],
-   "en": "Teacher picked up the puffing book and blew away three last leaves."
+   "en": "Teacher picked up the puffing book and blew away three last leaves.",
+   "ar": "رفعت المعلمة الكتاب المنتفخ ونفخت الأوراق الثلاث الأخيرة عنه.",
+   "hi": "टीचर ने उस फूली हुई किताब को उठाया और आखिरी तीन पत्तियों को फूंक मारकर उड़ा दिया।"
   },
   {
    "place": "school",
@@ -387,7 +449,9 @@
    "prop": [
     "book@teacher"
    ],
-   "en": "Ah, a little grey pencil line right here."
+   "en": "Ah, a little grey pencil line right here.",
+   "ar": "آها، ها هو خط صغير بقلم الرصاص هنا.",
+   "hi": "अच्छा, तो यहाँ पेंसिल की एक छोटी सी लकीर खिंची है।"
   },
   {
    "place": "school",
@@ -400,7 +464,9 @@
    "prop": [
     "eraser@teacher"
    ],
-   "en": "Teacher took a pink eraser from her desk drawer."
+   "en": "Teacher took a pink eraser from her desk drawer.",
+   "ar": "أخرجت المعلمة ممحاة وردية من درج مكتبها.",
+   "hi": "टीचर ने अपनी मेज़ की दराज़ से एक गुलाबी रबर निकाली।"
   },
   {
    "place": "school",
@@ -413,7 +479,9 @@
    "prop": [
     "eraser@teacher"
    ],
-   "en": "Rub, rub, rub! See?"
+   "en": "Rub, rub, rub! See?",
+   "ar": "مسح، مسح، مسح! أرأيتِ؟",
+   "hi": "रगड़-रगड़-रगड़! देखा?"
   },
   {
    "place": "school",
@@ -426,7 +494,9 @@
    "prop": [
     "book@teacher"
    ],
-   "en": "The grey line vanished in two quick swipes."
+   "en": "The grey line vanished in two quick swipes.",
+   "ar": "اختفى الخط الرمادي بمسحتين سريعتين.",
+   "hi": "बस दो बार मिटाते ही वो लकीर गायब हो गई।"
   },
   {
    "place": "school",
@@ -437,7 +507,9 @@
     "teacher": "stand happy"
    },
    "prop": [],
-   "en": "It went away just like that?"
+   "en": "It went away just like that?",
+   "ar": "هل زال الخط هكذا بكل بساطة؟",
+   "hi": "ये इतनी आसानी से मिट गई?"
   },
   {
    "place": "school",
@@ -448,7 +520,9 @@
     "teacher": "wave happy"
    },
    "prop": [],
-   "en": "Just like that."
+   "en": "Just like that.",
+   "ar": "بكل بساطة.",
+   "hi": "हाँ, बिल्कुल इतनी आसानी से।"
   },
   {
    "place": "school",
@@ -461,7 +535,9 @@
    "prop": [
     "leaves@ground"
    ],
-   "en": "Layla looked at the giant pile of leaves on her shoes."
+   "en": "Layla looked at the giant pile of leaves on her shoes.",
+   "ar": "نظرت ليلى إلى كومة الأوراق العملاقة فوق حذائها.",
+   "hi": "लैला ने अपने जूतों पर पड़े पत्तियों के बड़े से ढेर को देखा।"
   },
   {
    "place": "school",
@@ -474,7 +550,9 @@
    "prop": [
     "leaves@ground"
    ],
-   "en": "I carried a whole tree for one pencil line!"
+   "en": "I carried a whole tree for one pencil line!",
+   "ar": "لقد حملت شجرة كاملة من أجل خط قلم رصاص واحد!",
+   "hi": "मैंने पेंसिल की ज़रा सी लकीर के लिए पूरा पेड़ ही उठा लिया!"
   },
   {
    "place": "school",
@@ -487,7 +565,9 @@
    "prop": [
     "broom@layla"
    ],
-   "en": "Teacher smiled and handed Layla a little sweeping broom."
+   "en": "Teacher smiled and handed Layla a little sweeping broom.",
+   "ar": "ابتسمت المعلمة وأعطت ليلى مكنسة صغيرة.",
+   "hi": "टीचर मुस्कुराईं और उन्होंने लैला के हाथ में एक छोटी सी झाड़ू थमा दी।"
   },
   {
    "place": "bedroom",
@@ -498,7 +578,9 @@
     "mother": "sit happy"
    },
    "prop": [],
-   "en": "At bedtime, Mama brushed Layla's hair."
+   "en": "At bedtime, Mama brushed Layla's hair.",
+   "ar": "وعند النوم، كانت الأم تمشط شعر ليلى.",
+   "hi": "रात को सोते समय, माँ ने लैला के बालों में प्यार से कंघी की।"
   },
   {
    "place": "bedroom",
@@ -511,7 +593,9 @@
    "prop": [
     "book@mother"
    ],
-   "en": "Did your book make it back to the shelf?"
+   "en": "Did your book make it back to the shelf?",
+   "ar": "هل عاد كتابكِ إلى الرف بسلام؟",
+   "hi": "क्या तुम्हारी किताब वापस अलमारी में पहुंच गई?"
   },
   {
    "place": "bedroom",
@@ -522,7 +606,9 @@
     "mother": "sit happy"
    },
    "prop": [],
-   "en": "Yes, flat and neat, without twenty leaves inside!"
+   "en": "Yes, flat and neat, without twenty leaves inside!",
+   "ar": "نعم، صار مرتباً ومسطحاً، ودون عشرين ورقة في داخله!",
+   "hi": "हाँ, बिल्कुल सीधी और साफ़-सुथरी, बिना उन बीस पत्तियों के!"
   },
   {
    "place": "bedroom",
@@ -535,7 +621,9 @@
    "prop": [
     "leaf@mother"
    ],
-   "en": "Look, one little green leaf was still hiding in your sock."
+   "en": "Look, one little green leaf was still hiding in your sock.",
+   "ar": "انظري، كانت هناك ورقة خضراء صغيرة لا تزال تختبئ في جوربكِ.",
+   "hi": "अरे देखो, एक नन्हीं हरी पत्ती तो अब भी तुम्हारे मोज़े में छुपी बैठी है।"
   },
   {
    "place": "bedroom",
@@ -548,7 +636,9 @@
    "prop": [
     "leaf@layla"
    ],
-   "en": "Put it in your notebook, Mama!"
+   "en": "Put it in your notebook, Mama!",
+   "ar": "ضعيها في دفتركِ يا أمي!",
+   "hi": "माँ, इसे अपनी डायरी में रख लो ना!"
   },
   {
    "place": "bedroom",
@@ -561,8 +651,25 @@
    "prop": [
     "book@mother"
    ],
-   "en": "Mama slipped the green leaf between her own pages."
+   "en": "Mama slipped the green leaf between her own pages.",
+   "ar": "وضعت الأم الورقة الخضراء بين صفحات دفترها.",
+   "hi": "माँ ने मुस्कुराते हुए उस हरी पत्ती को अपनी किताब के पन्नों के बीच सहेज लिया।"
   }
  ],
- "looked": true
+ "looked": true,
+ "app": "monster",
+ "sent": {
+  "ar": {
+   "id": "5YaxEMU9EkQ",
+   "at": "2026-12-27T14:00:00.000Z",
+   "style": "picture",
+   "short": "eUmdT4hDpoE"
+  },
+  "hi": {
+   "id": "XhgR3k95eZ8",
+   "at": "2026-12-28T14:00:00.000Z",
+   "style": "picture",
+   "short": "kGnrfb4vp8E"
+  }
+ }
 }

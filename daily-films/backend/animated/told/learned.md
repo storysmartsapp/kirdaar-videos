@@ -1,15 +1,15 @@
 # What the system has learned
 
-Written by itself on 2026-12-24. 0 is usual, +1 is twice as many views as usual, -1 half as many.
+Written by itself on 2026-12-25. 0 is usual, +1 is twice as many views as usual, -1 half as many.
 
 ## Usual views of one video
 
 | Language | Films of the last 4 weeks | the 4 weeks before | Shorts of the last 4 weeks | the 4 weeks before |
 |---|---|---|---|---|
-| Arabic | 0 (9 videos) | 0 (10 videos) | 1 (9 videos) | 0.5 (10 videos) |
-| Hindi | 0 (10 videos) | 0 (11 videos) | 0 (8 videos) | 0 (11 videos) |
+| Arabic | 0 (10 videos) | 0 (10 videos) | 2 (11 videos) | 0.5 (10 videos) |
+| Hindi | 0 (9 videos) | 0 (11 videos) | 0 (10 videos) | 0 (11 videos) |
 | Urdu | none | none | none | none |
-| English | 0 (9 videos) | 0 (11 videos) | 0 (9 videos) | 0 (11 videos) |
+| English | 0 (10 videos) | 0 (11 videos) | 0 (10 videos) | 0 (11 videos) |
 
 ## Themes
 
