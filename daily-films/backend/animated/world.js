@@ -18,12 +18,13 @@ const poseOf=(l,id)=>{const [a,m]=(l.on[id]||'stand calm').split(' '),o={};KEYS.
 const shade=(h,k)=>{const n=parseInt(h.slice(1),16),f=v=>Math.round(cl((v&255)/255*k)*255);return`rgb(${f(n>>16)},${f(n>>8)},${f(n)})`};
 
 function face(t,o,L){const e=(1-o.shut)*blink(t,L.off||0)*o.wide;
- [-42,42].forEach(q=>{if(o.shut>.5)P(null,()=>{x.moveTo(q-17,-286);x.quadraticCurveTo(q,-272,q+17,-286)},'#2A1A22',6);else{P('#fff',()=>E(q,-288,25,28*e+.5));if(e>.25){x.save();x.beginPath();E(q,-288,25,28*e);x.clip();P('#3B2418',()=>E(q+o.look*9,-286-o.up*8,17,19));P('#fff',()=>E(q+o.look*9+6,-294-o.up*8,6));x.restore()}}
+ [-42,42].forEach(q=>{if(o.shut>.5)P(null,()=>{x.moveTo(q-17,-286);x.quadraticCurveTo(q,-272,q+17,-286)},'#2A1A22',6);else{P('#fff',()=>E(q,-288,25,28*e+.5));if(e>.25){x.save();x.beginPath();E(q,-288,25,28*e);x.clip();if(o.big){const a=q+o.look*8,b=-284-o.up*8;P('#5A3216',()=>E(a,b,20,23));P('#A8622A',()=>E(a,b+7,14,14));P('#1C0F0A',()=>E(a,b-1,11,13));P('#fff',()=>E(a+7,b-10,7));P('#fff',()=>E(a-7,b+9,3.4))}else{P('#3B2418',()=>E(q+o.look*9,-286-o.up*8,17,19));P('#fff',()=>E(q+o.look*9+6,-294-o.up*8,6))}x.restore()}}
   const d=q>0?1:-1,y=-330-o.lift;P(null,()=>{x.moveTo(q-22*d,y+o.brow*13);x.quadraticCurveTo(q,y-11,q+22*d,y-o.brow*13)},L.old?'#CFC7BA':'#2A1A22',L.adult?7:6)});
  x.globalAlpha=.4;P('#F06E5A',()=>E(-68,-256,19,12));P('#F06E5A',()=>E(68,-256,19,12));x.globalAlpha=1;P(null,()=>{x.moveTo(-5,-262);x.quadraticCurveTo(0,-256,5,-262)},shade(L.skin,.84),5);
  if(L.beard)P(L.old?'#EFEAE2':'#2B1B17',()=>{x.moveTo(-98,-282);x.bezierCurveTo(-92,-190,-40,-176,0,-174);x.bezierCurveTo(40,-176,92,-190,98,-282);x.bezierCurveTo(70,-246,40,-252,0,-250);x.bezierCurveTo(-40,-252,-70,-246,-98,-282)});
  if(L.old)P(null,()=>{E(-42,-288,33,34);x.moveTo(75,-288);E(42,-288,33,34);x.moveTo(-9,-290);x.lineTo(9,-290)},'#8C6A3A',5);
- mouth(0,o.smile<0?-232:-240,Math.max(o.m,o.gasp*.35),22,o.smile);
+ if(o.big&&!L.beard){const f=()=>{x.moveTo(-30,-244);x.quadraticCurveTo(0,-252,30,-244);x.bezierCurveTo(32,-196,-32,-196,-30,-244)};P('#7A1F2B',f);x.save();x.beginPath();f();x.clip();P('#FF7A8A',()=>E(0,-204,20,13));P('#fff',()=>x.roundRect(-22,-256,44,15,5));x.restore()}
+ else mouth(0,o.smile<0?-232:-240,Math.max(o.m,o.gasp*.35),22,o.smile);
  if(o.tears>.1)for(let i=0;i<4;i++){const k=(t*.8+i*.25)%1,q=i%2?48:-48;x.globalAlpha=(1-k)*o.tears;P('#8FD3F2',()=>E(q*(1+k*.35),-262+k*90,7,11));x.globalAlpha=1}}
 
 // feet at 0,0; everything that moves is a number, so one action melts into the next
@@ -170,6 +171,41 @@ function story(t,k,q){const i=S.lines.findIndex((l,j)=>j>=q.i&&(j===q.j||t<S.lin
  props.filter(([,w])=>w==='ground').forEach(([n],j)=>{const kk=old.includes(n+'@ground')?1:back(since*2-.3);at(S.tall?(ids.length%2?960+(j?-1:1)*(ids.length>1?135:215):960+j*130):ids.length%2?(j?700:1180):960+j*170,925,Math.max(.01,1.15*kk),0,()=>PROP[n](t,1))});
  if(l.time==='rain'&&out&&!/space|undersea/.test(l.place))drops(t,170);else if(out){
   if(GRASS[l.time]&&/park|garden|forest|mountain|river/.test(l.place))for(let j=0;j<46;j++){const a=j*43-20,w=sin(t*1.8+j*.5)*13,h=52+rnd(j)*46;P(shade(GRASS[l.time][2],.72+rnd(j+9)*.22),()=>{x.moveTo(a-13,H+30);x.quadraticCurveTo(a-4,H-h*.4,a+w,H-h);x.quadraticCurveTo(a+9,H-h*.4,a+15,H+30)})}}}
+// The picture people see before they open the film: one very large amazed face, the thing the story asks about, and the
+// question itself. All of it comes from the story, so it never promises something the film does not show. Every story has
+// its own colours, and every second one is the other way round, so the channel page does not look stamped.
+const COVERS=[['#FFD23F','#FF6B1A'],['#38D6FF','#2747E8'],['#FF8AC4','#8A2BE2'],['#8CF25A','#0E9F6E'],['#FFB03A','#E0246E'],['#7CF0E0','#5B34C9']];
+// draws something apart and returns it with a thick white edge, a soft light from the upper left and a shadow
+function sticker(draw,edge=15){const mk=()=>{const q=document.createElement('canvas');q.width=W;q.height=H;return q},a=mk(),b=mk(),main=x;const shine=glow;x=a.getContext('2d',{willReadFrequently:true});glow=()=>{};try{draw();x.setTransform(1,0,0,1,0,0)}finally{x=main;glow=shine}
+ const d=a.getContext('2d').getImageData(0,0,W,H).data;let l=W,r=0,t=H,u=0;for(let j=0;j<H;j+=3)for(let i=0;i<W;i+=3)if(d[(j*W+i)*4+3]>200){l=Math.min(l,i);r=Math.max(r,i);t=Math.min(t,j);u=Math.max(u,j)}
+ const g=a.getContext('2d');g.globalCompositeOperation='source-atop';const lx=mix(l,r,.32),ly=mix(t,u,.22),R=Math.max(r-l,u-t),v=g.createRadialGradient(lx,ly,0,lx,ly,R);v.addColorStop(0,'rgba(255,255,255,.20)');v.addColorStop(.35,'rgba(255,255,255,0)');v.addColorStop(.6,'rgba(50,10,90,0)');v.addColorStop(1,'rgba(50,10,90,.34)');g.fillStyle=v;g.fillRect(0,0,W,H);
+ const h=b.getContext('2d');for(let i=0;i<36;i++)h.drawImage(a,cos(i/36*T)*edge,sin(i/36*T)*edge);h.globalCompositeOperation='source-in';h.fillStyle='#fff';h.fillRect(0,0,W,H);h.globalCompositeOperation='source-over';h.drawImage(a,0,0);return{img:b,l:l-edge,r:r+edge,t:t-edge,b:u+edge}}
+function stick(p,a,b,s=1,rot=0){x.save();x.shadowColor='rgba(25,8,60,.5)';x.shadowBlur=34;x.shadowOffsetY=14;x.translate(a,b);x.rotate(rot);x.scale(s,s);x.drawImage(p.img,-(p.l+p.r)/2,-(p.t+p.b)/2);x.restore()}
+window.cover=(question,english)=>{const v=own(),flip=v%2===1,X=a=>flip?W-a:a,[c1,c2]=COVERS[v%COVERS.length],t=2.2,count={};
+ S.lines.forEach(l=>Object.keys(l.on).forEach(id=>count[id]=(count[id]||0)+(l.who===id?2:1)));
+ const rank=Object.keys(count).sort((a,b)=>count[b]-count[a]),said=String(english||'').toLowerCase().split(/[^a-z]+/),many={};S.lines.forEach(l=>(l.prop||[]).forEach(q=>{const n=q.split('@')[0];many[n]=(many[n]||0)+1}));
+ const hero=rank.find(id=>!lookOf(id).adult)||rank[0],mate=rank.find(id=>id!==hero&&!lookOf(id).adult&&(said.length<2||count[id]>S.lines.length*.35)),
+  things=Object.keys(many).filter(n=>n!=='rainbow').sort((a,b)=>many[b]-many[a]),asked=said.flatMap(w=>things.filter(n=>w===n||w===n+'s')),show=[...new Set(asked.length?asked:things)].slice(0,asked.length>1?2:1);
+ // the place of the story, soft and far away, under its colours
+ const l=S.lines.find(q=>(q.prop||[]).some(p=>p.split('@')[0]===show[0]))||S.lines[0],far=document.createElement('canvas');far.width=W;far.height=H;const main=x;x=far.getContext('2d');try{scenery(l,t)}finally{x=main}
+ x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.save();x.filter='blur(9px) saturate(1.3)';x.drawImage(far,-60,-34,W+120,H+68);x.restore();
+ const hx=X(490),g=x.createLinearGradient(X(0),0,X(W),H);g.addColorStop(0,c1);g.addColorStop(1,c2);x.globalAlpha=.8;x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(let i=0;i<20;i++){x.save();x.translate(hx,560);x.rotate(i/20*T);x.globalAlpha=.17;P('#fff',()=>{x.moveTo(0,0);x.lineTo(2300,-170);x.lineTo(2300,170)});x.restore()}x.globalAlpha=1;glow(hx,520,760,'255,255,255',.42);
+ for(let i=0;i<26;i++){x.globalAlpha=.5+.4*rnd(i);P('#fff',()=>E(rnd(i+v)*W,rnd(i+50+v)*H,3+rnd(i+9)*8))}x.globalAlpha=1;
+ const body=(id,s,o)=>{const L=lookOf(id);return sticker(()=>{const q={};KEYS.forEach(k=>q[k]=0);Object.assign(q,MOOD.surprised,{gasp:0,tremble:0,m:L.beard?.5:.95,wide:1.3,lift:9,big:1,look:flip?-.75:.75,up:.15,face:flip?-1:1,smile:.9},o);L.off=0;const k=s/L.size*(L.pet?.62:1);(L.pet?pet:person)(W/2,H*.93,k*L.size,t,q,L)})};
+ if(mate){const m=body(mate,1.62,{arm:.75,arm2:.3});stick(m,X(lookOf(mate).pet?880:865),H-(m.b-m.t)/2+(lookOf(mate).pet?-6:150))}
+ const h=body(hero,lookOf(hero).pet?2.7:2.1,{arm:.2,arm2:.2,tilt:flip?.07:-.07});stick(h,hx-(flip?-60:60),lookOf(hero).pet?H-(h.b-h.t)/2+40:300+(h.b-h.t)*.625,1.25);
+ // the thing it is all about
+ const ox=X(1440),oy=822;glow(ox,oy,520,'255,250,200',.95);const fit=(n,w,hh)=>{const p=sticker(()=>{x.save();x.translate(W/2,H*.62);PROP[n](t,1.9);x.restore()},9);return[p,Math.min(w/(p.r-p.l),hh/(p.b-p.t))*(n==='kite'?1.75:1)]};
+ if(show[0]){const[p,s]=fit(show[0],720,430);stick(p,ox,oy+(show[0]==='kite'?150:0),s,flip?-.05:.05);if(show[1]){const[q,z]=fit(show[1],430,210);stick(q,ox+(flip?-40:40),oy+130,z,0)}}
+ [[-1,.16,120],[1,-.14,150]].filter(([d])=>!mate||(d>0)!==flip).forEach(([d,r,b],i)=>at(ox+d*(show[0]?395:120),oy-(show[0]?40:0)+i*60-40,1,-r,()=>{x.font=`800 ${show[0]?b*1.5:480}px Brand,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.direction='ltr';x.lineJoin='round';x.lineWidth=30;x.strokeStyle='#2A0F6B';x.strokeText('?',0,0);x.fillStyle='#FFE23A';x.fillText('?',0,0)}));
+ // the question, as large as it can be
+ const tall=S.lang==='ur'?1.72:S.lang==='ar'?1.32:S.lang==='hi'?1.2:.98,mw=960,mh=500;let px=S.lang==='ur'?138:196,rows;do{setFont(px);rows=rowsOf(question,mw);px-=4}while((rows.length*px*tall>mh||rows.some(r=>x.measureText(r).width>mw))&&px>56);
+ for(let m=mw;m>300;m*=.95){const q=rowsOf(question,m*.95);if(q.length!==rows.length)break;rows=q}
+ const lh=px*tall,rise=Math.max(...rows.map((r,i)=>x.measureText(r).actualBoundingBoxAscent-lh*(i-(rows.length-1)/2))),drop=Math.max(...rows.map((r,i)=>x.measureText(r).actualBoundingBoxDescent+lh*(i-(rows.length-1)/2))),pad=px*.15+30,tx=X(1405),ty=Math.max(pad+rise,Math.min(52+mh/2,600-drop));x.save();x.translate(tx,ty);rows.forEach((r,i)=>{const b=lh*(i-(rows.length-1)/2);x.lineJoin='round';x.shadowColor='rgba(25,8,60,.55)';x.shadowBlur=22;x.shadowOffsetY=10;x.strokeStyle='#2A0F6B';x.lineWidth=px*.3;x.strokeText(r,0,b)});x.shadowColor='transparent';rows.forEach((r,i)=>{const b=lh*(i-(rows.length-1)/2);x.fillStyle=i===rows.length-1?'#FFE23A':'#fff';x.fillText(r,0,b)});x.restore();x.textAlign='left';
+ // our own butterfly, small, where the clock of YouTube never sits
+ if(logo){const r=62,a=flip?W-98:98;x.save();x.shadowColor='rgba(25,8,60,.5)';x.shadowBlur=16;disc(a,98,r);x.restore()}
+ return c.toDataURL('image/png')};
 // How far is somebody above the ground? Drawn alone and measured in the picture itself, not worked out.
 window.gap=(id,act,t)=>{const L=lookOf(id),pose=poseOf({on:{[id]:act}},id),o={m:0,look:.3,face:1};KEYS.forEach(n=>o[n]=pose[n]);if(o.flat>0){o.sit=1;o.flat=0}if(L.off==null)L.off=0;
  x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);(L.pet?pet:person)(960,900,L.size*1.02,t,o,L);const y0=640,d=x.getImageData(560,y0,800,440).data;x.restore();

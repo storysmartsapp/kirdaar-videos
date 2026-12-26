@@ -2,7 +2,7 @@
 <script>
 // Draws one frame of the story for a given time. No randomness between
 // frames, so any frame can be drawn alone and rendering can run in parallel.
-const c=document.getElementById('c'),x=c.getContext('2d',{willReadFrequently:true});const W=1920,H=1080,T=Math.PI*2;
+const c=document.getElementById('c');let x=c.getContext('2d',{willReadFrequently:true});const W=1920,H=1080,T=Math.PI*2;
 let S={lines:[],rms:[],fps:24,lang:'en',end:1};
 const sin=Math.sin,cos=Math.cos,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,k)=>a+(b-a)*k,rnd=i=>{const s=sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)};
 const back=v=>{v=cl(v);const k=1.7;return 1+(k+1)*Math.pow(v-1,3)+k*Math.pow(v-1,2)};

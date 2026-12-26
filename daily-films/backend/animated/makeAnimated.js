@@ -264,7 +264,7 @@ async function poster(story, at, file, tmp) {
   const browser = await openBrowser();
   try {
     const page = await browser.newPage(); await openStage(page, story);
-    const big = path.join(tmp, 'poster.png'); fs.writeFileSync(big, Buffer.from((await page.evaluate(t => { window.still = true; return window.poster(t); }, at)).slice(22), 'base64'));
+    const big = path.join(tmp, 'poster.png'); fs.writeFileSync(big, Buffer.from((await page.evaluate((t, q, en) => { window.still = true; if (window.cover) try { return window.cover(q, en); } catch (e) { console.error(e); window.setStory(S); } return window.poster(t); }, at, (story.asks || {})[story.lang] || story.name, (story.asks || {}).en || '')).slice(22), 'base64'));
     execFileSync(ffmpeg, ['-v', 'error', '-y', '-i', big, '-vf', 'scale=1280:720', file]);
   } finally { await browser.close(); }
 }
@@ -384,7 +384,7 @@ async function makeStory(story, lang, names) {
     if (story.cast) {
       // the picture shows the busiest happy moment, but never the very end
       const best = film.lines.slice(1, -2).reduce((a, l) => { const v = Object.values(l.on), n = v.length + v.filter(q => /jump|dance|surprised/.test(q)).length + (l.prop ? 1 : 0); return n > a[0] ? [n, l] : a; }, [0, film.lines[0]])[1];
-      await poster({ ...look, ...film, mix: null }, (best.start + best.end) / 2, names.thumb, tmp);
+      await poster({ ...look, ...film, asks: story.hook, mix: null }, (best.start + best.end) / 2, names.thumb, tmp);
       if (!names.short) return;
       const few = clips.slice(0, cliff(story.lines, clips.map(c => c.length / RATE)));
       const teaser = timeline(story, lang, few, OUTRO, last); writeWav(path.join(tmp, 'tall.wav'), teaser.mix);
