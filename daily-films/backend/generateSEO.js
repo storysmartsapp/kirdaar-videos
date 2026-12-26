@@ -78,7 +78,8 @@ const KIND = { English: 'Bedtime Story for Kids', Urdu: 'بچوں کی کہان�
 const STRANGE = { English: /[\u0600-\u06ff\u0900-\u097f]/, Urdu: /[\u0900-\u097f]/, Arabic: /[\u0900-\u097f]|[ٹڈڑںےہ]/, Hindi: /[\u0600-\u06ff]/ };
 function oneScript(seo, langName) {
   const text = `${seo.title} ${seo.description}`; if (STRANGE[langName] && STRANGE[langName].test(text.replace(/#[^\s#]+/g, ''))) throw new Error(`letters of another language in: ${text.slice(0, 80)}`);
-  return seo;
+  // Arabic is sometimes typed with the Persian ye and kaf: it looks the same, but nobody finds it by searching.
+  return langName === 'Arabic' ? JSON.parse(JSON.stringify(seo).replace(/ی/g, 'ي').replace(/ک/g, 'ك')) : seo;
 }
 const clip = (t, n) => [...t].slice(0, n).join('').trim();
 function finish(story, langName, seo) {
