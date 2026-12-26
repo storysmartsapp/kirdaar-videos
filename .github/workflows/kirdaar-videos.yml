@@ -3,7 +3,7 @@ name: Kirdaar videos
 # All of Kirdaar's video work, from the story to the app:
 #   films  once a day: makes the next film (one story, a new language each day: Arabic, Hindi,
 #          Urdu, English) with its short, and queues both on YouTube, which makes them public.
-#   app    three times a day: tells the app which videos are public. This is the only thing
+#   app    every hour of the evening: tells the app which videos are public. This is the only thing
 #          that reaches the app's own project (kirdaarapp/Kirdaar), and only its two video lists.
 # Uses only GEMINI_FREE_KEY, a key without a payment card, so it can never cost anything.
 # It learns by itself: what people watched decides theme, kind of story, title and ending of the next films
@@ -12,7 +12,8 @@ name: Kirdaar videos
 on:
   schedule:
     - cron: '17 9 * * *' # just after Google's free daily amounts start again
-    - cron: '40 14,20 * * *' # films come out at 14:00
+    # Films come out at 14:00. GitHub starts such jobs up to some hours late, so it is asked every hour; one look takes 15 seconds.
+    - cron: '23 14-22 * * *'
   workflow_dispatch:
     inputs:
       part:
@@ -23,14 +24,12 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: kirdaar-videos
-
 jobs:
   films:
-    if: github.event.schedule != '40 14,20 * * *' && inputs.part != 'only the app list'
+    if: github.event.schedule != '23 14-22 * * *' && inputs.part != 'only the app list'
     runs-on: ubuntu-latest
     timeout-minutes: 100
+    concurrency: kirdaar-films # each kind of job waits only for its own kind
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -80,6 +79,7 @@ jobs:
     if: always() # also when no film could be made
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency: kirdaar-app
     steps:
       - uses: actions/checkout@v4
       - name: Fetch the app's two video lists
