@@ -149,6 +149,14 @@ function appendAppCTA(description, langName) {
   return `${description}\n\n${line}`;
 }
 
+// The second line everybody sees: a promise that is kept every day, and all stories in this language.
+const MORE = { English: '📺 A new story every day in Arabic, Hindi, Urdu or English. All English stories:', Arabic: '📺 قصة جديدة كل يوم بالعربية أو الهندية أو الأردية أو الإنجليزية. كل القصص العربية:', Hindi: '📺 हर दिन एक नई कहानी: अरबी, हिंदी, उर्दू या अंग्रेज़ी में। सभी हिंदी कहानियाँ:', Urdu: '📺 ہر روز ایک نئی کہانی: عربی، ہندی، اردو یا انگریزی میں۔ تمام اردو کہانیاں:' };
+function addMore(description, langName, list) {
+  if (!list) return description;
+  const parts = description.split('\n\n'), i = parts.findIndex(p => p.includes(APP_URL));
+  parts.splice(i < 0 ? 1 : i + 1, 0, `${MORE[langName]} https://www.youtube.com/playlist?list=${list}`); return parts.join('\n\n');
+}
+
 async function makeSEO(story, langName, extraNote) {
   const parsed = await withRetry(async () => oneScript(await makeSEOOnce(story, langName, extraNote), langName));
   const done = finish(story, langName, parsed);
@@ -162,6 +170,10 @@ async function makeSEO(story, langName, extraNote) {
 // built to drive curiosity rather than summarize — the whole point of the
 // teaser is that it does NOT give away the lesson, so viewers click through
 // to the full video for that.
+function shorts(seo, story, langName) {
+  const { tags } = finish({ ...story, audience: 'kids' }, langName, { ...seo, tags: [story.title, ...(seo.tags || [])] });
+  return { ...seo, description: `${String(seo.description || '').replace(/#[^\s#]+/g, '').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim()}\n\n${['#Shorts', ...HASHTAGS[langName]].join(' ')}`, tags };
+}
 async function makeShortSEO(story, langName, fullVideoUrl, extraNote) {
   const isParents = story.audience === 'parents';
   const prompt = `You are a YouTube Shorts SEO expert for a ${isParents ? 'parenting & family life-skills' : "kids' educational bedtime story"} channel called Kirdaar.
@@ -177,7 +189,8 @@ Return ONLY valid JSON, no extra text:
   "title": "under 60 chars, curiosity-driving, must include the literal text #Shorts at the end, ${langName}",
   "description": "2-3 short punchy sentences building curiosity, do not reveal the lesson/ending, then a line saying to watch the full story for what happens next, then a blank line, then 6-8 relevant hashtags including #Shorts"
 }`;
-  const parsed = await withRetry(async () => oneScript(await callGeminiJSON(prompt), langName));
+  // the same search words and hashtags as the full film: left to itself the AI gave shorts none, or only English ones
+  const parsed = shorts(await withRetry(async () => oneScript(await callGeminiJSON(prompt), langName)), story, langName);
   // The full-video link goes in the description itself, not a special API
   // field — there's no documented way to programmatically attach a
   // "related video" panel to a Short, so this is the reliable equivalent.
@@ -227,7 +240,7 @@ async function run() {
   console.log('\n💾 Saved seo.json\n');
 }
 
-module.exports = { APP_CTA, oneScript, makeSEO, makeShortSEO, finish, appendAppCTA };
+module.exports = { addMore, shorts, HASHTAGS, APP_CTA, oneScript, makeSEO, makeShortSEO, finish, appendAppCTA };
 
 // Only auto-run the full SEO generation when this file is executed
 // directly (node generateSEO.js) — uploadYouTube.js also imports
