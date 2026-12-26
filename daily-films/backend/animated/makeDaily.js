@@ -30,6 +30,9 @@ function real(upload) {
     } catch (e) { console.log(`   words, try ${go}: ${e.message.slice(0, 120)}`); if (e.stop) break; }
     console.log('   simple title and text'); return invite(simple(), l);
   };
+  // Under every film: the way to all stories in the same language, so that one film leads to the next.
+  const lists = {}, listOf = async l => (lists[l] = lists[l] || await tube.ensurePlaylist(youtube, tube.PLAYLISTS[l]));
+  const withMore = async (text, l) => { try { return seo.addMore(text, NAMES[l], await listOf(l)); } catch (e) { console.log(`   ⚠️ playlist link: ${e.message.slice(0, 80)}`); return text; } };
   const noteFor = (s, l, style, films, now) => `How to write the title: ${learn.STYLES[style]}\n${s.hook && s.hook[l] ? `The open question of this film: ${s.hook[l]}\n` : ''}${learn.titles(films, now, l)}\nThe first sentence of the description says in plain words what the film is about, as a parent would search for it.`;
   const filmWords = (s, l, style, films, now) => worded(s, l, note => seo.makeSEO(text(s, l), NAMES[l], note), () => { const m = seo.finish(text(s, l), NAMES[l], {}); return { ...m, description: seo.appendAppCTA(m.description, NAMES[l]) }; }, { earlier: films.filter(v => v.lang === l && !v.short && !(v.mark && v.mark.n === s.n)).slice(0, 150).map(v => v.title), note: noteFor(s, l, style, films, now) });
   return {
@@ -38,7 +41,7 @@ function real(upload) {
     // A new title and text for a film few people opened. Everything else of the video stays as it is.
     renew: async (s, l, id, style, films) => {
       const was = (await youtube.videos.list({ part: ['snippet'], id: [id] }, { timeout: 30000 })).data.items[0]; if (!was || !queue.markOf(was.snippet.description)) return '';
-      const m = await filmWords(s, l, style, films, Date.now()); if (m.title === was.snippet.title) return '';
+      const m = await filmWords(s, l, style, films, Date.now()); if (m.title === was.snippet.title) return ''; m.description = await withMore(m.description, l);
       await youtube.videos.update({ part: ['snippet'], requestBody: { id, snippet: { title: m.title.slice(0, 95), description: `${m.description}\n\n${queue.mark(s.n, l)}`.slice(0, 4900), tags: (m.tags || []).slice(0, 30), categoryId: was.snippet.categoryId, defaultLanguage: l, defaultAudioLanguage: l } } }, { timeout: 30000 }); return m.title;
     },
     ready: async () => { if (!process.env.GEMINI_FREE_KEY) throw new Error('GEMINI_FREE_KEY is missing'); if (upload) await tube.verifyCorrectChannel(youtube); },
@@ -55,9 +58,9 @@ function real(upload) {
     },
     send: async (s, l, f, publishAt, style = 'question', films = []) => {
       const meta = await filmWords(s, l, style, films, Date.now());
-      meta.description += `\n\n${queue.mark(s.n, l)}`;
+      meta.description = `${await withMore(meta.description, l)}\n\n${queue.mark(s.n, l)}`;
       const id = await tube.uploadOne(youtube, l, f.film, f.thumb, meta, 'kids', publishAt);
-      try { await tube.addToPlaylist(youtube, await tube.ensurePlaylist(youtube, tube.PLAYLISTS[l]), id); } catch (e) { console.log(`   ⚠️ playlist: ${e.message.slice(0, 80)}`); }
+      try { await tube.addToPlaylist(youtube, await listOf(l), id); } catch (e) { console.log(`   ⚠️ playlist: ${e.message.slice(0, 80)}`); }
       return id;
     },
     sendShort: async (s, l, f, id, publishAt) => {

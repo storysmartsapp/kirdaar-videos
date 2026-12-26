@@ -21,7 +21,33 @@ const THEMES = {
   'old times and memory': ["a photograph with an unknown person", "grandmother as a naughty child", "a recipe nobody wrote down", "a tree that is older than the house", "a word only our family uses"],
   'feelings nobody names': ["being proud and a little ashamed", "missing the old house", "being happy for someone and sad for oneself", "wanting to be big and small on the same day", "a silence after a quarrel", "being bored until something happens", "being brave in a very quiet way"],
 };
+// Children all over the world. Each topic brings the child who leads it, and the colour of skin of the family.
+// Only what the stage can draw is asked for; every topic is an ordinary day there, not a postcard.
+const WORLD = {
+  'world: Asia': [
+    ['Japan: the children sweep their own classroom, and one broom is missing', 'Kenji, a boy', '#F5C6A0'], ['Indonesia: the river boat that brings the children to school leaves too early', 'Dewi, a girl', '#D99A6C'], ['Pakistan: a long train ride to grandparents in the high mountains', 'Zain, a boy', '#E3A77C'], ['India: a letter that has to find a house without a number', 'Meera, a girl', '#C98559'],
+    ['Bangladesh: the first rain of the season and one umbrella for everybody', 'Rafi, a boy', '#C98559'], ['Uzbekistan: a round bread with a pattern that belongs to one family', 'Aziza, a girl', '#F2B48C'], ['Malaysia: a cat that sleeps in everybody\'s shop at the market', 'Aiman, a boy', '#D99A6C'], ['China: grandfather and the kite that is older than father', 'Mei, a girl', '#F5C6A0'],
+  ],
+  'world: Africa and the Arab lands': [
+    ['Morocco: every house sends its bread to one oven, and two loaves are mixed up', 'Salma, a girl', '#E3A77C'], ['Egypt: a paper boat that wants to race the big boats on the Nile', 'Karim, a boy', '#D99A6C'], ['Kenya: a morning on a farm where the rooster is late', 'Amara, a girl', '#8F5A38'], ['Nigeria: market day with a grandmother who bargains about everything', 'Tunde, a boy', '#8F5A38'],
+    ['Qatar: a grandfather who remembers the pearl boats', 'Jassim, a boy', '#E3A77C'], ['Senegal: a team on the beach with one ball and too many players', 'Awa, a girl', '#7D4C2F'], ['Jordan: a picnic under the stars, far from every lamp', 'Tala, a girl', '#E8B08A'], ['Tanzania: who can be quiet long enough to see the bird', 'Juma, a boy', '#8F5A38'],
+  ],
+  'world: Europe, America and Australia': [
+    ['Turkey: a street cat that belongs to a whole street in Istanbul', 'Elif, a girl', '#F2B48C'], ['Bosnia: an old stone bridge and a hat that fell into the river', 'Emir, a boy', '#F7CDAE'], ['Norway: a summer evening when the sun does not want to go down', 'Nora, a girl', '#F9D5BC'], ['Switzerland: a train up the mountain and a clock that is wrong', 'Luca, a boy', '#F7CDAE'],
+    ['Brazil: a goal on the beach that the sea takes away', 'Mateo, a boy', '#C98559'], ['Mexico: a grandmother who paints her house in a new colour every year', 'Sofia, a girl', '#D99A6C'], ['Canada: a forest full of red leaves and one that is still green', 'Ella, a girl', '#F9D5BC'], ['Australia: why the moon looks upside down to a cousin on the phone', 'Noah, a boy', '#F7CDAE'],
+  ],
+};
+for (const [k, v] of Object.entries(WORLD)) THEMES[k] = v.map(t => t[0]);
+const abroad = topic => Object.values(WORLD).flat().find(t => t[0] === topic);
+const leadOf = (topic, turn) => (abroad(topic) || [0, LEADS[turn % LEADS.length]])[1];
+const ABROAD = topic => (abroad(topic) ? `\nThis film happens in ${topic.split(':')[0]}. Say the name of the country once, early, and let the title or the first lines make a child elsewhere curious about it. Tell an ordinary day of an ordinary family there: true, exact and respectful, no cliché, no poverty, no costume, nothing about religion. Names are ones people have there. Grown women are drawn with a scarf over the hair; say nothing about it.` : '');
 const TOPICS = Object.values(THEMES).flat();
+// The people of one film look like one family; the next film is about other people. The teacher is from somewhere else.
+const SKINS = ['#F2B48C', '#E3A77C', '#D99A6C', '#C98559', '#F7CDAE', '#A56B45'];
+function dress(cast, topic, turn) {
+  const own = (abroad(topic) || [])[2] || SKINS[turn % SKINS.length], other = SKINS.filter(c => c !== own)[turn % (SKINS.length - 1)];
+  return Object.fromEntries(Object.entries(cast).map(([id, c]) => [id, { ...c, skin: c.kind === 'teacher' && !abroad(topic) ? other : own }]));
+}
 
 // Our own story, shown to the writer as the standard to reach.
 const loose = s => ({ title: s.title.en || s.title, hook: (s.hook || {}).en || s.hook || 'Who will still be dry when it stops?', lesson: s.lesson.en || s.lesson, cast: Object.entries(s.cast).map(([id, c]) => ({ id, ...c })),
@@ -56,17 +82,17 @@ const OPENINGS = ['a character already in the middle of doing something', 'a cha
 const ENDINGS = ['a joke that comes back from the beginning', 'a quiet picture without any lesson in words', 'a new small question of the child', 'somebody else now doing what the child did', 'a thing put away carefully until tomorrow'];
 // Before the story the writer thinks of six, and takes the one a child would tell to a friend.
 const IDEAS = (topic, seen, turn, learned = '') => `You are a children's author who has raised children in a big South Asian or Arab family and remembers what they really did and said.
-Think of six different ideas for a short film for children aged 3 to 8 about: ${topic}. The leading child is ${LEADS[turn % LEADS.length]}.
+Think of six different ideas for a short film for children aged 3 to 8 about: ${topic}. The leading child is ${leadOf(topic, turn)}.${ABROAD(topic)}
 Kind of story: ${KINDS[turn % KINDS.length]}
 Each idea must grow from one true little thing: a habit, a mistake, a misunderstanding, an object with a history, something only this family does. Say exactly what the child wants and why today, what goes wrong, and one picture nobody would expect but everybody understands. Not a lesson with a story around it. It must be possible with these places: ${WORDS.place.join(', ')}; these beings: ${WORDS.kind.join(', ')}; and these things: ${WORDS.prop.join(', ')}.
 Nothing dangerous to copy, nothing religious, no magic, no shopping for its own sake.
 Do not come near these stories:\n${seen.join('\n')}
 ${learned ? `${learned}\n` : ''}Then choose the best of the six: the one with the most surprising but logical turn, that a child would tell a friend the next day. Return the six in one sentence each, and the chosen one written out in 80 to 120 words, with its turn and its ending.`;
 const PROMPT = (topic, seen, turn = 0, idea = '') => `You write short animated films for children aged 3 to 8 on the channel Kirdaar.
-Write one new story about: ${topic}.
+Write one new story about: ${topic}.${ABROAD(topic)}
 ${idea ? `Tell this idea, and keep what is special in it:\n${idea}\n` : ''}
 How to write it:
-- The child who leads it is ${LEADS[turn % LEADS.length]}, dressed in ${TOPS[turn % TOPS.length]}. Everyone else has another name and colour.
+- The child who leads it is ${leadOf(topic, turn)}, dressed in ${TOPS[turn % TOPS.length]}. Everyone else has another name and colour.
 - 42 to 48 lines, numbered from n = 1. This is the kind of story, follow its build: ${KINDS[turn % KINDS.length]}
 - It begins with ${OPENINGS[turn % OPENINGS.length]}. Never with "What was", "once upon a time" or "one day". Within the first 12 lines something happens that makes one want to know how it goes on.
 - THE HOOK. Children and their parents both decide in the first five seconds whether they stay. Line 1 shows something odd, funny or worrying that is already happening, and lines 1 to 3 leave one question open that is answered only after line 36. Never explain it early. About every ten lines something new happens that nobody expected, and before each change of place something is left hanging. Give the grown-ups who watch along one or two things to smile about that a child does not notice.
@@ -181,7 +207,7 @@ async function write(topic, seen, turn = 0, draft = {}, keep = () => {}, learned
     note = story ? `\n\nThis was your last try:\n${JSON.stringify(loose(story))}\n\nReturn the whole story again with these faults repaired:\n- ${bad.slice(0, 12).join('\n- ')}` : note;
     keep({ topic, turn, note, tries: i + 1, idea });
   }
-  return { title: { en: story.title }, ...(story.hook ? { hook: { en: story.hook } } : {}), lesson: { en: story.lesson }, cast: story.cast, lines: story.lines };
+  return { title: { en: story.title }, ...(story.hook ? { hook: { en: story.hook } } : {}), lesson: { en: story.lesson }, cast: dress(story.cast, topic, turn), lines: story.lines };
 }
 
 // Adds one language to a story, on the day that language is filmed.
@@ -219,4 +245,4 @@ async function reword(film, l, text) {
   if (l !== 'en' && (await judgeWords(LANGS[l], { line: film.lines[i].en }, { line: v })).length) return false;
   film.lines[i][l] = v; return true;
 }
-module.exports = { THEMES, judge, stale, KINDS, OPENINGS, ENDINGS, PROMPT, nameIn, judgeStory, write, translate, reword, faults, okWords, TOPICS };
+module.exports = { WORLD, dress, THEMES, judge, stale, KINDS, OPENINGS, ENDINGS, PROMPT, nameIn, judgeStory, write, translate, reword, faults, okWords, TOPICS };
