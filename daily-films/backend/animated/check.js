@@ -19,7 +19,16 @@ function wrongSaid(said, lines, also, lang) {
   // One or two words in Latin letters are a noise written down ("ZOOM"), three are a sentence.
   const foreign = lang === 'en' ? [] : said.filter(s => (s.match(/[a-z]{2,}/gi) || []).filter(w => !text.toLowerCase().includes(w.toLowerCase()) && !/^kirdaar$/i.test(w)).length > 2); if (foreign.length) out.push({ what: 'foreign', text: `other words are heard: "${foreign[0]}"` });
   const extra = said.filter(s => letters(s).length >= 14 && share(grams(s), right) < 0.25); if (extra.length) out.push({ what: 'extra', text: `something is said that is not in the story: "${extra[0]}"` });
+  const moved = astray(said, lines); if (moved.length) out.push({ what: 'order', text: `a line is said in the wrong place: "${moved[0]}"` });
   return out;
+}
+// Lines that are clearly heard, but not where they belong.
+function astray(said, lines) {
+  const heard = said.map(grams), at = lines.map(l => { const g = grams(l); if (g.size < 12) return null; const v = heard.map((h, i) => [share(g, h), i]).sort((a, b) => b[0] - a[0]); return v.length && v[0][0] >= 0.7 && !(v[1] && v[1][0] > 0.45) ? { l, i: v[0][1] } : null; }).filter(Boolean);
+  // The longest run in the right order; everything outside it stands somewhere else.
+  const best = at.map(() => 1), from = at.map(() => -1); let end = -1;
+  at.forEach((v, i) => { for (let j = 0; j < i; j++) if (at[j].i <= v.i && best[j] + 1 > best[i]) { best[i] = best[j] + 1; from[i] = j; } if (end < 0 || best[i] > best[end]) end = i; });
+  const ok = new Set(); for (let i = end; i >= 0; i = from[i]) ok.add(i); return at.filter((_, i) => !ok.has(i)).map(v => v.l);
 }
 // What is wrong with the writing? read: [{ n, text, boxes, cut, face }], texts: everything that may stand in the film.
 function wrongWritten(read, texts) {
@@ -62,7 +71,7 @@ async function whole(story, lang, files, t = tools) {
   const M = require('./makeAnimated'), lines = story.lines.map(l => l[lang]), also = [M.INVITE[lang]], card = [...M.CARDS.map(c => c[lang]), 'Kirdaar'];
   for (const kind of ['film', 'short']) {
     // A short tells only the beginning, so what is missing there says nothing.
-    const sound = t.soundOf(files[kind]), judge = said => wrongSaid(said, lines, also, lang).filter(f => f.what === 'notes' || own(said, lang) && (kind === 'film' || f.what !== 'lost'));
+    const sound = t.soundOf(files[kind]), judge = said => wrongSaid(said, lines, also, lang).filter(f => f.what === 'notes' || own(said, lang) && (kind === 'film' || !['lost', 'order'].includes(f.what)));
     const said = await t.listen(FIRST, sound, lang); let bad = judge(said), again;
     if (!said.length || !bad.some(f => f.what === 'notes') && (bad.length || !own(said, lang))) { again = await t.listen(SECOND, sound, lang); bad = judge(again).filter(f => f.what === 'notes' || !own(said, lang) || bad.some(b => b.what === f.what)); }
     if (!said.length && !(again || []).length) throw Object.assign(new Error('Nobody could listen to the film today'), { daily: true, stop: true });

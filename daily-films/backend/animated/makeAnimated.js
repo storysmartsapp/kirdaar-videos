@@ -53,7 +53,7 @@ const alike = (a, b) => { const v = Math.max(near(plain(a), plain(b)), near(soun
 // A line that was cut off still looks mostly right, so its first and last letters are looked at by themselves.
 // The voice sometimes says its own notes aloud. "Long pause" was heard in the first Urdu films (27 December 2026), so
 // it is looked for in all four alphabets, and a recording that has it is never used.
-const NOTES = /\blong\W*pau[sz]|\bpau[sz]e\b|notes for the actor|speak only|(لانگ|لونگ|لونج|لونغ|لونق|لونك|لون)\s*(پ|ب)\S{0,4}(ز|س|ض)|(लॉ|लो|लौ|ला|लां)(न्|ं|ॉन्)?ग?\s*प(ॉ|ौ|ो|ा|ाउ|ॉउ)[ज़सज]/iu;
+const NOTES = /\blong\W*pau[sz]|\bpau[sz]e\b|notes for the actor|speak only|not spoken|\bbrackets?\b|completely silent|correct pronunciation|بریکٹ|بریکیٹ|براکيت|براكيت|ब्रैकेट|ब्रेकेट|(لانگ|لونگ|لونج|لونغ|لونق|لونك|لون)\s*(پ|ب)\S{0,4}(ز|س|ض)|(लॉ|लो|लौ|ला|लां)(न्|ं|ॉन्)?ग?\s*प(ॉ|ौ|ो|ा|ाउ|ॉउ)[ज़सज]/iu;
 const stray = (heard, text = '') => NOTES.test(String(heard).normalize('NFC')) && !NOTES.test(String(text).normalize('NFC'));
 function whole(a, b) { a = sound(a); b = sound(b); const n = Math.min(6, a.length); return near(a.slice(0, n), b.slice(0, n)) >= 0.5 && near(a.slice(-n), b.slice(-n)) >= 0.5; }
 function near(a, b) {
@@ -137,9 +137,9 @@ function pitch(pcm) {
 const lift = (pcm, k) => execFileSync(ffmpeg, ['-v', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', `asetrate=${Math.round(24000 * k)},aresample=24000,atempo=${(1 / k).toFixed(4)}`, '-f', 's16le', '-'], { input: pcm, maxBuffer: 1 << 28 });
 
 // What the voice is asked to say. Its instructions stand apart, or it reads them aloud.
-const script = (lines, lang) => `# Notes for the actor (not spoken)\nVoice: ${lines[0].voice[1]}\nLanguage: ${SPOKEN[lang]}, clear correct pronunciation\nFeeling: as in the brackets\nTiming: be completely silent for two seconds after every line\n\n# Script (speak only this)\n${lines.map(v => `[${v.mood || 'warm'}] ${v.text}`).join('\n\n')}`;
+const script = (lines, lang) => `# Notes for the actor (not spoken)\nVoice: ${lines[0].voice[1]}\nLanguage: ${SPOKEN[lang]}, clear correct pronunciation\nTiming: be completely silent for two seconds after every line\n\n# Script (speak only this)\n${lines.map(v => `[${v.mood || 'warm'}] ${v.text}`).join('\n\n')}`;
 
-async function speakAll(items, lang) {
+async function speakAll(items, lang, again = 0) {
   fs.mkdirSync(path.join(__dirname, '..', 'output', 'voices'), { recursive: true });
   const missing = () => items.filter((v, i) => !fs.existsSync(keptAt(v, lang)) && items.findIndex(q => keptAt(q, lang) === keptAt(v, lang)) === i);
   // The best take so far of every line that is not good enough yet. It is kept, also for tomorrow.
@@ -166,6 +166,21 @@ async function speakAll(items, lang) {
     const some = old.slice(i, i + AT_ONCE), texts = await hearMany(some.map(k => fs.readFileSync(k)), lang);
     for (const [j, k] of some.entries()) { const text = items.find(v => keptAt(v, lang) === k).text; if (stray(texts[j], text) || plain(texts[j]).length > plain(text).length + 5 && stray(await hear(fs.readFileSync(k), lang), text)) { console.log(`   said its own notes, made again: ${texts[j]}`); fs.rmSync(k); } else fs.writeFileSync(fine(k), ''); }
   }
+  // On 27 December 2026 a film said "Feeling as in the brackets" where a story line belonged: the listener had heard
+  // eight recordings in one question and given one of them the words of its neighbour. So every line that is kept is heard
+  // a second time, in another order and with other neighbours, and what does not fit is heard all alone.
+  const sure = k => k.replace(/\.pcm$/, '.sure');
+  const twice = async () => {
+    const left = [...new Set(items.map(v => keptAt(v, lang)))].filter(k => fs.existsSync(k) && !fs.existsSync(sure(k))), step = Math.max(1, Math.ceil(left.length / AT_ONCE)), sets = Array.from({ length: step }, (_, i) => left.filter((_, j) => j % step === i).reverse()); let bad = 0;
+    for (const set of sets) {
+      const texts = await hearMany(set.map(k => fs.readFileSync(k)), lang).catch(e => { if (e.stop && !e.daily) throw e; return null; });
+      for (const [j, k] of set.entries()) {
+        const { text } = items.find(v => keptAt(v, lang) === k), right = t => !stray(t, text) && alike(text, t) >= 0.7;
+        if (texts && alike(text, texts[j]) >= 0.85 && !stray(texts[j], text) || right(await hear(fs.readFileSync(k), lang))) fs.writeFileSync(sure(k), ''); else { bad++; console.log(`   does not say its line, made again: ${text}`); fs.rmSync(k); }
+      }
+    }
+    return bad;
+  };
   // Below 0.85 a line is said again. Only before the last round is ENOUGH accepted: then the listener
   // probably spells it differently each time. (Two mumbled words once got through because this came too early.)
   const ENOUGH = 0.78;
@@ -192,6 +207,7 @@ async function speakAll(items, lang) {
   }
   const lost = missing().filter(v => held(v).score < 0.7); missing().filter(v => !lost.includes(v)).forEach(settle);
   if (lost.length) throw Object.assign(new Error(`${lang}: the voice could not say ${lost.map(v => `"${v.text}" (heard: ${held(v).heard || 'nothing'})`).join(', ')}`), { unsaid: lost.map(v => v.text) });
+  if (await twice()) { if (again >= 2) throw new Error(`${lang}: some lines are not said as they are written`); return speakAll(items, lang, again + 1); }
   // Every line must sound like the same person as that person's other lines.
   for (const name of new Set(items.map(v => v.voice.join()))) {
     const own = items.filter(v => v.voice.join() === name), at = v => pitch(fs.readFileSync(keptAt(v, lang))), all = own.map(at), known = all.filter(Boolean).sort((x, y) => x - y), usual = known[known.length >> 1];
@@ -430,7 +446,7 @@ function checkFilm(file, least, size = '1920x1080') {
 }
 
 // The next time a film with these lines is made, every recording is listened to again.
-function doubt(story, lang) { for (const l of story.lines) fs.rmSync(keptAt({ text: l[lang], voice: voiceFor(story, l.who), mood: FEEL[String((l.on || {})[l.who]).split(' ')[1]] }, lang).replace(/\.pcm$/, '.clean'), { force: true }); }
+function doubt(story, lang) { for (const l of story.lines) fs.rmSync(keptAt({ text: l[lang], voice: voiceFor(story, l.who), mood: FEEL[String((l.on || {})[l.who]).split(' ')[1]] }, lang).replace(/\.pcm$/, '.sure'), { force: true }); }
 module.exports = { CARDS: [BYE, MORE, APP, FORYOU], doubt, stray, script, noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
 if (require.main === module) {
   const [file, lang = 'ur', outDir = path.join(__dirname, '..', 'output')] = process.argv.slice(2);
