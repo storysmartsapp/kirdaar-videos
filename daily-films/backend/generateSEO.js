@@ -81,18 +81,27 @@ function oneScript(seo, langName) {
   // Arabic is sometimes typed with the Persian ye and kaf: it looks the same, but nobody finds it by searching.
   return langName === 'Arabic' ? JSON.parse(JSON.stringify(seo).replace(/ی/g, 'ي').replace(/ک/g, 'ك')) : seo;
 }
+// Most Urdu and Hindi parents type in English letters, so every title ends with such words, and with its subject if there is room.
+const TYPED = { Urdu: 'Urdu Kahani for Kids', Hindi: 'Hindi Kahani for Kids' };
+const TYPED_LINE = { Urdu: 'Bachon ki Urdu kahani, sone se pehle ki kahani.', Hindi: 'Bachchon ki Hindi kahani, sone se pehle ki kahani.' };
+const latinOf = v => { const t = String(v || '').replace(/\s+/g, ' ').trim(); return /^[A-Za-z][A-Za-z' ]{5,34}$/.test(t) ? t : ''; };
+function typed(title, langName, latin, short = false) {
+  const tail = TYPED[langName]; if (!tail || /kahani/i.test(title)) return title;
+  const own = title.replace(/\s*#shorts/ig, '').trim(), end = short ? `${tail.split(' ').slice(0, 2).join(' ')} #Shorts` : tail, more = latinOf(latin), full = `${own} | ${more} | ${end}`;
+  if (more && [...full].length <= 95) return full; return `${clip(own, 95 - 3 - end.length)} | ${end}`;
+}
 const clip = (t, n) => [...t].slice(0, n).join('').trim();
 function finish(story, langName, seo) {
   if (story.audience === 'parents') return seo;
   const words = KIND[langName] || KIND.English, known = /bedtime|for kids|قصة|قصص|कहानी|کہانی/i;
   let title = String(seo.title || story.title).replace(/[<>]/g, '').trim();
-  if (!known.test(title) || (langName === 'English' && !/bedtime|for kids/i.test(title))) title = `${clip(title, 90 - words.length)} | ${words}`;
+  if (TYPED[langName]) title = typed(title, langName, seo.latin); else if (!known.test(title) || (langName === 'English' && !/bedtime|for kids/i.test(title))) title = `${clip(title, 90 - words.length)} | ${words}`;
   const body = String(seo.description || `${story.title}\n\n${story.lesson}`).replace(/[<>]/g, '').replace(/#[^\s#]+/g, '').replace(/\n{3,}/g, '\n\n').trim();
   const tags = []; let size = 0; // YouTube refuses a video whose tags are over 500 characters together
   for (const t of [...KEYWORDS[langName].slice(0, 4), ...(seo.tags || []), ...KEYWORDS[langName].slice(4)]) { const v = String(t).replace(/[<>,#"]/g, '').trim(); if (!v || tags.some(q => q.toLowerCase() === v.toLowerCase()) || size + v.length + 3 > 450) continue; tags.push(v); size += v.length + 3; }
   // One spelling of the name, and no tags in a script the viewers do not read.
   const own = v => v.replace(/كيردار|كِردار|كيردآر/g, 'كردار').replace(/کیردار/g, 'کردار'), other = langName === 'Hindi' ? /[\u0600-\u06ff]/ : /[\u0900-\u097f]/;
-  return { title: own(clip(title, 95)), description: own(`${body}\n\n${HASHTAGS[langName].join(' ')}\n\n${MADE[langName]}`), tags: tags.map(own).filter(v => !other.test(v)) };
+  return { title: own(clip(title, 95)), description: own(`${body}${TYPED[langName] && !/kahani/i.test(body) ? `\n\n${latinOf(seo.latin) ? `${latinOf(seo.latin)}: ` : ''}${TYPED_LINE[langName]}` : ''}\n\n${HASHTAGS[langName].join(' ')}\n\n${MADE[langName]}`), tags: tags.map(own).filter(v => !other.test(v)) };
 }
 
 async function makeSEOOnce(story, langName, extraNote) {
@@ -120,7 +129,8 @@ What happens: ${(story.scenes || []).join(' ').slice(0, 2500)}
 
 Return ONLY valid JSON, no extra text:
 {
-"title": "catchy YouTube title under 90 chars, ${titleHint}, ${langName}",
+"title": "catchy YouTube title under 90 chars, ${titleHint}, ${langName}",${TYPED[langName] ? `
+  "latin": "what this story is about in 2 to 5 ${langName} words, written in English letters exactly as a parent would type it in YouTube search, such as Do Bhai Aur Laal Gaari",` : ''}
   "description": "${descHint}",
   "tags": ["12-15 strong search keywords in ${langName} and English mix, ${tagsHint}"]
 }`;
@@ -191,6 +201,7 @@ Return ONLY valid JSON, no extra text:
 }`;
   // the same search words and hashtags as the full film: left to itself the AI gave shorts none, or only English ones
   const parsed = shorts(await withRetry(async () => oneScript(await callGeminiJSON(prompt), langName)), story, langName);
+  if (!isParents) parsed.title = typed(parsed.title, langName, '', true);
   // The full-video link goes in the description itself, not a special API
   // field — there's no documented way to programmatically attach a
   // "related video" panel to a Short, so this is the reliable equivalent.
@@ -240,7 +251,7 @@ async function run() {
   console.log('\n💾 Saved seo.json\n');
 }
 
-module.exports = { addMore, shorts, HASHTAGS, APP_CTA, oneScript, makeSEO, makeShortSEO, finish, appendAppCTA };
+module.exports = { typed, KEYWORDS, MADE, APP_URL, addMore, shorts, HASHTAGS, APP_CTA, oneScript, makeSEO, makeShortSEO, finish, appendAppCTA };
 
 // Only auto-run the full SEO generation when this file is executed
 // directly (node generateSEO.js) — uploadYouTube.js also imports

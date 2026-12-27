@@ -47,7 +47,8 @@ function decodeXml(s) {
     .replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
 }
 
-const storyOf = text => (n => (n ? { story: +n[1], lang: n[2] } : {}))(/Kirdaar story (\d+) · (ar|hi|ur|en)\s*$/.exec(text || ''));
+const LONG = /Kirdaar long film \d+ · (ar|hi|ur|en)\s*$/; // several stories in one: the app has each of them already
+const storyOf = text => (LONG.test(text || '') ? { long: true } : 0) || (n => (n ? { story: +n[1], lang: n[2] } : {}))(/Kirdaar story (\d+) · (ar|hi|ur|en)\s*$/.exec(text || ''));
 
 function parseFeed(xml) {
   return xml.split('<entry>').slice(1).map(e => ({
@@ -110,6 +111,7 @@ function rightButton(e) {
 }
 
 function mergeFeed(items, kids, parents, now = Date.now()) {
+  items = items.filter(v => !v.long);
   const moved = kids.filter(e => JSON.stringify(rightButton(e)) !== JSON.stringify(e)).length;
   kids = apart(items, kids.map(rightButton)); parents = apart(items, parents);
   const known = new Set([...kids, ...parents].flatMap(e => Object.values(e.videos).filter(Boolean).map(v => v.youtubeId)));
