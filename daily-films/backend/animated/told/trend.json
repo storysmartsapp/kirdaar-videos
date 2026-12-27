@@ -1,12 +1,36 @@
 {
- "at": "2026-12-27T19:05:33.052Z",
- "subjects": "Viewers are drawn by intense curiosity and suspense, such as hidden secrets or dark woods, warm family relatable chaos like trips to grandma's, funny unexpected adventures, cute animal antics, and emotional hooks promising safety or moral lessons.",
+ "at": "2026-12-27T19:17:39.559Z",
+ "subjects": "High views stem from intense curiosity, funny misbehavior, animal adventures, everyday family surprises, bedtime comfort, and familiar rhymes. Viewers feel cozy warmth, mild suspense, joy, and eager wonder about secret everyday moments.",
  "titles": {
   "ur": "Starts with dramatic mystery, using emojis and moral search terms.",
   "ar": "Puts main character or hook first, adding nursery and bedtime keywords.",
   "hi": "Opens with funny dialogue or family scenarios, highlighting comedy and travel."
  },
  "topics": [
+  {
+   "topic": "A little boy wears two different colored socks every single day to keep his feet happy",
+   "at": "2026-12-27T19:17:39.559Z"
+  },
+  {
+   "topic": "A girl brings a clean dry yellow leaf to dinner every evening without saying a word",
+   "at": "2026-12-27T19:17:39.559Z"
+  },
+  {
+   "topic": "A young cat sits beside the kitchen clock only when it hits four in the afternoon",
+   "at": "2026-12-27T19:17:39.559Z"
+  },
+  {
+   "topic": "A grandfather puts an empty cardboard box on the balcony every single Tuesday morning",
+   "at": "2026-12-27T19:17:39.559Z"
+  },
+  {
+   "topic": "A boy carefully whispers a quick hello to the garden gate before stepping inside his house",
+   "at": "2026-12-27T19:17:39.559Z"
+  },
+  {
+   "topic": "A girl places her favorite tiny toy shoes inside the fruit bowl before eating her lunch",
+   "at": "2026-12-27T19:17:39.559Z"
+  },
   {
    "topic": "Every morning, a young boy proudly wears one yellow sock and one blue sock to kindergarten",
    "at": "2026-12-27T19:05:33.052Z"
@@ -78,30 +102,6 @@
   {
    "topic": "A father wears a bright paper crown while washing dishes after dinner with his family",
    "at": "2026-12-27T18:38:25.693Z"
-  },
-  {
-   "topic": "A quiet little boy wears his winter woolen mittens to the sunny summer playground every single afternoon",
-   "at": "2026-12-27T18:29:32.070Z"
-  },
-  {
-   "topic": "Every evening before dinner, a young girl places a fresh green leaf under her grandfather's teacup",
-   "at": "2026-12-27T18:29:32.070Z"
-  },
-  {
-   "topic": "A curious boy carefully carries three yellow buttons inside his pocket throughout the entire train journey",
-   "at": "2026-12-27T18:29:32.070Z"
-  },
-  {
-   "topic": "A neighborhood stray cat sits outside the bakery every morning waiting only for a slice of cucumber",
-   "at": "2026-12-27T18:29:32.070Z"
-  },
-  {
-   "topic": "A cheerful girl leaves a single polished pebble on her grandmother's windowsill each time it rains outside",
-   "at": "2026-12-27T18:29:32.070Z"
-  },
-  {
-   "topic": "A little boy always wears his striped socks inside out whenever he goes to draw with crayons",
-   "at": "2026-12-27T18:29:32.070Z"
   }
  ],
  "seen": {
@@ -109,39 +109,39 @@
    {
     "title": "Andhere Jungle Mein Phans Gaye! 😱 | Allah Ne Kaise Madad Ki? | Urdu 3D Cartoon Story",
     "kids": true,
-    "views": 174283,
-    "perDay": 52441,
+    "views": 174548,
+    "perDay": 52388,
     "long": 224,
     "fans": 1190
    },
    {
     "title": " Bunty Ki Zoo Adventure | Funny Animal Moments | Urdu Hindi Moral Cartoon Story",
     "kids": true,
-    "views": 202886,
-    "perDay": 45684,
+    "views": 202914,
+    "perDay": 45604,
     "long": 560,
     "fans": 409
    },
    {
     "title": "Jadui Badal Aur Pyasa Gaon | Urdu Kids Story",
     "kids": true,
-    "views": 123461,
-    "perDay": 8764,
+    "views": 123481,
+    "perDay": 8760,
     "long": 302,
     "fans": 155
    },
    {
     "title": "Bahar Ka Mela 🎡 | Khoye Bachche ki Madad | Urdu Cartoon for Kids | Nanhe Musafir",
     "kids": true,
-    "views": 129613,
-    "perDay": 7150,
+    "views": 129608,
+    "perDay": 7146,
     "long": 235,
     "fans": 394
    },
    {
     "title": "Allah Say Dosti 🌙 | اللہ پر بھروسہ | Islamic Moral Story for Kids",
     "kids": true,
-    "views": 174797,
+    "views": 174855,
     "perDay": 6933,
     "long": 358,
     "fans": 2500
@@ -150,7 +150,7 @@
     "title": "Weraan Gaon Ka Raaz! Zameen Ke Neeche Kya Chhupa Tha? 😱 | Urdu Moral Story for Kids",
     "kids": true,
     "views": 73872,
-    "perDay": 7009,
+    "perDay": 7004,
     "long": 219,
     "fans": 1190
    }
@@ -159,90 +159,82 @@
    {
     "title": "قصة الأطفال ذوي الشعر الذهبي ورابونزل 😱✨",
     "kids": true,
-    "views": 1637715,
-    "perDay": 141047,
+    "views": 1644843,
+    "perDay": 141559,
     "long": 98,
     "fans": 27600
    },
    {
     "title": "القمر يأخذ الأطفال الذين لا ينامون 🌕 | قصة قبل النوم",
     "kids": true,
-    "views": 998673,
-    "perDay": 89636,
+    "views": 1001536,
+    "perDay": 89825,
     "long": 156,
     "fans": 15200
    },
    {
     "title": "دق الباب 🚪 في منزل أنثى السنجاب | أمهات الحيوانات وصغارها 🐄🐐🐎🐪 | أغاني الأطفال",
     "kids": true,
-    "views": 9448877,
-    "perDay": 388422,
+    "views": 9450242,
+    "perDay": 388344,
     "long": 127,
     "fans": 22100000
    },
    {
     "title": "ماشا والدب 🐻👱‍♀️ لماذا ينبغي علينا تعلُّم الآداب الحميدة؟ 😊🌸 كرتون للأطفال",
     "kids": true,
-    "views": 4340890,
-    "perDay": 378723,
+    "views": 4345475,
+    "perDay": 378846,
     "long": 2084,
     "fans": 21500000
    },
    {
     "title": "فلاد ونيكي - مغامرة الهروب من ثلاجة عملاقة للأطفال - قصص مضحكة مع كريس",
     "kids": true,
-    "views": 7066807,
-    "perDay": 343268,
+    "views": 7070276,
+    "perDay": 343296,
     "long": 933,
     "fans": 11700000
    },
    {
-    "title": "كريس وأصدقاؤه - قصة للأطفال عن آلة الحلوى",
+    "title": "الأسد والفأر | قصص للأطفال - قصة قبل النوم للأطفال - رسوم متحركة |  🦁🐭 3D 4K",
     "kids": true,
-    "views": 708488,
-    "perDay": 83317,
-    "long": 942,
-    "fans": 22700000
+    "views": 1640928,
+    "perDay": 56157,
+    "long": 1379,
+    "fans": 5630000
    }
   ],
   "hi": [
    {
     "title": "Machli Jal Ki Rani Hai | मछली जल की रानी है | Hindi Nursery Rhymes | Kids Songs -Tutu Tots Rhymes TV",
     "kids": true,
-    "views": 7157993,
-    "perDay": 250575,
+    "views": 7159974,
+    "perDay": 250571,
     "long": 430,
     "fans": 10700
    },
    {
-    "title": "साली आई घर पे 😂 | चुन्नू और बाबू की मजेदार नोकझोंक | Hindi Family Comedy Video",
-    "kids": true,
-    "views": 6868273,
-    "perDay": 234496,
-    "long": 483,
-    "fans": 22200
-   },
-   {
     "title": "चार बच्चों का अनोखा जुगाड़! 😍 | बनाया अपना छोटा सा हवाई जहाज़ | Hindi Animation",
     "kids": true,
-    "views": 1617206,
-    "perDay": 129020,
+    "views": 1617370,
+    "perDay": 128946,
     "long": 327,
     "fans": 17300
    },
    {
     "title": "बच्चों ने मम्मी को दिया बड़ा सरप्राइज़ ❤️ | छत पर बसाया अपना गाँव | Family Friendly 2D Animation",
     "kids": true,
-    "views": 1819125,
-    "perDay": 109953,
+    "views": 1819166,
+    "perDay": 109899,
     "long": 482,
     "fans": 17300
    },
    {
     "title": "जब पूरा परिवार ट्रेन से चला नानी के घर! इस मजेदार कहानी में देखिए बच्चों का शानदार ट्रेन सफर||story",
     "kids": true,
-    "views": 1990310,
-    "perDay": 93738,
+    "views": 1990337,
+    "perDay": 93703,
     "long": 727,
     "fans": 17300
    }
