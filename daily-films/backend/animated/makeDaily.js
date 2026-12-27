@@ -49,6 +49,7 @@ function real(upload) {
   };
   return {
     now: () => Date.now(), ...words, learns: true, lookOnly: process.env.KIRDAAR_LOOK_ONLY === 'yes', HOOKS: require('./makeAnimated').HOOKS,
+    done: day => write('done.json', { day }),
     report: v => fs.writeFileSync(path.join(TOLD, 'learned.md'), v),
     // A new title and text for a film few people opened. Everything else of the video stays as it is.
     renew: async (s, l, id, style, films) => {
@@ -152,7 +153,7 @@ function nextFilm(told, films, now = 0) {
 }
 
 async function run(d, upload, say = console.log) {
-  await d.ready(); const begun = d.now(), fresh = [], tried = []; let trend = d.trend ? d.trend() : null, made = 0, refused = 0, missed = 0;
+  await d.ready(); const begun = d.now(), fresh = [], tried = []; let trend = d.trend ? d.trend() : null, made = 0, refused = 0, missed = 0, spentAll = false;
   // YouTube may need some minutes before it lists what was just sent.
   const all = async () => { const seen = await d.films(); return [...seen, ...fresh.filter(v => !seen.some(q => q.id === v.id))]; };
   if (upload && d.redo) { const back = await d.redo(); if (back.length) say(`↩️ Taken back and made again: ${back.join(', ')}`); }
@@ -160,7 +161,7 @@ async function run(d, upload, say = console.log) {
   if (upload && d.study) try { trend = await d.study(d.told(), await all(), d.now()) || trend; say(`🔭 ${((trend || {}).topics || []).length} topics from what families watch now`); } catch (e) { say(`   nothing new from YouTube today: ${e.message.slice(0, 120)}`); }
   for (; !d.lookOnly;) {
     const films = await all(), why = upload && queue.rival(films, d.now()); if (why) throw new Error(`Nothing was made: ${why}`);
-    if (upload && queue.waiting(films, d.now()) >= STOCK) { say(`${STOCK} films are waiting. Enough for now.`); break; }
+    if (upload && queue.waiting(films, d.now()) >= STOCK) { say(`${STOCK} films are waiting. Enough for now.`); spentAll = true; break; }
     if (made && (!upload || d.now() - begun > MINUTES * 6e4)) break;
     let on = null, sending = false;
     try {
@@ -201,10 +202,12 @@ async function run(d, upload, say = console.log) {
         if (on) { on.failed = [...(on.failed || []), d.now()]; if (on.failed.length > 2) on.refused = `Could not be made three times: ${e.message}`.slice(0, 300); d.keep(on); }
         say(`↪️ ${on ? `Story ${on.n}` : 'A new story'} did not work today: ${e.message}. Another one is told.`); continue;
       }
-      say(`⏸️ ${e.message}. Everything so far is kept; it goes on tomorrow.`); break;
+      say(`⏸️ ${e.message}. Everything so far is kept; it goes on tomorrow.`); spentAll = !e.busy; break;
     }
   }
   if (!upload) return;
+  // The day is done when films were made or the free amount is used up. Until then the later starts of the day try again.
+  if (d.done && (made || spentAll)) d.done(new Date(d.now() - 8 * 36e5).toISOString().slice(0, 10));
   // Never an empty day: if nothing comes out next, a later film comes forward and the new ones fill its place.
   if (d.move) try {
     const seen = await all(), q = queue.forward(seen, d.now(), learn.lead(seen, d.now()));

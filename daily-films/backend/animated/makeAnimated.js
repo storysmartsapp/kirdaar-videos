@@ -53,7 +53,7 @@ const alike = (a, b) => { const v = Math.max(near(plain(a), plain(b)), near(soun
 // A line that was cut off still looks mostly right, so its first and last letters are looked at by themselves.
 // The voice sometimes says its own notes aloud. "Long pause" was heard in the first Urdu films (27 December 2026), so
 // it is looked for in all four alphabets, and a recording that has it is never used.
-const NOTES = /\blong\W*pau[sz]|\bpau[sz]e\b|notes for the actor|speak only|not spoken|\bbrackets?\b|completely silent|correct pronunciation|بریکٹ|بریکیٹ|براکيت|براكيت|ब्रैकेट|ब्रेकेट|(لانگ|لونگ|لونج|لونغ|لونق|لونك|لون)\s*(پ|ب)\S{0,4}(ز|س|ض)|(लॉ|लो|लौ|ला|लां)(न्|ं|ॉन्)?ग?\s*प(ॉ|ौ|ो|ा|ाउ|ॉउ)[ज़सज]/iu;
+const NOTES = /\blong\W*pau[sz]|\bpau[sz]e\b|notes for the actor|speak only|not spoken|director.?s notes|\btranscript\b|\bbrackets?\b|completely silent|correct pronunciation|بریکٹ|بریکیٹ|براکيت|براكيت|ब्रैकेट|ब्रेकेट|(لانگ|لونگ|لونج|لونغ|لونق|لونك|لون)\s*(پ|ب)\S{0,4}(ز|س|ض)|(लॉ|लो|लौ|ला|लां)(न्|ं|ॉन्)?ग?\s*प(ॉ|ौ|ो|ा|ाउ|ॉउ)[ज़सज]/iu;
 const stray = (heard, text = '') => NOTES.test(String(heard).normalize('NFC')) && !NOTES.test(String(text).normalize('NFC'));
 function whole(a, b) { a = sound(a); b = sound(b); const n = Math.min(6, a.length); return near(a.slice(0, n), b.slice(0, n)) >= 0.5 && near(a.slice(-n), b.slice(-n)) >= 0.5; }
 function near(a, b) {
@@ -137,7 +137,7 @@ function pitch(pcm) {
 const lift = (pcm, k) => execFileSync(ffmpeg, ['-v', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', `asetrate=${Math.round(24000 * k)},aresample=24000,atempo=${(1 / k).toFixed(4)}`, '-f', 's16le', '-'], { input: pcm, maxBuffer: 1 << 28 });
 
 // What the voice is asked to say. Its instructions stand apart, or it reads them aloud.
-const script = (lines, lang) => `# Notes for the actor (not spoken)\nVoice: ${lines[0].voice[1]}\nLanguage: ${SPOKEN[lang]}, clear correct pronunciation\nTiming: be completely silent for two seconds after every line\n\n# Script (speak only this)\n${lines.map(v => `[${v.mood || 'warm'}] ${v.text}`).join('\n\n')}`;
+const script = (lines, lang) => `# Director's notes\nVoice: ${lines[0].voice[1]}\nLanguage: ${SPOKEN[lang]}, clear correct pronunciation\nTiming: be completely silent for two seconds after every line\n\n# Transcript\n\n${lines.map(v => `[${v.mood || 'warm'}] ${v.text}`).join('\n\n')}`;
 
 async function speakAll(items, lang, again = 0) {
   fs.mkdirSync(path.join(__dirname, '..', 'output', 'voices'), { recursive: true });
