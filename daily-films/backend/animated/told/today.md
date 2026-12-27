@@ -5,7 +5,7 @@ Written by itself every day.
 ## Is everything all right?
 
 - ✅ Every film of the last days is out as planned.
-- Next film: 2026-12-28, "पेंसिल के निशान पर पत्तियों का ढेर बनी लाइब्रेरी की किताब 🍃 बच्चों के सोने की कहानी"
+- Next film: 2026-12-28, "لائبریری کی کتاب میں چھپے پتے 🍃 بچوں کی سونے کی کہانی"
 
 ## Numbers
 
@@ -22,9 +22,9 @@ Written by itself every day.
 | لماذا يرتدي كتاب المكتبة أوراق الشجر؟ #Shorts | Arabic short | 2026-12-27 | 0 | - | - |
 | كتاب المكتبة الملیء بأوراق الشجر 🍃 قصة نوم للأطفال عن الأخطاء | Arabic | 2026-12-27 | 0 | - | - |
 | Can Two Brothers Drive One Tiny Car? 🚗 A Bedtime Story for Kids | English | 2026-12-26 | 4 | - | - |
-| Can two brothers share one tiny car? #Shorts | English short | 2026-12-26 | 0 | - | - |
+| Can two brothers share one tiny car? #Shorts | English short | 2026-12-26 | 1 | - | - |
 | अयान और छोटी लाल कार - बच्चों की प्यारी कहानी 🚗 · Kirdaar Bedtime Sto | Hindi | 2026-12-25 | 18 | - | - |
-| अयान की छोटी लाल कार के साथ क्या हुआ? #Shorts | Hindi short | 2026-12-25 | 0 | - | - |
+| अयान की छोटी लाल कार के साथ क्या हुआ? #Shorts | Hindi short | 2026-12-25 | 2 | - | - |
 | سر السيارة الحمراء في الكوب الأزرق! #Shorts | Arabic short | 2026-12-24 | 63 | - | - |
 | أيان والسيارة الحمراء الصغيرة · قصة نوم للأطفال 🚗 | Arabic | 2026-12-24 | 0 | - | - |
 | लियो का ट्यूमर आखिर कहाँ गया? 😱 #Shorts | Hindi short | 2026-12-23 | 0 | - | - |
@@ -44,37 +44,36 @@ Written by itself every day.
 
 ## What people watch now
 
-Viewers are drawn to extreme emotional drama like abandoned orphans and family conflicts, mysterious curiosity about hidden secrets, relatable family comedy, and cute animal adventures that evoke strong empathy, shock, laughter, or moral intrigue.
+Viewers click for relatable family warmth, playful curiosity, humorous mischief, and mild suspense about everyday mysteries. High engagement comes from friendly animals, cozy seasonal adventures, secret surprises for parents, and comforting bedtime themes that evoke wonder, safety, affection, and joyful childhood discovery.
 
 **Urdu**
-- Masoom Yateem Bachon Ko Amir Aashiq Ki Khatir Chor Gayi Maa | 16 Saal Baad Urr Gaye Hosh (627320 views a day)
-- 7 Saal Ki Bachi Roz Ek Eent Kyun Laati Thi?! (171945 views a day)
-- 😭 Bheek Maangne Wale 3 Yateem Bachon Ki Zindagi Ek Chhote Se Thele Ne Badal Di!  (72039 views a day)
-- Andhere Jungle Mein Phans Gaye! 😱 | Allah Ne Kaise Madad Ki? | Urdu 3D Cartoon Story (52632 views a day)
-- Ek Gareeb Mashware Ki Kahani | Hindi Urdu Islamic Moral story (47170 views a day)
--  Bunty Ki Zoo Adventure | Funny Animal Moments | Urdu Hindi Moral Cartoon Story (45983 views a day)
+- Andhere Jungle Mein Phans Gaye! 😱 | Allah Ne Kaise Madad Ki? | Urdu 3D Cartoon Story (52606 views a day)
+-  Bunty Ki Zoo Adventure | Funny Animal Moments | Urdu Hindi Moral Cartoon Story (45918 views a day)
+- Jadui Badal Aur Pyasa Gaon | Urdu Kids Story (8779 views a day)
+- Bahar Ka Mela 🎡 | Khoye Bachche ki Madad | Urdu Cartoon for Kids | Nanhe Musafir (7156 views a day)
+- Allah Say Dosti 🌙 | اللہ پر بھروسہ | Islamic Moral Story for Kids (6933 views a day)
+- Weraan Gaon Ka Raaz! Zameen Ke Neeche Kya Chhupa Tha? 😱 | Urdu Moral Story for Kids (7023 views a day)
 
 **Arabic**
-- لا تقول اسمك (514981 views a day)
-- في حارتنا كل طفل ينولد وبيده ورقه - مين احسن تصرف ام عمر او ام جود ؟ 🥹 (191507 views a day)
-- في قريتنا كل طفل يكمل عمره ٨ سنوات لازم ينام ليلة داخل بيت مهجور! (247058 views a day)
-- قصة الأطفال ذوي الشعر الذهبي ورابونزل 😱✨ (139406 views a day)
-- في قريتنا كل طفل يفقد ظله لما يكمل ١٣ سنة… وإذا ما رجعه قبل الشروق يختفي للأبد! (204337 views a day)
-- القمر يأخذ الأطفال الذين لا ينامون 🌕 | قصة قبل النوم (89124 views a day)
+- قصة الأطفال ذوي الشعر الذهبي ورابونزل 😱✨ (139668 views a day)
+- القمر يأخذ الأطفال الذين لا ينامون 🌕 | قصة قبل النوم (89227 views a day)
+- دق الباب 🚪 في منزل أنثى السنجاب | أمهات الحيوانات وصغارها 🐄🐐🐎🐪 | أغاني الأطفال (388629 views a day)
+- ماشا والدب 🐻👱‍♀️ لماذا ينبغي علينا تعلُّم الآداب الحميدة؟ 😊🌸 كرتون للأطفال (378488 views a day)
+- فلاد ونيكي - مغامرة الهروب من ثلاجة عملاقة للأطفال - قصص مضحكة مع كريس (343225 views a day)
+- الأسد والفأر | قصص للأطفال - قصة قبل النوم للأطفال - رسوم متحركة |  🦁🐭 3D 4K (56108 views a day)
 
 **Hindi**
-- कुआरी लड़की को सुनसान खेत में मिला अनाथ बच्चा, 22 साल बाद खुला राज! (752378 views a day)
-- Masoom Yateem Bachon Ko Amir Aashiq Ki Khatir Chor Gayi Maa | 16 Saal Baad Urr Gaye Hosh (627320 views a day)
-- ठंड में बहू के लंबे बाल ओड़ने वाला ससुराल | In-laws who use their daughter-in-law’s | Cartoon Video (574408 views a day)
-- ठंड में गरीब घर आए मेहमान | Thand ki kahani | Cartoon Story | Hindi Animated Story | Moral Stories (448044 views a day)
-- 3 बच्चे, रजाई में 4 पैर थे 😨 | लाल रजाई का रहस्य | Horror Cartoon Hindi (414589 views a day)
-- जिसे भिखारी समझकर गाँव ने दुत्कारा, उसी करोड़पति ने भरी अनाथ लड़की की माँग… फिर जो हुआ (329846 views a day)
+- Machli Jal Ki Rani Hai | मछली जल की रानी है | Hindi Nursery Rhymes | Kids Songs -Tutu Tots Rhymes TV (250496 views a day)
+- साली आई घर पे 😂 | चुन्नू और बाबू की मजेदार नोकझोंक | Hindi Family Comedy Video (234674 views a day)
+- चार बच्चों का अनोखा जुगाड़! 😍 | बनाया अपना छोटा सा हवाई जहाज़ | Hindi Animation (129228 views a day)
+- बच्चों ने मम्मी को दिया बड़ा सरप्राइज़ ❤️ | छत पर बसाया अपना गाँव | Family Friendly 2D Animation (110107 views a day)
+- जब पूरा परिवार ट्रेन से चला नानी के घर! इस मजेदार कहानी में देखिए बच्चों का शानदार ट्रेन सफर||story (93844 views a day)
 
 ## Our own topics from that, waiting
 
-- A little girl misplaces her drawing pencil right before completing a special birthday card for her grandmother
-- A young boy tries to count all the playful kittens hiding around his cozy garden
-- A brother and sister work together to rebuild a fallen block tower before bedtime
-- A young child accidentally spills juice on the tablecloth and learns to gently clean it up
-- A curious puppy hides his favourite ball under a sofa cushion and tries retrieving it
-- A little girl tries learning how to tie her shoe ribbons before going to the park
+- A quiet little boy wears his winter woolen mittens to the sunny summer playground every single afternoon
+- Every evening before dinner, a young girl places a fresh green leaf under her grandfather's teacup
+- A curious boy carefully carries three yellow buttons inside his pocket throughout the entire train journey
+- A neighborhood stray cat sits outside the bakery every morning waiting only for a slice of cucumber
+- A cheerful girl leaves a single polished pebble on her grandmother's windowsill each time it rains outside
+- A little boy always wears his striped socks inside out whenever he goes to draw with crayons
