@@ -23,7 +23,7 @@ function real(upload) {
   let youtube; if (upload) youtube = require('googleapis').google.youtube({ version: 'v3', auth: tube.getAuth() });
   const text = (s, l) => ({ title: s.title[l], lesson: s.lesson[l], scenes: s.lines.map(v => v[l]), audience: 'kids' });
   // The words of a video. They are written, checked by rule and by a second reader, and written again if something is wrong.
-  const invite = (m, l) => { const cta = seo.APP_CTA[NAMES[l]], rest = m.description.split(cta).join('').trim().split('\n\n'); rest.splice(1, 0, cta); return { ...m, description: rest.join('\n\n').replace(/\n{3,}/g, '\n\n') }; };
+  const invite = (m, l) => { const cta = seo.APP_CTA[NAMES[l]], rest = m.description.split(cta).join('').trim().split('\n\n'); rest.splice(1, 0, cta); return seo.rightWords({ ...m, description: rest.join('\n\n').replace(/\n{3,}/g, '\n\n') }, l); };
   const worded = async (s, l, ask, simple, { short, earlier, note }) => {
     let more = ''; for (let go = 1; go <= 3; go++) try {
       const m = invite(await ask(`${note}${more}`), l); if (short && !/#shorts/i.test(m.title)) m.title = `${[...m.title].slice(0, 80).join('')} #Shorts`;
@@ -37,6 +37,7 @@ function real(upload) {
   const lists = {}, listOf = async l => (lists[l] = lists[l] || await tube.ensurePlaylist(youtube, tube.PLAYLISTS[l]));
   const withMore = async (text, l) => { try { return seo.addMore(text, NAMES[l], await listOf(l)); } catch (e) { console.log(`   ⚠️ playlist link: ${e.message.slice(0, 80)}`); return text; } };
   const read = (f, or) => { try { return JSON.parse(fs.readFileSync(path.join(TOLD, f), 'utf-8')); } catch (e) { return or; } }, write = (f, v) => { fs.mkdirSync(TOLD, { recursive: true }); fs.writeFileSync(path.join(TOLD, f), JSON.stringify(v, null, 1)); };
+  const stories = () => (fs.existsSync(TOLD) ? fs.readdirSync(TOLD).filter(f => /^\d+\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(TOLD, f), 'utf-8'))).sort((a, b) => a.n - b.n) : []);
   const built = l => { const t = (read('trend.json', {}).titles || {})[l]; return t ? `How titles are built that many families open now (only the way, never the words): ${t}\n` : ''; };
   const noteFor = (s, l, style, films, now) => `How to write the title: ${learn.STYLES[style]}\n${s.hook && s.hook[l] ? `The open question of this film: ${s.hook[l]}\n` : ''}${learn.titles(films, now, l)}\n${built(l)}The first sentence of the description says in plain words what the film is about, as a parent would search for it.`;
   const filmWords = (s, l, style, films, now) => worded(s, l, note => seo.makeSEO(text(s, l), NAMES[l], note), () => { const m = seo.finish(text(s, l), NAMES[l], {}); return { ...m, description: seo.appendAppCTA(m.description, NAMES[l]) }; }, { earlier: films.filter(v => v.lang === l && !v.short && !(v.mark && v.mark.n === s.n)).slice(0, 150).map(v => v.title), note: noteFor(s, l, style, films, now) });
@@ -58,7 +59,7 @@ function real(upload) {
       await youtube.videos.update({ part: ['snippet'], requestBody: { id, snippet: { title: m.title.slice(0, 95), description: `${m.description}\n\n${queue.mark(s.n, l)}`.slice(0, 4900), tags: (m.tags || []).slice(0, 30), categoryId: was.snippet.categoryId, defaultLanguage: l, defaultAudioLanguage: l } } }, { timeout: 30000 }); return m.title;
     },
     ready: async () => { if (!process.env.GEMINI_FREE_KEY) throw new Error('GEMINI_FREE_KEY is missing'); if (upload) await tube.verifyCorrectChannel(youtube); },
-    told: () => (fs.existsSync(TOLD) ? fs.readdirSync(TOLD).filter(f => /^\d+\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(TOLD, f), 'utf-8'))).sort((a, b) => a.n - b.n) : []),
+    told: () => stories(),
     keep: s => { fs.mkdirSync(TOLD, { recursive: true }); fs.writeFileSync(path.join(TOLD, `${s.n}.json`), JSON.stringify(s, null, 1)); },
     draft: () => { const f = path.join(TOLD, 'draft.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf-8')) : null; },
     keepDraft: v => { const f = path.join(TOLD, 'draft.json'); fs.mkdirSync(TOLD, { recursive: true }); if (v) fs.writeFileSync(f, JSON.stringify(v, null, 1)); else fs.rmSync(f, { force: true }); },
@@ -92,7 +93,10 @@ function real(upload) {
       } catch (e) { say1(`   watch time cannot be read: ${e.message.slice(0, 100)}`); return null; }
     },
     // A film that stayed private by mistake is made public, as it was planned.
-    heal: async v => { await youtube.videos.update({ part: ['status'], requestBody: { id: v.id, status: { privacyStatus: 'public', selfDeclaredMadeForKids: true } } }, { timeout: 30000 }); },
+    heal: async v => {
+      const now = (await youtube.videos.list({ part: ['snippet'], id: [v.id] }, { timeout: 30000 })).data.items[0];
+      if (!now || !queue.markOf(now.snippet.description) || !queue.kept([v], stories()).length || !stories().some(s => Object.values(s.sent || {}).some(w => w.id === v.id || w.short === v.id))) throw new Error('it is not one of the films we sent, so it stays private');
+      await youtube.videos.update({ part: ['status'], requestBody: { id: v.id, status: { privacyStatus: 'public', selfDeclaredMadeForKids: true } } }, { timeout: 30000 }); },
     days: v => (v ? write('views.json', v) : read('views.json', {})),
     today: text => { fs.writeFileSync(path.join(TOLD, 'today.md'), text); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text); },
     // Films from before this system: the title stays, the words families search for, hashtags and links are added. No AI, once for each film.
@@ -116,7 +120,7 @@ function real(upload) {
       write('long.json', [...done, { n, lang: l, id, at, fresh: pick.fresh, all: pick.list.map(k => k.n), title }]); fs.rmSync(file, { force: true });
       try { await tube.addToPlaylist(youtube, await listOf(l), id); } catch (e) { say1(`   ⚠️ playlist: ${e.message.slice(0, 80)}`); } return title;
     }, approve: (s, l, f) => editor.approve(s, l, f),
-    films: () => (upload ? queue.films(youtube) : []),
+    films: async () => (upload ? queue.kept(await queue.films(youtube), stories()) : []),
     film: async (s, l) => {
       fs.mkdirSync(OUT, { recursive: true }); const f = { film: path.join(OUT, `kirdaar-${s.n}-${l}.mp4`), short: path.join(OUT, `kirdaar-${s.n}-${l}-short.mp4`), thumb: path.join(OUT, `kirdaar-${s.n}-${l}.png`) };
       await makeStory(s, l, f); checkFilm(f.film, s.lines.length * 2); checkFilm(f.short, 15, '1080x1920');
@@ -141,7 +145,7 @@ function real(upload) {
 function polished(snippet, l, name) {
   const seo = require('../generateSEO'), cta = seo.APP_CTA[name], old = String(snippet.description || '').split(seo.MADE[name]).join('').split('\n').filter(r => !r.includes(seo.APP_URL)).join('\n');
   const m = seo.finish({ title: snippet.title, lesson: '', audience: 'kids' }, name, { title: snippet.title.replace(/\s*\|\s*(Kirdaar Bedtime Stories|Kirdaar)\s*$/i, ''), description: old.trim() || snippet.title, tags: snippet.tags || [] }), rest = m.description.split('\n\n'); rest.splice(1, 0, cta);
-  return { ...m, description: rest.join('\n\n') };
+  return seo.rightWords({ ...m, description: rest.join('\n\n') }, l);
 }
 
 // The first film that is not made yet: story by story, language by language.

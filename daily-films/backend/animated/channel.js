@@ -35,6 +35,8 @@ function rival(films, now = Date.now()) {
 
 // A film we took back stays on YouTube, private, and counts for nothing. (Once such films were taken for another system.)
 const takenBack = text => /Taken back: \d+ · \w+( short)?\s*$/.test(text || '');
+// YouTube sometimes answers with how a video was an hour ago. What we took back ourselves is known from our own list.
+const kept = (films, told) => { const back = new Set(told.flatMap(s => (s.back || []).flatMap(b => [b.id, b.short]))); return films.filter(v => !back.has(v.id)); };
 // Our newest videos, private ones with their publishing time too.
 async function films(youtube) {
   const opt = { timeout: 30000 }, me = (await youtube.channels.list({ part: ['contentDetails'], mine: true }, opt)).data.items[0], ids = []; let page;
@@ -43,4 +45,4 @@ async function films(youtube) {
   for (let i = 0; i < ids.length; i += 50) for (const v of (await youtube.videos.list({ part: ['snippet', 'status', 'statistics', 'contentDetails'], id: ids.slice(i, i + 50), maxResults: 50 }, opt)).data.items) { if (takenBack(v.snippet.description)) continue; const m = markOf(v.snippet.description); out.push({ id: v.id, title: v.snippet.title, at: v.status.publishAt || v.snippet.publishedAt, mark: m, lang: m ? m.lang : v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage, short: m ? m.short : /#shorts/i.test(v.snippet.title + v.snippet.description), ...(isLong(v.snippet.description) ? { long: true } : {}), privacy: v.status.privacyStatus, state: v.status.uploadStatus, why: v.status.rejectionReason || v.status.failureReason, kids: v.status.madeForKids, views: v.status.privacyStatus === 'public' ? +(v.statistics || {}).viewCount || 0 : undefined }); }
   return out;
 }
-module.exports = { takenBack, forward, mark, markOf, slot, waiting, rival, films };
+module.exports = { kept, takenBack, forward, mark, markOf, slot, waiting, rival, films };
