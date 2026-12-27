@@ -5,7 +5,7 @@ Written by itself every day.
 ## Is everything all right?
 
 - ✅ Every film of the last days is out as planned.
-- Next film: 2026-12-28, "لائبریری کی کتاب میں چھپے پتے 🍃 بچوں کی سونے کی کہانی"
+- Next film: 2026-12-28, "Bedtime stories for kids: Why is the library book wearing leaves? 🍃"
 
 ## Numbers
 
@@ -21,7 +21,7 @@ Written by itself every day.
 | Kirdaar: Quran, Kids Learning Games and Bedtime Stories in One Free Ap | Arabic | 2026-12-27 | 0 | - | - |
 | لماذا يرتدي كتاب المكتبة أوراق الشجر؟ #Shorts | Arabic short | 2026-12-27 | 0 | - | - |
 | كتاب المكتبة الملیء بأوراق الشجر 🍃 قصة نوم للأطفال عن الأخطاء | Arabic | 2026-12-27 | 0 | - | - |
-| Can Two Brothers Drive One Tiny Car? 🚗 A Bedtime Story for Kids | English | 2026-12-26 | 4 | - | - |
+| Can Two Brothers Drive One Tiny Car? 🚗 A Bedtime Story for Kids | English | 2026-12-26 | 5 | - | - |
 | Can two brothers share one tiny car? #Shorts | English short | 2026-12-26 | 1 | - | - |
 | अयान और छोटी लाल कार - बच्चों की प्यारी कहानी 🚗 · Kirdaar Bedtime Sto | Hindi | 2026-12-25 | 18 | - | - |
 | अयान की छोटी लाल कार के साथ क्या हुआ? #Shorts | Hindi short | 2026-12-25 | 2 | - | - |
@@ -44,33 +44,39 @@ Written by itself every day.
 
 ## What people watch now
 
-Viewers click for relatable family warmth, playful curiosity, humorous mischief, and mild suspense about everyday mysteries. High engagement comes from friendly animals, cozy seasonal adventures, secret surprises for parents, and comforting bedtime themes that evoke wonder, safety, affection, and joyful childhood discovery.
+Viewers click for curiosity driven by mild mysteries, relatable family comedy, comforting bedtime routines, animal adventures, and seasonal experiences. They seek emotions of wonder, cozy warmth, family connection, and lighthearted humor in everyday childhood situations.
 
 **Urdu**
-- Andhere Jungle Mein Phans Gaye! 😱 | Allah Ne Kaise Madad Ki? | Urdu 3D Cartoon Story (52606 views a day)
--  Bunty Ki Zoo Adventure | Funny Animal Moments | Urdu Hindi Moral Cartoon Story (45918 views a day)
-- Jadui Badal Aur Pyasa Gaon | Urdu Kids Story (8779 views a day)
-- Bahar Ka Mela 🎡 | Khoye Bachche ki Madad | Urdu Cartoon for Kids | Nanhe Musafir (7156 views a day)
-- Allah Say Dosti 🌙 | اللہ پر بھروسہ | Islamic Moral Story for Kids (6933 views a day)
-- Weraan Gaon Ka Raaz! Zameen Ke Neeche Kya Chhupa Tha? 😱 | Urdu Moral Story for Kids (7023 views a day)
+- Andhere Jungle Mein Phans Gaye! 😱 | Allah Ne Kaise Madad Ki? | Urdu 3D Cartoon Story (52545 views a day)
+-  Bunty Ki Zoo Adventure | Funny Animal Moments | Urdu Hindi Moral Cartoon Story (45861 views a day)
+- Jadui Badal Aur Pyasa Gaon | Urdu Kids Story (8776 views a day)
+- Bahar Ka Mela 🎡 | Khoye Bachche ki Madad | Urdu Cartoon for Kids | Nanhe Musafir (7153 views a day)
+- Allah Say Dosti 🌙 | اللہ پر بھروسہ | Islamic Moral Story for Kids (6932 views a day)
+- Weraan Gaon Ka Raaz! Zameen Ke Neeche Kya Chhupa Tha? 😱 | Urdu Moral Story for Kids (7022 views a day)
 
 **Arabic**
-- قصة الأطفال ذوي الشعر الذهبي ورابونزل 😱✨ (139668 views a day)
-- القمر يأخذ الأطفال الذين لا ينامون 🌕 | قصة قبل النوم (89227 views a day)
-- دق الباب 🚪 في منزل أنثى السنجاب | أمهات الحيوانات وصغارها 🐄🐐🐎🐪 | أغاني الأطفال (388629 views a day)
-- ماشا والدب 🐻👱‍♀️ لماذا ينبغي علينا تعلُّم الآداب الحميدة؟ 😊🌸 كرتون للأطفال (378488 views a day)
-- فلاد ونيكي - مغامرة الهروب من ثلاجة عملاقة للأطفال - قصص مضحكة مع كريس (343225 views a day)
+- قصة الأطفال ذوي الشعر الذهبي ورابونزل 😱✨ (139806 views a day)
+- القمر يأخذ الأطفال الذين لا ينامون 🌕 | قصة قبل النوم (89277 views a day)
+- دق الباب 🚪 في منزل أنثى السنجاب | أمهات الحيوانات وصغارها 🐄🐐🐎🐪 | أغاني الأطفال (388555 views a day)
+- ماشا والدب 🐻👱‍♀️ لماذا ينبغي علينا تعلُّم الآداب الحميدة؟ 😊🌸 كرتون للأطفال (378461 views a day)
+- فلاد ونيكي - مغامرة الهروب من ثلاجة عملاقة للأطفال - قصص مضحكة مع كريس (343177 views a day)
 - الأسد والفأر | قصص للأطفال - قصة قبل النوم للأطفال - رسوم متحركة |  🦁🐭 3D 4K (56108 views a day)
 
 **Hindi**
-- Machli Jal Ki Rani Hai | मछली जल की रानी है | Hindi Nursery Rhymes | Kids Songs -Tutu Tots Rhymes TV (250496 views a day)
-- साली आई घर पे 😂 | चुन्नू और बाबू की मजेदार नोकझोंक | Hindi Family Comedy Video (234674 views a day)
-- चार बच्चों का अनोखा जुगाड़! 😍 | बनाया अपना छोटा सा हवाई जहाज़ | Hindi Animation (129228 views a day)
-- बच्चों ने मम्मी को दिया बड़ा सरप्राइज़ ❤️ | छत पर बसाया अपना गाँव | Family Friendly 2D Animation (110107 views a day)
-- जब पूरा परिवार ट्रेन से चला नानी के घर! इस मजेदार कहानी में देखिए बच्चों का शानदार ट्रेन सफर||story (93844 views a day)
+- Machli Jal Ki Rani Hai | मछली जल की रानी है | Hindi Nursery Rhymes | Kids Songs -Tutu Tots Rhymes TV (250499 views a day)
+- साली आई घर पे 😂 | चुन्नू और बाबू की मजेदार नोकझोंक | Hindi Family Comedy Video (234626 views a day)
+- चार बच्चों का अनोखा जुगाड़! 😍 | बनाया अपना छोटा सा हवाई जहाज़ | Hindi Animation (129170 views a day)
+- बच्चों ने मम्मी को दिया बड़ा सरप्राइज़ ❤️ | छत पर बसाया अपना गाँव | Family Friendly 2D Animation (110069 views a day)
+- जब पूरा परिवार ट्रेन से चला नानी के घर! इस मजेदार कहानी में देखिए बच्चों का शानदार ट्रेन सफर||story (93817 views a day)
 
 ## Our own topics from that, waiting
 
+- A boy wears two different socks to school every Tuesday to make his quiet classmate smile
+- A grandfather carries a tiny red ribbon in his pocket to mark his favorite park bench
+- A girl whispers a happy thought into a wooden spoon before stirring the family soup
+- A boy places a smooth blue stone inside his lunchbox to feel close to his brother
+- A cat climbs onto the tall refrigerator every afternoon at three to catch warm sunlight
+- A father wears a bright paper crown while washing dishes after dinner with his family
 - A quiet little boy wears his winter woolen mittens to the sunny summer playground every single afternoon
 - Every evening before dinner, a young girl places a fresh green leaf under her grandfather's teacup
 - A curious boy carefully carries three yellow buttons inside his pocket throughout the entire train journey

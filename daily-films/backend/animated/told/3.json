@@ -684,14 +684,7 @@
  ],
  "looked": true,
  "app": "paint",
- "sent": {
-  "ar": {
-   "id": "DYsFO62C01w",
-   "at": "2026-12-31T14:00:00.000Z",
-   "style": "question",
-   "short": "DqYQLUZaJzE"
-  }
- },
+ "sent": {},
  "back": [
   {
    "lang": "hi",
@@ -699,6 +692,13 @@
    "at": "2027-01-01T14:00:00.000Z",
    "style": "question",
    "short": "WNbcpuqBsgE"
+  },
+  {
+   "lang": "ar",
+   "id": "DYsFO62C01w",
+   "at": "2026-12-31T14:00:00.000Z",
+   "style": "question",
+   "short": "DqYQLUZaJzE"
   }
  ]
 }
