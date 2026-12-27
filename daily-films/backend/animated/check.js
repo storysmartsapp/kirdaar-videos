@@ -16,7 +16,8 @@ function wrongSaid(said, lines, also, lang) {
   const { stray } = require('./makeAnimated'), out = [], all = grams(said.join(' ')), right = grams([...lines, ...also].join(' ')), text = [...lines, ...also].join(' ');
   const notes = said.filter(s => stray(s, text)); if (notes.length) out.push({ what: 'notes', text: `the voice says its own notes: "${notes[0]}"` });
   const lost = lines.filter(l => share(grams(l), all) < 0.4); if (lost.length > Math.max(1, lines.length * 0.06)) out.push({ what: 'lost', text: `${lost.length} lines are not heard, such as "${lost[0]}"` });
-  const foreign = lang === 'en' ? [] : said.filter(s => (s.match(/[a-z]{2,}/gi) || []).some(w => !text.toLowerCase().includes(w.toLowerCase()) && !/^kirdaar$/i.test(w))); if (foreign.length) out.push({ what: 'foreign', text: `other words are heard: "${foreign[0]}"` });
+  // One or two words in Latin letters are a noise written down ("ZOOM"), three are a sentence.
+  const foreign = lang === 'en' ? [] : said.filter(s => (s.match(/[a-z]{2,}/gi) || []).filter(w => !text.toLowerCase().includes(w.toLowerCase()) && !/^kirdaar$/i.test(w)).length > 2); if (foreign.length) out.push({ what: 'foreign', text: `other words are heard: "${foreign[0]}"` });
   const extra = said.filter(s => letters(s).length >= 14 && share(grams(s), right) < 0.25); if (extra.length) out.push({ what: 'extra', text: `something is said that is not in the story: "${extra[0]}"` });
   return out;
 }
