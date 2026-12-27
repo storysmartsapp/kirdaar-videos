@@ -8,6 +8,8 @@ name: Kirdaar videos
 # Uses only GEMINI_FREE_KEY, a key without a payment card, so it can never cost anything.
 # It learns by itself: what people watched decides theme, kind of story, title and ending of the next films
 # (backend/animated/learn.js; what it knows is in daily-films/backend/animated/told/learned.md).
+# Every day it also checks yesterday's films and what families watch now, and writes both in told/today.md.
+# Once a week finished stories become one long film (backend/animated/long.js).
 # To pause it, press "Disable workflow" on its page. If a run fails, GitHub sends an email.
 on:
   schedule:
@@ -19,7 +21,7 @@ on:
       part:
         description: What to do
         type: choice
-        options: [everything, only the app list]
+        options: [everything, only check and learn, only the app list]
 
 permissions:
   contents: write
@@ -28,7 +30,7 @@ jobs:
   films:
     if: github.event.schedule != '23 14-22 * * *' && inputs.part != 'only the app list'
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 140
     concurrency: kirdaar-films # each kind of job waits only for its own kind
     steps:
       - uses: actions/checkout@v4
@@ -47,10 +49,17 @@ jobs:
           path: daily-films/backend/output/voices
           key: voices-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: voices-
+      - name: Bring back the finished films for the weekly long one
+        uses: actions/cache/restore@v4
+        with:
+          path: daily-films/backend/output/keep
+          key: keep-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: keep-
       - name: Make the next film and queue it
         working-directory: daily-films/backend
         env:
           KIRDAAR_MINUTES: 40
+          KIRDAAR_LOOK_ONLY: ${{ inputs.part == 'only check and learn' && 'yes' || 'no' }}
           GEMINI_FREE_KEY: ${{ secrets.GEMINI_FREE_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -73,6 +82,12 @@ jobs:
         with:
           path: daily-films/backend/output/voices
           key: voices-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Keep the finished films for the weekly long one
+        if: always() && hashFiles('daily-films/backend/output/keep/*.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: daily-films/backend/output/keep
+          key: keep-${{ github.run_id }}-${{ github.run_attempt }}
 
   app:
     needs: films
