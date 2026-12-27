@@ -1,0 +1,701 @@
+{
+ "n": 3,
+ "topic": "how a shadow grows",
+ "turn": 20816,
+ "title": {
+  "en": "The Long Shadow of a Short Pencil",
+  "ar": "الظل الطويل لقلم رصاص قصير",
+  "hi": "नन्हीं पेंसिल की लंबी परछाई"
+ },
+ "hook": {
+  "en": "Why did the short blue pencil return home?",
+  "ar": "لماذا عاد قلم الرصاص الأزرق القصير إلى البيت؟",
+  "hi": "वह नन्हीं नीली पेंसिल आखिर अपने घर कैसे लौट आई?"
+ },
+ "lesson": {
+  "en": "Small things left behind can bring family memories back home.",
+  "ar": "الأشياء الصغيرة المتروكة قد تعيد ذكريات العائلة إلى البيت.",
+  "hi": "पीछे छूट गई छोटी-छोटी चीजें भी परिवार की पुरानी मीठी यादें घर वापस ले आती हैं।"
+ },
+ "cast": {
+  "ayaan": {
+   "kind": "boy",
+   "top": "#4C7DD0",
+   "skin": "#D99A6C"
+  },
+  "mina": {
+   "kind": "girl",
+   "top": "#E06666",
+   "skin": "#D99A6C"
+  },
+  "baba": {
+   "kind": "father",
+   "skin": "#D99A6C"
+  },
+  "grandma": {
+   "kind": "grandma",
+   "skin": "#D99A6C"
+  }
+ },
+ "lines": [
+  {
+   "place": "library",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "look surprised"
+   },
+   "prop": [
+    "pencil@ayaan"
+   ],
+   "en": "Ayaan pressed a short yellow pencil stub onto a blank sheet of paper.",
+   "ar": "ضغط أيان بقية قلم رصاص أصفر قصير على ورقة بيضاء.",
+   "hi": "अयान ने एक कोरे कागज़ पर छोटी सी पीली पेंसिल गड़ाकर चलाने की कोशिश की।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "think sad"
+   },
+   "prop": [
+    "pencil@ayaan"
+   ],
+   "en": "You are too short to draw a star for Mama. My fingers keep slipping.",
+   "ar": "أنت قصير جداً لرسم نجمة لأمي. أصابعي تنزلق باستمرار.",
+   "hi": "तुम तो बहुत छोटी हो, माँ के लिए तुमसे तारा कैसे बनाऊँ? मेरी उंगलियाँ बार-बार फिसल रही हैं।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "hold surprised"
+   },
+   "prop": [
+    "pencil@ayaan"
+   ],
+   "en": "Scritch! Every time he tried to push down, the yellow stub rolled away.",
+   "ar": "خَشْ! كلما حاول الضغط، تدحرج القلم الأصفر بعيداً.",
+   "hi": "खुर्र! जितनी बार भी उसने दबाना चाहा, वह नन्हीं पीली पेंसिल लुढ़क कर दूर भाग जाती।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point surprised"
+   },
+   "prop": [
+    "pencil@ayaan"
+   ],
+   "en": "Look at that shadow stretching long across the wood.",
+   "ar": "انظر إلى ذلك الظل الذي يمتد طويلاً عبر الخشب.",
+   "hi": "अरे ज़रा देखो तो, लकड़ी की मेज़ पर इसकी परछाई कितनी लंबी खिंच रही है!"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "sit calm"
+   },
+   "prop": [
+    "pencil@ayaan"
+   ],
+   "en": "The shadow of the yellow pencil pointed straight toward the shelf of old books.",
+   "ar": "كان ظل القلم الأصفر يشير مباشرة إلى رف الكتب القديمة.",
+   "hi": "पीली पेंसिल की परछाई सीधे पुरानी किताबों वाली अलमारी की तरफ इशारा कर रही थी।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "stand calm"
+   },
+   "prop": [
+    "pencil@ground"
+   ],
+   "en": "I will leave you here. Someone with small hands might find you.",
+   "ar": "سأتركك هنا. ربما يجدك شخص ذو يدين صغيرتين.",
+   "hi": "मैं तुम्हें यहीं छोड़ देता हूँ। शायद छोटे हाथों वाले किसी बच्चे को तुम मिल जाओ।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "walk calm"
+   },
+   "prop": [],
+   "en": "Ayaan left the yellow pencil on the table and walked away.",
+   "ar": "ترك أيان القلم الأصفر على الطاولة ومشى بعيداً.",
+   "hi": "अयान ने वह पीली पेंसिल मेज़ पर ही छोड़ दी और आगे बढ़ गया।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "mina": "walk surprised"
+   },
+   "prop": [
+    "pencil@ground"
+   ],
+   "en": "Later that morning, Mina came to the library table with a stack of picture books.",
+   "ar": "في وقت لاحق من ذلك الصباح، جاءت مينا إلى طاولة المكتبة مع كومة من الكتب المصورة.",
+   "hi": "उसी सुबह थोड़ी देर बाद, मीना तस्वीरों वाली ढेर सारी किताबें लेकर उसी मेज़ के पास आई।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "mina",
+   "on": {
+    "mina": "hold happy"
+   },
+   "prop": [
+    "pencil@mina"
+   ],
+   "en": "Oh, a short pencil! It fits right in my hand.",
+   "ar": "أوه، قلم قصير! إنه يناسب يدي تماماً.",
+   "hi": "अरे वाह, कितनी प्यारी छोटी सी पेंसिल है! यह तो मेरे हाथ में एकदम सही आ रही है।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "mina": "look surprised"
+   },
+   "prop": [
+    "book@mina"
+   ],
+   "en": "She opened an old blue book from the bottom shelf, and a folded paper fell out.",
+   "ar": "فتحت كتاباً أزرق قديماً من الرف السفلي، فسقطت منه ورقة مطوية.",
+   "hi": "उसने सबसे नीचे वाले खाने से एक पुरानी नीली किताब खोली, तभी अंदर से मुड़ा हुआ एक कागज़ नीचे गिर पड़ा।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "mina",
+   "on": {
+    "mina": "hold happy"
+   },
+   "prop": [
+    "letter@mina"
+   ],
+   "en": "A yellowed letter with an address! It was hiding between the pages.",
+   "ar": "رسالة مصفّرة فيها عنوان! كانت تختبئ بين الصفحات.",
+   "hi": "उस पर एक पता लिखा था, पुराना सा पीला खत! वह पन्नों के बीच छिपा बैठा था।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "mina": "sit calm"
+   },
+   "prop": [
+    "letter@mina",
+    "pencil@mina"
+   ],
+   "en": "Mina used the short pencil to draw a star on the corner of the unstamped paper.",
+   "ar": "استخدمت مينا القلم القصير لرسم نجمة على زاوية الورقة الخالية من الطابع.",
+   "hi": "मीना ने उसी छोटी पेंसिल से उस बिना डाक-टिकट वाले कागज़ के कोने पर एक तारा बना दिया।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "mina",
+   "on": {
+    "mina": "hold happy"
+   },
+   "prop": [
+    "letter@mina"
+   ],
+   "en": "There! Now the lost letter has a drawing.",
+   "ar": "ها قد انتهيت! الآن تحتوي الرسالة المفقودة على رسمة.",
+   "hi": "लो हो गया! अब इस खोए हुए खत पर भी एक सुंदर सा चित्र बन गया।"
+  },
+  {
+   "place": "library",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "mina": "stand calm"
+   },
+   "prop": [],
+   "en": "She tucked the letter into her coat pocket.",
+   "ar": "وضعت الرسالة في جيب معطفها.",
+   "hi": "उसने वह खत संभालकर अपने कोट की जेब में रख लिया।"
+  },
+  {
+   "place": "street",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "mina": "walk happy",
+    "grandma": "walk happy"
+   },
+   "prop": [
+    "book@mina"
+   ],
+   "en": "Mina walked to the market with her grandma, holding her picture book.",
+   "ar": "مشت مينا إلى السوق مع جدتها وهي تمسك كتابها المصور.",
+   "hi": "फिर मीना अपनी तस्वीरों वाली किताब थामे अपनी दादी के साथ बाज़ार की तरफ चल पड़ी।"
+  },
+  {
+   "place": "street",
+   "time": "day",
+   "who": "mina",
+   "on": {
+    "mina": "run happy",
+    "grandma": "walk happy"
+   },
+   "prop": [
+    "book@mina"
+   ],
+   "en": "We must hurry before the fruit stand closes!",
+   "ar": "يجب أن نسرع قبل أن يغلق كشك الفاكهة!",
+   "hi": "दादी, हमें जल्दी चलना चाहिए, कहीं फलों की दुकान बंद न हो जाए!"
+  },
+  {
+   "place": "street",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "mina": "run surprised",
+    "grandma": "walk surprised"
+   },
+   "prop": [
+    "letter@ground"
+   ],
+   "en": "As she walked, the folded yellow paper slipped out of her pocket onto the stone.",
+   "ar": "بينما كانت تمشي، انزلقت الورقة الصفراء المطوية من جيبها على الحجر.",
+   "hi": "चलते-चलते, वह मुड़ा हुआ पीला कागज़ उसकी जेब से फिसलकर पत्थरों के रास्ते पर गिर गया।"
+  },
+  {
+   "place": "street",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "mina": "walk calm",
+    "grandma": "walk calm"
+   },
+   "prop": [],
+   "en": "Mina and her grandma turned the corner without seeing the paper.",
+   "ar": "انعطفت مينا وجدتها عند الزاوية دون أن تريا الورقة.",
+   "hi": "मीना और उसकी दादी बिना कागज़ को देखे ही मोड़ से आगे निकल गईं।"
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "grandma": "look surprised"
+   },
+   "prop": [
+    "letter@ground"
+   ],
+   "en": "Flutter! An older woman carrying a basket stopped on the street.",
+   "ar": "حفيف! توقفت امرأة مسنة تحمل سلة في الشارع.",
+   "hi": "फड़फड़! तभी टोकरी लिए जा रही एक बुज़ुर्ग औरत सड़क पर रुक गईं।"
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "grandma": "hold surprised"
+   },
+   "prop": [
+    "letter@grandma"
+   ],
+   "en": "She picked up the paper and found the short pencil rolled inside it.",
+   "ar": "التقطت الورقة ووجدت القلم القصير ملفوفاً داخلها.",
+   "hi": "उन्होंने वह कागज़ उठाया, तो देखा कि उसके अंदर वही नन्हीं पेंसिल लिपटी हुई थी।"
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "grandma": "look surprised"
+   },
+   "prop": [
+    "letter@grandma"
+   ],
+   "en": "The address written on the yellowed paper was for a courtyard nearby.",
+   "ar": "كان العنوان مكتوباً على الورقة المصفّرة لفناء مجاور.",
+   "hi": "पीले कागज़ पर लिखा पता पास के ही एक आँगन वाले घर का था।"
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "grandma": "walk calm"
+   },
+   "prop": [
+    "letter@grandma"
+   ],
+   "en": "The woman decided to drop off the letter on her walk home.",
+   "ar": "قررت المرأة إيصال الرسالة في طريق عودتها إلى البيت.",
+   "hi": "उस औरत ने सोचा कि घर लौटते समय वह यह खत वहाँ देती जाएगी।"
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "grandma": "walk calm"
+   },
+   "prop": [
+    "letter@grandma"
+   ],
+   "en": "She walked down the quiet lane past the resting cats.",
+   "ar": "مشت في الزقاق الهادئ مارة بالقطط المستريحة.",
+   "hi": "वह शांत गली में सोती हुई बिल्लियों के पास से गुज़रती हुई आगे बढ़ी।"
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "grandma": "stand calm"
+   },
+   "prop": [
+    "letter@grandma"
+   ],
+   "en": "At the carved wooden gate, she checked the number on the paper.",
+   "ar": "عند البوابة الخشبية المنقوشة، تحققت من الرقم على الورقة.",
+   "hi": "नक्काशीदार लकड़ी के फाटक पर पहुँचकर, उसने कागज़ पर लिखा नंबर मिलाया।"
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "grandma": "stand calm"
+   },
+   "prop": [
+    "letter@grandma"
+   ],
+   "en": "Click! She slid the paper through the gate slot into the garden.",
+   "ar": "طقطقة! أدخلت الورقة عبر فتحة البوابة إلى الحديقة.",
+   "hi": "खट! उसने दरवाज़े के झरोखे से वह कागज़ अंदर बगीचे में सरका दिया।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "run happy"
+   },
+   "prop": [
+    "letter@ground"
+   ],
+   "en": "Ayaan was playing by the courtyard wall when he saw the paper fall.",
+   "ar": "كان أيان يلعب بجانب جدار الفناء عندما رأى الورقة تسقط.",
+   "hi": "अयान आँगन की दीवार के पास खेल रहा था, तभी उसने कागज़ को गिरते देखा।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "wave happy"
+   },
+   "prop": [
+    "letter@ayaan"
+   ],
+   "en": "Baba! Look, someone dropped a paper inside our gate!",
+   "ar": "يا بابا! انظر، أسقط أحدهم ورقة داخل بوابتنا!",
+   "hi": "बाबा! ज़रा देखिए, किसी ने हमारे फाटक के अंदर कोई कागज़ डाला है!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "baba": "walk calm",
+    "ayaan": "stand happy"
+   },
+   "prop": [
+    "letter@ayaan"
+   ],
+   "en": "His father walked over and took the old paper quietly.",
+   "ar": "مشى الأب وأخذ الورقة القديمة بهدوء.",
+   "hi": "उसके बाबा चुपचाप चलकर आए और उन्होंने वह पुराना कागज़ उठा लिया।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "baba",
+   "on": {
+    "baba": "look surprised",
+    "ayaan": "look surprised"
+   },
+   "prop": [
+    "letter@baba"
+   ],
+   "en": "This paper is old. It smells like the library books from when I was a boy.",
+   "ar": "هذه الورقة قديمة. رائحتها تشبه رائحة كتب المكتبة عندما كنت صبياً.",
+   "hi": "यह कागज़ तो बहुत पुराना है। इसमें से मेरे बचपन की लाइब्रेरी वाली किताबों जैसी महक आ रही है।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "baba": "hold surprised",
+    "ayaan": "look surprised"
+   },
+   "prop": [
+    "pencil@ground"
+   ],
+   "en": "As he unfolded the page, the short yellow pencil fell onto the stone.",
+   "ar": "بينما كان يفتح الصفحة، سقط القلم الأصفر القصير على الحجر.",
+   "hi": "जैसे ही उन्होंने कागज़ खोला, वह नन्हीं पीली पेंसिल पत्थरों पर आ गिरी।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point surprised",
+    "baba": "stand surprised"
+   },
+   "prop": [
+    "pencil@ground"
+   ],
+   "en": "That is my pencil! I left it on the table this morning!",
+   "ar": "هذا قلمي! لقد تركته على الطاولة هذا الصباح!",
+   "hi": "अरे, यह तो मेरी पेंसिल है! मैंने आज सुबह इसे मेज़ पर ही छोड़ दिया था!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "baba",
+   "on": {
+    "baba": "hold surprised",
+    "ayaan": "stand surprised"
+   },
+   "prop": [
+    "letter@baba"
+   ],
+   "en": "No, Ayaan. This is a letter I wrote to my mother long ago.",
+   "ar": "لا يا أيان. هذه رسالة كتبتها لأمي منذ زمن طويل.",
+   "hi": "नहीं अयान, यह तो बहुत पहले मेरी माँ के नाम लिखा मेरा ही एक खत है।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "look surprised",
+    "baba": "stand calm"
+   },
+   "prop": [],
+   "en": "How did it get into the library book?",
+   "ar": "كيف وصلت إلى كتاب المكتبة؟",
+   "hi": "लेकिन यह लाइब्रेरी की किताब में कैसे पहुँचा?"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "baba",
+   "on": {
+    "baba": "think calm",
+    "ayaan": "stand calm"
+   },
+   "prop": [
+    "letter@baba"
+   ],
+   "en": "I used it as a bookmark and forgot where I put it.",
+   "ar": "استخدمتها فاصلاً للكتاب ونسيت أين وضعتها.",
+   "hi": "मैंने इसे पन्ना याद रखने के लिए रखा था, और फिर भूल ही गया कि कहाँ रखा था।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "baba": "look surprised",
+    "ayaan": "look surprised"
+   },
+   "prop": [
+    "pencil@baba"
+   ],
+   "en": "Baba picked up the yellow stub and held it up to the light.",
+   "ar": "التقط الأب القطعة الصفراء ورفعها نحو الضوء.",
+   "hi": "बाबा ने उस पीली पेंसिल को उठाया और रोशनी की तरफ करके देखा।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "baba",
+   "on": {
+    "baba": "look happy",
+    "ayaan": "look happy"
+   },
+   "prop": [
+    "pencil@baba"
+   ],
+   "en": "Look at this little star I carved into the wood long ago.",
+   "ar": "انظر إلى هذه النجمة الصغيرة التي حفرتها على الخشب منذ زمن بعيد.",
+   "hi": "देखो, यह छोटा सा तारा मैंने बहुत साल पहले इसकी लकड़ी पर कुरेदा था।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "look happy",
+    "baba": "hold happy"
+   },
+   "prop": [
+    "pencil@baba"
+   ],
+   "en": "You carved a star! It is still on the wood!",
+   "ar": "لقد حفرت نجمة! إنها لا تزال على الخشب!",
+   "hi": "आपने तारा बनाया था! यह तो आज भी इस पर वैसा का वैसा है!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "baba": "hold calm",
+    "ayaan": "look calm"
+   },
+   "prop": [
+    "pencil@baba"
+   ],
+   "en": "Baba held the short pencil in his palm gently.",
+   "ar": "أمسك الأب بالقلم القصير في كفه بلطف.",
+   "hi": "बाबा ने उस छोटी सी पेंसिल को बड़े प्यार से अपनी हथेली में थाम लिया।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "baba",
+   "on": {
+    "baba": "look happy",
+    "ayaan": "look happy"
+   },
+   "prop": [
+    "pencil@baba"
+   ],
+   "en": "I thought this was lost forever. I am glad it came home.",
+   "ar": "ظننت أنه ضاع إلى الأبد. أنا سعيد لأنه عاد إلى البيت.",
+   "hi": "मुझे लगा था यह हमेशा के लिए खो गई। कितना अच्छा हुआ कि यह घर वापस आ गई।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "sit calm",
+    "baba": "sit calm"
+   },
+   "prop": [
+    "pencil@baba"
+   ],
+   "en": "The sun dipped low, making long dark shapes across the floor.",
+   "ar": "مالت الشمس للغروب، ملقية ظلالاً طويلة غامقة على الأرض.",
+   "hi": "सूरज ढलने लगा था और ज़मीन पर लंबी-लंबी परछाइयाँ बनने लगी थीं।"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point surprised",
+    "baba": "look calm"
+   },
+   "prop": [
+    "pencil@baba"
+   ],
+   "en": "Look! The pencil shadow is growing so tall.",
+   "ar": "انظر! ظل القلم يزداد طولاً.",
+   "hi": "अरे देखो! पेंसिल की परछाई कितनी लंबी होती जा रही है।"
+  },
+  {
+   "place": "courtyard",
+   "time": "evening",
+   "who": "narrator",
+   "on": {
+    "ayaan": "look calm",
+    "baba": "look calm"
+   },
+   "prop": [
+    "pencil@baba"
+   ],
+   "en": "The dark shadow reached across the stones toward the door.",
+   "ar": "امتد الظل الداكن عبر الحجارة نحو الباب.",
+   "hi": "वह गहरी परछाई पत्थरों से होती हुई दरवाज़े की ओर बढ़ रही थी।"
+  },
+  {
+   "place": "courtyard",
+   "time": "evening",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "look calm"
+   },
+   "prop": [
+    "star@sky"
+   ],
+   "en": "It points inside to the drawing paper.",
+   "ar": "إنه يشير إلى الداخل نحو ورقة الرسم.",
+   "hi": "यह तो अंदर चित्र बनाने वाले कागज़ की तरफ इशारा कर रही है।"
+  },
+  {
+   "place": "courtyard",
+   "time": "evening",
+   "who": "baba",
+   "on": {
+    "baba": "hold happy",
+    "ayaan": "hold happy"
+   },
+   "prop": [
+    "pencil@baba"
+   ],
+   "en": "Hold it like this, near the top. Now it is long enough.",
+   "ar": "امسكه هكذا، بالقرب من الأعلى. الآن أصبح طويلاً بما يكفي.",
+   "hi": "इसे ऐसे पकड़ो, बिल्कुल ऊपर से। अब इसकी लंबाई काफी है।"
+  },
+  {
+   "place": "courtyard",
+   "time": "evening",
+   "who": "narrator",
+   "on": {
+    "ayaan": "hold calm"
+   },
+   "prop": [
+    "pencil@ayaan"
+   ],
+   "en": "Ayaan held the blue stub firmly, ready to finish his star.",
+   "ar": "أمسك أيان بالقطعة الزرقاء بثبات، مستعداً لإكمال نجمته.",
+   "hi": "अयान ने पीली पेंसिल को मज़बूती से थाम लिया, अपना तारा पूरा करने के लिए बिल्कुल तैयार।"
+  }
+ ],
+ "looked": true,
+ "app": "paint",
+ "sent": {
+  "ar": {
+   "id": "DYsFO62C01w",
+   "at": "2026-12-31T14:00:00.000Z",
+   "style": "question",
+   "short": "DqYQLUZaJzE"
+  },
+  "hi": {
+   "id": "osDM-4fTZTQ",
+   "at": "2027-01-01T14:00:00.000Z",
+   "style": "question",
+   "short": "WNbcpuqBsgE"
+  }
+ }
+}
