@@ -51,6 +51,10 @@ const plain = t => t.normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u067
 const sound = t => plain(t).replace(/[ںंँ]/g, '').replace(/ق/g, 'ک').replace(/[صث]/g, 'س').replace(/[ذضظ]/g, 'ز').replace(/ط/g, 'ت').replace(/ح/g, 'ہ').replace(/[ेैिी]/g, 'ी').replace(/[ोौुू]/g, 'ू').replace(/(.)\1+/gu, '$1');
 const alike = (a, b) => { const v = Math.max(near(plain(a), plain(b)), near(sound(a), sound(b)) * 0.95); return whole(a, b) ? v : Math.min(v, 0.75); };
 // A line that was cut off still looks mostly right, so its first and last letters are looked at by themselves.
+// The voice sometimes says its own notes aloud. "Long pause" was heard in the first Urdu films (27 December 2026), so
+// it is looked for in all four alphabets, and a recording that has it is never used.
+const NOTES = /\blong\W*pau[sz]|\bpau[sz]e\b|notes for the actor|speak only|(لانگ|لونگ|لونج|لونغ|لونق|لونك|لون)\s*(پ|ب)\S{0,4}(ز|س|ض)|(लॉ|लो|लौ|ला|लां)(न्|ं|ॉन्)?ग?\s*प(ॉ|ौ|ो|ा|ाउ|ॉउ)[ज़सज]/iu;
+const stray = (heard, text = '') => NOTES.test(String(heard).normalize('NFC')) && !NOTES.test(String(text).normalize('NFC'));
 function whole(a, b) { a = sound(a); b = sound(b); const n = Math.min(6, a.length); return near(a.slice(0, n), b.slice(0, n)) >= 0.5 && near(a.slice(-n), b.slice(-n)) >= 0.5; }
 function near(a, b) {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -109,8 +113,8 @@ function fit(heard, lines) {
   const n = heard.length, m = lines.length, best = Array.from({ length: n + 1 }, () => Array(m + 1).fill(null)); best[0][0] = { v: 0 };
   for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
     const b = best[i][j]; if (!b) continue; const better = (x, y, v, line) => { if (!best[x][y] || best[x][y].v < v) best[x][y] = { v, from: [i, j], line }; };
-    if (i < n) better(i + 1, j, b.v - 0.1, null); // something that is not in the script, such as a sigh or a spoken "long pause"
-    if (j < m) { better(i, j + 1, b.v - 0.5, null); for (let k = i + 1; k <= Math.min(n, i + 8); k++) better(k, j + 1, b.v + alike(lines[j], heard.slice(i, k).join(' ')), [i, k]); }
+    if (i < n) better(i + 1, j, b.v - (stray(heard[i]) ? 0 : 0.1), null); // something that is not in the script, such as a sigh or a spoken "long pause"
+    if (j < m) { better(i, j + 1, b.v - 0.5, null); for (let k = i + 1; k <= Math.min(n, i + 8) && !stray(heard.slice(i, k).join(' '), lines[j]); k++) better(k, j + 1, b.v + alike(lines[j], heard.slice(i, k).join(' ')), [i, k]); }
   }
   const out = Array(m).fill(null); let at = [n, m]; while (at[0] || at[1]) { const b = best[at[0]][at[1]]; if (b.line) out[at[1] - 1] = b.line; at = b.from; } return out;
 }
@@ -133,14 +137,14 @@ function pitch(pcm) {
 const lift = (pcm, k) => execFileSync(ffmpeg, ['-v', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', `asetrate=${Math.round(24000 * k)},aresample=24000,atempo=${(1 / k).toFixed(4)}`, '-f', 's16le', '-'], { input: pcm, maxBuffer: 1 << 28 });
 
 // What the voice is asked to say. Its instructions stand apart, or it reads them aloud.
-const script = (lines, lang) => `# Notes for the actor (not spoken)\nVoice: ${lines[0].voice[1]}\nLanguage: ${SPOKEN[lang]}, clear correct pronunciation\nFeeling: as in the brackets\n\n# Script (speak only this)\n${lines.map(v => `[${v.mood || 'warm'}] ${v.text}`).join('\n[long pause]\n')}`;
+const script = (lines, lang) => `# Notes for the actor (not spoken)\nVoice: ${lines[0].voice[1]}\nLanguage: ${SPOKEN[lang]}, clear correct pronunciation\nFeeling: as in the brackets\nTiming: be completely silent for two seconds after every line\n\n# Script (speak only this)\n${lines.map(v => `[${v.mood || 'warm'}] ${v.text}`).join('\n\n')}`;
 
 async function speakAll(items, lang) {
   fs.mkdirSync(path.join(__dirname, '..', 'output', 'voices'), { recursive: true });
   const missing = () => items.filter((v, i) => !fs.existsSync(keptAt(v, lang)) && items.findIndex(q => keptAt(q, lang) === keptAt(v, lang)) === i);
   // The best take so far of every line that is not good enough yet. It is kept, also for tomorrow.
   const note = k => k.replace(/\.pcm$/, '.maybe'), held = v => { const f = note(keptAt(v, lang)); try { return JSON.parse(fs.readFileSync(`${f}.json`, 'utf-8')); } catch (e) { return { score: -1 }; } };
-  const settle = v => { const k = keptAt(v, lang), f = note(k), { score, heard } = held(v); if (score < 0.85) console.log(`   ⚠️ listen to this line (${score.toFixed(2)}): ${v.text}\n      heard: ${heard}`); fs.renameSync(`${f}.pcm`, k); fs.rmSync(`${f}.json`); };
+  const settle = v => { const k = keptAt(v, lang), f = note(k), { score, heard } = held(v); if (score < 0.85) console.log(`   ⚠️ listen to this line (${score.toFixed(2)}): ${v.text}\n      heard: ${heard}`); fs.renameSync(`${f}.pcm`, k); fs.rmSync(`${f}.json`); fs.writeFileSync(k.replace(/\.pcm$/, '.clean'), ''); };
   // What was heard is kept next to the recording: a film that stops halfway does not listen to it all again.
   const hearAll = async (cut, name) => {
     const left = cut.map((_, i) => i).filter(i => !fs.existsSync(name(i)));
@@ -152,10 +156,16 @@ async function speakAll(items, lang) {
   };
   const rate = async (item, pcm, known) => {
     if (tooLong(item.text, pcm)) return console.log(`   far too long for: ${item.text}`);
-    const heard = known && alike(item.text, known) >= 0.85 ? known : await hear(pcm, lang), score = alike(item.text, heard), f = note(keptAt(item, lang));
+    const heard = known && alike(item.text, known) >= 0.85 ? known : await hear(pcm, lang), score = alike(item.text, heard), f = note(keptAt(item, lang)); if (stray(heard, item.text)) return console.log(`   says its own notes, not used: ${heard}`);
     if (score > held(item).score) { fs.writeFileSync(`${f}.pcm`, pcm); fs.writeFileSync(`${f}.json`, JSON.stringify({ score, heard })); }
     if (score >= 0.85) settle(item);
   };
+  // Recordings from before the notes were looked for are listened to once more, all of them, and marked.
+  const fine = k => k.replace(/\.pcm$/, '.clean'), old = [...new Set(items.map(v => keptAt(v, lang)))].filter(k => fs.existsSync(k) && !fs.existsSync(fine(k)));
+  for (let i = 0; i < old.length; i += AT_ONCE) {
+    const some = old.slice(i, i + AT_ONCE), texts = await hearMany(some.map(k => fs.readFileSync(k)), lang);
+    for (const [j, k] of some.entries()) { const text = items.find(v => keptAt(v, lang) === k).text; if (stray(texts[j], text) || plain(texts[j]).length > plain(text).length + 5 && stray(await hear(fs.readFileSync(k), lang), text)) { console.log(`   said its own notes, made again: ${texts[j]}`); fs.rmSync(k); } else fs.writeFileSync(fine(k), ''); }
+  }
   // Below 0.85 a line is said again. Only before the last round is ENOUGH accepted: then the listener
   // probably spells it differently each time. (Two mumbled words once got through because this came too early.)
   const ENOUGH = 0.78;
@@ -419,7 +429,7 @@ function checkFilm(file, least, size = '1920x1080') {
   if (!(long >= least) || !(loud > -30) || !/Video: h264/.test(said) || !said.includes(size)) throw new Error(`${path.basename(file)} is not right: ${Math.round(long)} seconds, sound ${loud} dB`);
 }
 
-module.exports = { noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
+module.exports = { stray, script, noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
 if (require.main === module) {
   const [file, lang = 'ur', outDir = path.join(__dirname, '..', 'output')] = process.argv.slice(2);
   const story = JSON.parse(fs.readFileSync(file, 'utf-8')), base = path.join(outDir, `${story.id}-${lang}`);
