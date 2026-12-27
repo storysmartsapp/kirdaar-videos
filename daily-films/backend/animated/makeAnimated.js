@@ -429,7 +429,9 @@ function checkFilm(file, least, size = '1920x1080') {
   if (!(long >= least) || !(loud > -30) || !/Video: h264/.test(said) || !said.includes(size)) throw new Error(`${path.basename(file)} is not right: ${Math.round(long)} seconds, sound ${loud} dB`);
 }
 
-module.exports = { stray, script, noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
+// The next time a film with these lines is made, every recording is listened to again.
+function doubt(story, lang) { for (const l of story.lines) fs.rmSync(keptAt({ text: l[lang], voice: voiceFor(story, l.who), mood: FEEL[String((l.on || {})[l.who]).split(' ')[1]] }, lang).replace(/\.pcm$/, '.clean'), { force: true }); }
+module.exports = { CARDS: [BYE, MORE, APP, FORYOU], doubt, stray, script, noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
 if (require.main === module) {
   const [file, lang = 'ur', outDir = path.join(__dirname, '..', 'output')] = process.argv.slice(2);
   const story = JSON.parse(fs.readFileSync(file, 'utf-8')), base = path.join(outDir, `${story.id}-${lang}`);

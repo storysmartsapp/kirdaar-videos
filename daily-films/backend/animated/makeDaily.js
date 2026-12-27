@@ -19,7 +19,7 @@ const STOCK = 8, LOW = 3, MINUTES = +process.env.KIRDAAR_MINUTES || 100; // no n
 
 // Everything that touches the world, so that a test can put something else in its place.
 function real(upload) {
-  const { makeStory, checkFilm, sheets } = require('./makeAnimated'), seo = require('../generateSEO'), editor = require('./editor'), tube = upload && require('../uploadYouTube');
+  const { makeStory, checkFilm, sheets, doubt } = require('./makeAnimated'), check = require('./check'), seo = require('../generateSEO'), editor = require('./editor'), tube = upload && require('../uploadYouTube');
   let youtube; if (upload) youtube = require('googleapis').google.youtube({ version: 'v3', auth: tube.getAuth() });
   const text = (s, l) => ({ title: s.title[l], lesson: s.lesson[l], scenes: s.lines.map(v => v[l]), audience: 'kids' });
   // The words of a video. They are written, checked by rule and by a second reader, and written again if something is wrong.
@@ -118,7 +118,8 @@ function real(upload) {
     films: () => (upload ? queue.films(youtube) : []),
     film: async (s, l) => {
       fs.mkdirSync(OUT, { recursive: true }); const f = { film: path.join(OUT, `kirdaar-${s.n}-${l}.mp4`), short: path.join(OUT, `kirdaar-${s.n}-${l}-short.mp4`), thumb: path.join(OUT, `kirdaar-${s.n}-${l}.png`) };
-      await makeStory(s, l, f); checkFilm(f.film, s.lines.length * 2); checkFilm(f.short, 15, '1080x1920'); return f;
+      await makeStory(s, l, f); checkFilm(f.film, s.lines.length * 2); checkFilm(f.short, 15, '1080x1920');
+      try { await check.whole(s, l, f); console.log(`   the whole film and its short were listened to and read: right`); } catch (e) { if (e.heard) doubt(s, l); throw e; } return f;
     },
     send: async (s, l, f, publishAt, style = 'question', films = []) => {
       const meta = await filmWords(s, l, style, films, Date.now());
