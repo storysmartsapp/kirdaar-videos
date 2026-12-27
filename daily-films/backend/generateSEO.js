@@ -91,6 +91,10 @@ function typed(title, langName, latin, short = false) {
   if (more && [...full].length <= 95) return full; return `${clip(own, 95 - 3 - end.length)} | ${end}`;
 }
 const clip = (t, n) => [...t].slice(0, n).join('').trim();
+// Arabic and Urdu have look-alike letters. A title with the Urdu one in an Arabic word looks right and is not found.
+const LETTERS = { ar: { '\u06cc': '\u064a', '\u06a9': '\u0643', '\u06c1': '\u0647', '\u06d2': '\u064a' }, ur: { '\u064a': '\u06cc', '\u0649': '\u06cc', '\u0643': '\u06a9', '\u0647': '\u06c1' } };
+const rightLetters = (text, lang) => (LETTERS[lang] ? String(text).replace(/./gsu, c => LETTERS[lang][c] || c) : text);
+const rightWords = (m, lang) => ({ ...m, title: rightLetters(m.title, lang), description: rightLetters(m.description, lang), ...(m.tags ? { tags: m.tags.map(t => rightLetters(t, lang)) } : {}) });
 function finish(story, langName, seo) {
   if (story.audience === 'parents') return seo;
   const words = KIND[langName] || KIND.English, known = /bedtime|for kids|قصة|قصص|कहानी|کہانی/i;
@@ -251,7 +255,7 @@ async function run() {
   console.log('\n💾 Saved seo.json\n');
 }
 
-module.exports = { typed, KEYWORDS, MADE, APP_URL, addMore, shorts, HASHTAGS, APP_CTA, oneScript, makeSEO, makeShortSEO, finish, appendAppCTA };
+module.exports = { rightLetters, rightWords, typed, KEYWORDS, MADE, APP_URL, addMore, shorts, HASHTAGS, APP_CTA, oneScript, makeSEO, makeShortSEO, finish, appendAppCTA };
 
 // Only auto-run the full SEO generation when this file is executed
 // directly (node generateSEO.js) — uploadYouTube.js also imports
