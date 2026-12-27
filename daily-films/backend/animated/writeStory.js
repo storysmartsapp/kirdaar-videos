@@ -39,7 +39,7 @@ const WORLD = {
 };
 for (const [k, v] of Object.entries(WORLD)) THEMES[k] = v.map(t => t[0]);
 const abroad = topic => Object.values(WORLD).flat().find(t => t[0] === topic);
-const leadOf = (topic, turn) => (abroad(topic) || [0, LEADS[turn % LEADS.length]])[1];
+const leadOf = (topic, turn) => (/^again: (\w+, a (?:boy|girl))\b/.exec(topic) || abroad(topic) || [0, LEADS[turn % LEADS.length]])[1];
 const ABROAD = topic => (abroad(topic) ? `\nThis film happens in ${topic.split(':')[0]}. Say the name of the country once, early, and let the title or the first lines make a child elsewhere curious about it. Tell an ordinary day of an ordinary family there: true, exact and respectful, no cliché, no poverty, no costume, nothing about religion. Names are ones people have there. Grown women are drawn with a scarf over the hair; say nothing about it.` : '');
 const TOPICS = Object.values(THEMES).flat();
 // The people of one film look like one family; the next film is about other people. The teacher is from somewhere else.

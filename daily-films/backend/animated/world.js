@@ -35,7 +35,7 @@ function person(a,b,s,t,o,L){const br=sin(t*2)*4,hop=hops(t)*o.hop*13,sw=sin(t*9
  P('rgba(10,20,40,.2)',()=>E(a,b+6+o.sit*20*s,(82+o.sit*34)*s*(1-hop/260),(13+o.sit*5)*s));
  at(a+sin(t*40)*(o.tremble+o.shake*.6)*2.2,b-hop*s-o.flat*46*s+(o.sit?o.sit*40*s:0),[s*(1+land(t)*o.hop*.03),s*(1+(hops(t)*.075-land(t)*.05)*o.hop)],o.rot+o.sway*sin(t*4.4)*.13-o.flat*1.35,()=>{
  const leg=d=>{const g=o.sit>.5?d*.9:sin(t*(8+o.leg*2.4)+(d>0?0:Math.PI))*.42*Math.min(1,o.leg);at(d*29,-62,1,-g,()=>{P(L.leg||L.skin,()=>x.roundRect(-14,-14,28,68,12));P(L.shoe,()=>E(3,60,29,14))})};leg(-1);leg(1);
- if(!L.leg&&!adult)P(L.hair,()=>{const w=sin(t*1.6)*6;x.moveTo(-98,-330);x.bezierCurveTo(-150,-240,-128,-150,-96+w,-118);x.bezierCurveTo(-60,-170,60,-170,96+w,-118);x.bezierCurveTo(128,-150,150,-240,98,-330)});
+ if(!L.leg&&!adult&&L.kind!=='baby')P(L.hair,()=>{const w=sin(t*1.6)*6;x.moveTo(-98,-330);x.bezierCurveTo(-150,-240,-128,-150,-96+w,-118);x.bezierCurveTo(-60,-170,60,-170,96+w,-118);x.bezierCurveTo(128,-150,150,-240,98,-330)});
  P(L.top,()=>{const w=skirt?(adult?80:84):62,h=skirt?-46:-52;x.moveTo(-46,-206-up+br);x.quadraticCurveTo(0,-222-up+br,46,-206-up+br);x.lineTo(w,h);x.quadraticCurveTo(0,h+20,-w,h)});
  if(skirt)P(null,()=>{x.moveTo(-78,-62);x.quadraticCurveTo(0,-40,78,-62)},L.trim,9);else P(null,()=>{x.moveTo(-54,-112);x.quadraticCurveTo(0,-98,54,-112)},L.trim,13);
  const arm=(d,k,w)=>at(d*(adult?47:50),-190-up+br,1,d*(-.35-k*2.1-w),()=>{P(shade(L.top,.93),()=>x.roundRect(-17,-8,34,adult?92:74,17));const y=adult?16:0;P(L.skin,()=>{x.roundRect(-11,54+y,22,42,11)});P(L.skin,()=>E(0,98+y,15));if(d>0&&o.held){x.save();x.translate(0,104+y);x.rotate(-d*(-.35-k*2.1-w)-(o.rot||0));PROP[o.held]&&PROP[o.held](t,.9/HS);x.restore()}});

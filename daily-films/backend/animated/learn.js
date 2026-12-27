@@ -8,12 +8,12 @@ const age = (v, now) => (now - new Date(v.at)) / DAY;
 
 // How well each of our films did: 0 is usual, 1 is twice as many views as usual, -1 half as many.
 function scores(films, now) {
-  const seen = films.filter(v => v.views >= 0 && age(v, now) >= OLD), out = {};
+  const seen = films.filter(v => !v.long && v.views >= 0 && age(v, now) >= OLD), out = {}, much = seen.some(v => v.minutes >= 0) ? v => v.minutes || 0 : v => v.views; // minutes watched say more than clicks
   for (const v of seen) {
     if (!v.mark) continue;
-    const peers = seen.filter(q => q !== v && q.lang === v.mark.lang && !!q.short === v.mark.short && Math.abs(new Date(q.at) - new Date(v.at)) < 60 * DAY).map(q => q.views);
+    const peers = seen.filter(q => q !== v && q.lang === v.mark.lang && !!q.short === v.mark.short && Math.abs(new Date(q.at) - new Date(v.at)) < 60 * DAY).map(much);
     if (peers.length < 5) continue;
-    out[v.id] = Math.max(-4, Math.min(4, Math.log2((v.views + 3) / (middle(peers) + 3))));
+    out[v.id] = Math.max(-4, Math.min(4, Math.log2((much(v) + 3) / (middle(peers) + 3))));
   }
   return out;
 }
@@ -30,12 +30,44 @@ function pick(options, known, turn, not = []) {
   const fewest = Math.min(...from.map(o => (known[o] || { films: 0 }).films)), rare = from.filter(o => (known[o] || { films: 0 }).films === fewest); return rare[turn % rare.length];
 }
 
+// The language people watch most gets every second film; the others share the rest. A language with few films is
+// pulled towards nothing, so one lucky film does not decide alone. Urdu begins: it is what our families search for.
+const LANGS = ['ur', 'ar', 'hi', 'en'];
+function lead(films, now) {
+  const much = l => { const a = films.filter(v => v.lang === l && !v.short && !v.long && v.views >= 0 && age(v, now) >= OLD && age(v, now) < 60).map(v => Math.log2(1 + v.views)); return a.reduce((x, y) => x + y, 0) / (a.length + 3); };
+  return [...LANGS].sort((a, b) => much(b) - much(a) || LANGS.indexOf(a) - LANGS.indexOf(b))[0];
+}
+// What is made next: [story, language], or null for a new story, which always begins in the leading language.
+// The other languages get what already did well there first.
+function nextWork(told, films, now, first, rests) {
+  const got = scores(films, now), sent = told.reduce((a, s) => a + Object.keys(s.sent || {}).length, 0), others = ['ar', 'hi', 'ur', 'en'].filter(l => l !== first), open = l => told.filter(s => !s.refused && !rests(s, now) && !(s.sent && s.sent[l]) && !films.some(v => v.mark && !v.mark.short && v.mark.n === s.n && v.mark.lang === l));
+  if (sent % 2 === 0) { const s = open(first)[0]; return s ? [s, first] : null; }
+  for (let i = 0; i < 3; i++) { const l = others[((sent - 1) / 2 + i) % 3], list = open(l).sort((a, b) => (ofStory(b, got) || 0) - (ofStory(a, got) || 0) || b.n - a.n); if (list.length) return [list[0], l]; }
+  const s = open(first)[0]; return s ? [s, first] : null;
+}
+
+// A film with ten times the usual views, and at least a hundred, is a hit: the same children come back, twice at most.
+function hit(told, films, now) {
+  if (told.slice(-2).some(s => s.of)) return null; let best = null;
+  for (const s of told) for (const [l, v] of Object.entries(s.sent || {})) {
+    const f = films.find(q => q.id === v.id); if (!f || !(f.views >= 100) || told.filter(q => q.of === s.n).length > 1) continue;
+    const usual = middle(films.filter(q => q !== f && q.lang === l && !q.short && !q.long && q.views >= 0 && Math.abs(new Date(q.at) - new Date(f.at)) < 60 * DAY).map(q => q.views)); if (f.views >= 10 * Math.max(1, usual) && (!best || f.views > best.views)) best = { s, views: f.views };
+  }
+  if (!best) return null; const { s } = best, WHO = { mother: 'their mother', father: 'their father' }, who = Object.entries(s.cast || {}).sort((a, b) => /boy|girl/.test(b[1].kind) - /boy|girl/.test(a[1].kind)).map(([id, c]) => `${id[0].toUpperCase()}${id.slice(1)}, ${WHO[c.kind] || `a ${c.kind}`}`);
+  return { topic: `again: ${who.join('; ')}. The same people as in our film "${s.title.en}", which children loved, on another day, with a new small problem that has the same kind of fun (${(s.hook || {}).en || s.topic}). It must be understood without the first film and must not tell it again${told.some(q => q.of === s.n) ? '. It is the third film about them, with quite another problem than the second' : ''}`, of: s.n };
+}
+// The same people look the same again.
+const sameLook = (s, old) => { for (const [id, c] of Object.entries(old.cast || {})) if (s.cast && s.cast[id] && s.cast[id].kind === c.kind) s.cast[id] = { ...s.cast[id], ...c }; return s; };
+
 // The next story: a theme, a topic of it that was not told lately, and a turn that gives the kind of story.
-function nextStory(told, films, now, { THEMES, KINDS }, turn, tried = []) {
+function nextStory(told, films, now, { THEMES, KINDS }, turn, tried = [], trend = null) {
+  const again = !tried.length && hit(told, films, now), wished = ((trend || {}).topics || []).map(t => t.topic).filter(t => !tried.includes(t) && !told.some(s => s.topic === t));
   const got = scores(films, now), themeOf = t => Object.keys(THEMES).find(k => THEMES[k].includes(t)), total = Object.values(THEMES).flat().length, lately = [...told.slice(-Math.floor(total * 0.7)).map(s => s.topic), ...tried];
   const open = Object.keys(THEMES).filter(k => THEMES[k].some(t => !lately.includes(t))), theme = pick(open.length ? open : Object.keys(THEMES), table(told, got, s => themeOf(s.topic)), told.length + tried.length, told.slice(-2).map(s => themeOf(s.topic)));
   const left = THEMES[theme].filter(t => !lately.includes(t)), topics = left.length ? left : THEMES[theme], kinds = KINDS.map((_, i) => i), kind = pick(kinds, table(told, got, s => (s.turn === undefined ? undefined : s.turn % KINDS.length)), told.length + 1, told.slice(-4).filter(s => s.turn !== undefined).map(s => s.turn % KINDS.length));
-  return { topic: topics[turn % topics.length], turn: turn + ((kind - (turn % KINDS.length)) + KINDS.length) % KINDS.length };
+  const plan = { topic: topics[turn % topics.length], turn: turn + ((kind - (turn % KINDS.length)) + KINDS.length) % KINDS.length };
+  // a second part of a hit first; then every other new story comes from what people watch now
+  if (again) return { ...plan, ...again }; const by = told.length ? told[told.length - 1].from : ''; return wished.length && by !== 'watched' ? { ...plan, topic: wished[0], from: 'watched' } : plan;
 }
 
 // Which game of the app is shown at the end.
@@ -74,7 +106,8 @@ function weakest(told, films, now) {
 // Everything that must be right before a title and its text go out.
 const LETTERS = { en: /[A-Za-z]/, ur: /[\u0600-\u06ff]/, ar: /[\u0600-\u06ff]/, hi: /[\u0900-\u097f]/ };
 // Links, hashtags and the name Kirdaar are in English letters everywhere, so they say nothing about the language.
-const mostly = (t, lang) => { const all = t.replace(/#[^\s#]+|https?:\S+|Kirdaar/g, "").match(/\p{L}/gu) || []; return all.length > 0 && all.filter(c => LETTERS[lang].test(c)).length > all.length * 0.6; };
+// After the first | stand the words Urdu and Hindi parents type in English letters.
+const mostly = (t, lang) => { const all = (/^(ur|hi)$/.test(lang) ? t.replace(/\|[ A-Za-z0-9'|]+(?=#|$)/g, '') : t).replace(/#[^\s#]+|https?:\S+|Kirdaar/g, "").match(/\p{L}/gu) || []; return all.length > 0 && all.filter(c => LETTERS[lang].test(c)).length > all.length * 0.6; };
 const words = t => new Set(String(t).split('|')[0].toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(w => w.length > 2)), alike = (a, b) => { const x = words(a), y = words(b), both = [...x].filter(w => y.has(w)).length; return both / Math.max(1, Math.min(x.size, y.size)); };
 function textFaults(meta, lang, earlier = [], short = false) {
   const bad = [], need = (ok, msg) => { if (!ok) bad.push(msg); }, title = String(meta.title || ''), text = String(meta.description || ''), tags = text.match(/#[^\s#]+/g) || [];
@@ -90,6 +123,6 @@ function report(told, films, now, { THEMES, KINDS }) {
   const got = scores(films, now), num = v => (v > 0 ? '+' : '') + v.toFixed(1), rows = t => Object.entries(t).sort((a, b) => b[1].score - a[1].score).map(([k, v]) => `- ${k}: ${num(v.score)} (${v.films} stories)`).join('\n') || '- not enough views yet';
   const time = (l, short, from, to) => { const a = films.filter(v => v.lang === l && !!v.short === short && v.views >= 0 && age(v, now) >= from && age(v, now) < to).map(v => v.views); return a.length ? `${middle(a)} (${a.length} videos)` : 'none'; };
   const again = told.flatMap(s => Object.entries(s.sent || {}).filter(([, v]) => v.again).map(([l, v]) => { const f = films.find(q => q.id === v.id); return `- ${NAMES[l]}: "${v.again.from}" → "${v.again.title}", views ${v.again.views} → ${f ? f.views : '?'}`; }));
-  return `# What the system has learned\n\nWritten by itself on ${new Date(now).toISOString().slice(0, 10)}. 0 is usual, +1 is twice as many views as usual, -1 half as many.\n\n## Usual views of one video\n\n| Language | Films of the last 4 weeks | the 4 weeks before | Shorts of the last 4 weeks | the 4 weeks before |\n|---|---|---|---|---|\n${Object.keys(NAMES).map(l => `| ${NAMES[l]} | ${time(l, false, OLD, 31)} | ${time(l, false, 31, 59)} | ${time(l, true, OLD, 31)} | ${time(l, true, 31, 59)} |`).join('\n')}\n\n## Themes\n\n${rows(table(told, got, s => Object.keys(THEMES).find(k => THEMES[k].includes(s.topic))))}\n\n## Kinds of story\n\n${rows(table(told, got, s => (s.turn === undefined ? undefined : KINDS[s.turn % KINDS.length].split('.')[0])))}\n\n## The game shown at the end\n\n${rows(table(told, got, s => s.app))}\n\n## Weak titles written anew\n\n${again.slice(-20).join('\n') || '- none yet'}\n`;
+  return `# What the system has learned\n\nWritten by itself on ${new Date(now).toISOString().slice(0, 10)}. 0 is usual, +1 is twice as many views as usual, -1 half as many.\n\n## Usual views of one video\n\n| Language | Films of the last 4 weeks | the 4 weeks before | Shorts of the last 4 weeks | the 4 weeks before |\n|---|---|---|---|---|\n${Object.keys(NAMES).map(l => `| ${NAMES[l]} | ${time(l, false, OLD, 31)} | ${time(l, false, 31, 59)} | ${time(l, true, OLD, 31)} | ${time(l, true, 31, 59)} |`).join('\n')}\n\n## Themes\n\n${rows(table(told, got, s => s.of ? 'second part of a loved film' : s.from === 'watched' ? 'taken from what people watch now' : Object.keys(THEMES).find(k => THEMES[k].includes(s.topic))))}\n\n## Kinds of story\n\n${rows(table(told, got, s => (s.turn === undefined ? undefined : KINDS[s.turn % KINDS.length].split('.')[0])))}\n\n## The game shown at the end\n\n${rows(table(told, got, s => s.app))}\n\n## Weak titles written anew\n\n${again.slice(-20).join('\n') || '- none yet'}\n`;
 }
-module.exports = { ending, scores, pick, nextStory, STYLES, style, titles, liking, weakest, textFaults, report };
+module.exports = { lead, nextWork, hit, sameLook, ending, scores, pick, nextStory, STYLES, style, titles, liking, weakest, textFaults, report };

@@ -1,6 +1,7 @@
 // backend/animated/channel.js — the queue of finished films. It lives on YouTube itself: each film
 // is uploaded privately with a publishing time, and YouTube makes it public by itself, also when
 // this system, GitHub or the laptop is off. The last line of every description says which film it is.
+const { isLong } = require('./long');
 const DAY = 864e5, HOUR = 14; // 14:00 UTC = 5 pm in Qatar, 7 pm in Pakistan
 const FIRST = 4; // the very first film waits this many days, so that others stand behind it
 const mark = (n, lang, short) => `Kirdaar story ${n} · ${lang}${short ? ' short' : ''}`;
@@ -20,7 +21,7 @@ const waiting = (films, now = Date.now()) => films.filter(v => v.mark && !v.mark
 // It was paused on 24 December 2026; what it sent before that no longer counts.
 const PAUSED = Date.UTC(2026, 11, 24, 10);
 function rival(films, now = Date.now()) {
-  const other = films.filter(v => !v.mark && new Date(v.at) > PAUSED && now - new Date(v.at) < 40 * 36e5 && new Date(v.at) <= now).sort((a, b) => new Date(a.at) - new Date(b.at));
+  const other = films.filter(v => !v.mark && !v.long && new Date(v.at) > PAUSED && now - new Date(v.at) < 40 * 36e5 && new Date(v.at) <= now).sort((a, b) => new Date(a.at) - new Date(b.at));
   const i = other.findIndex((v, k) => other[k + 1] && new Date(other[k + 1].at) - new Date(v.at) < 36e5);
   return i < 0 ? '' : `another system is uploading too ("${other[i].title}"). Pause that one first`;
 }
@@ -30,7 +31,7 @@ async function films(youtube) {
   const opt = { timeout: 30000 }, me = (await youtube.channels.list({ part: ['contentDetails'], mine: true }, opt)).data.items[0], ids = []; let page;
   for (let i = 0; i < 6; i++) { const r = (await youtube.playlistItems.list({ part: ['contentDetails'], playlistId: me.contentDetails.relatedPlaylists.uploads, maxResults: 50, pageToken: page }, opt)).data; ids.push(...r.items.map(v => v.contentDetails.videoId)); page = r.nextPageToken; if (!page) break; }
   const out = [];
-  for (let i = 0; i < ids.length; i += 50) for (const v of (await youtube.videos.list({ part: ['snippet', 'status', 'statistics'], id: ids.slice(i, i + 50), maxResults: 50 }, opt)).data.items) { const m = markOf(v.snippet.description); out.push({ id: v.id, title: v.snippet.title, at: v.status.publishAt || v.snippet.publishedAt, mark: m, lang: m ? m.lang : v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage, short: m ? m.short : /#shorts/i.test(v.snippet.title + v.snippet.description), views: v.status.privacyStatus === 'public' ? +(v.statistics || {}).viewCount || 0 : undefined }); }
+  for (let i = 0; i < ids.length; i += 50) for (const v of (await youtube.videos.list({ part: ['snippet', 'status', 'statistics', 'contentDetails'], id: ids.slice(i, i + 50), maxResults: 50 }, opt)).data.items) { const m = markOf(v.snippet.description); out.push({ id: v.id, title: v.snippet.title, at: v.status.publishAt || v.snippet.publishedAt, mark: m, lang: m ? m.lang : v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage, short: m ? m.short : /#shorts/i.test(v.snippet.title + v.snippet.description), ...(isLong(v.snippet.description) ? { long: true } : {}), privacy: v.status.privacyStatus, state: v.status.uploadStatus, why: v.status.rejectionReason || v.status.failureReason, kids: v.status.madeForKids, views: v.status.privacyStatus === 'public' ? +(v.statistics || {}).viewCount || 0 : undefined }); }
   return out;
 }
 module.exports = { mark, markOf, slot, waiting, rival, films };

@@ -379,6 +379,7 @@ async function makeStory(story, lang, names) {
     { const cut = await cutOff({ ...look, ...film, mix: null }); if (cut.length) console.log(`   ⚠️ not wholly in the film: ${cut.join(', ')}`); }
     if (names.film) { // without it, only the short and the picture are made again
       await render({ ...look, ...film, mix: null }, names.film, tmp);
+      names.times = { told: +(film.lines[film.lines.length - 1].end + 1).toFixed(2), end: +film.end.toFixed(2) };
       console.log(`✅ ${names.film} (${Math.round(film.end)} seconds)`);
     }
     if (story.cast) {
