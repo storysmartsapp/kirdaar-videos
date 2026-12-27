@@ -28,17 +28,19 @@ const waiting = (films, now = Date.now()) => films.filter(v => v.mark && !v.mark
 // It was paused on 24 December 2026; what it sent before that no longer counts.
 const PAUSED = Date.UTC(2026, 11, 24, 10);
 function rival(films, now = Date.now()) {
-  const other = films.filter(v => !v.mark && !v.long && new Date(v.at) > PAUSED && now - new Date(v.at) < 40 * 36e5 && new Date(v.at) <= now).sort((a, b) => new Date(a.at) - new Date(b.at));
+  const other = films.filter(v => !v.mark && !v.long && v.privacy !== 'private' && new Date(v.at) > PAUSED && now - new Date(v.at) < 40 * 36e5 && new Date(v.at) <= now).sort((a, b) => new Date(a.at) - new Date(b.at));
   const i = other.findIndex((v, k) => other[k + 1] && new Date(other[k + 1].at) - new Date(v.at) < 36e5);
   return i < 0 ? '' : `another system is uploading too ("${other[i].title}"). Pause that one first`;
 }
 
+// A film we took back stays on YouTube, private, and counts for nothing. (Once such films were taken for another system.)
+const takenBack = text => /Taken back: \d+ · \w+( short)?\s*$/.test(text || '');
 // Our newest videos, private ones with their publishing time too.
 async function films(youtube) {
   const opt = { timeout: 30000 }, me = (await youtube.channels.list({ part: ['contentDetails'], mine: true }, opt)).data.items[0], ids = []; let page;
   for (let i = 0; i < 6; i++) { const r = (await youtube.playlistItems.list({ part: ['contentDetails'], playlistId: me.contentDetails.relatedPlaylists.uploads, maxResults: 50, pageToken: page }, opt)).data; ids.push(...r.items.map(v => v.contentDetails.videoId)); page = r.nextPageToken; if (!page) break; }
   const out = [];
-  for (let i = 0; i < ids.length; i += 50) for (const v of (await youtube.videos.list({ part: ['snippet', 'status', 'statistics', 'contentDetails'], id: ids.slice(i, i + 50), maxResults: 50 }, opt)).data.items) { const m = markOf(v.snippet.description); out.push({ id: v.id, title: v.snippet.title, at: v.status.publishAt || v.snippet.publishedAt, mark: m, lang: m ? m.lang : v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage, short: m ? m.short : /#shorts/i.test(v.snippet.title + v.snippet.description), ...(isLong(v.snippet.description) ? { long: true } : {}), privacy: v.status.privacyStatus, state: v.status.uploadStatus, why: v.status.rejectionReason || v.status.failureReason, kids: v.status.madeForKids, views: v.status.privacyStatus === 'public' ? +(v.statistics || {}).viewCount || 0 : undefined }); }
+  for (let i = 0; i < ids.length; i += 50) for (const v of (await youtube.videos.list({ part: ['snippet', 'status', 'statistics', 'contentDetails'], id: ids.slice(i, i + 50), maxResults: 50 }, opt)).data.items) { if (takenBack(v.snippet.description)) continue; const m = markOf(v.snippet.description); out.push({ id: v.id, title: v.snippet.title, at: v.status.publishAt || v.snippet.publishedAt, mark: m, lang: m ? m.lang : v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage, short: m ? m.short : /#shorts/i.test(v.snippet.title + v.snippet.description), ...(isLong(v.snippet.description) ? { long: true } : {}), privacy: v.status.privacyStatus, state: v.status.uploadStatus, why: v.status.rejectionReason || v.status.failureReason, kids: v.status.madeForKids, views: v.status.privacyStatus === 'public' ? +(v.statistics || {}).viewCount || 0 : undefined }); }
   return out;
 }
-module.exports = { forward, mark, markOf, slot, waiting, rival, films };
+module.exports = { takenBack, forward, mark, markOf, slot, waiting, rival, films };
