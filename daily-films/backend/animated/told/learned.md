@@ -8,7 +8,7 @@ Written by itself on 2026-12-27. 0 is usual, +1 is twice as many views as usual,
 |---|---|---|---|---|
 | Arabic | 0 (12 videos) | 0 (10 videos) | 1.5 (12 videos) | 0.5 (10 videos) |
 | Hindi | 0 (11 videos) | 0 (9 videos) | 0 (11 videos) | 0 (11 videos) |
-| Urdu | 724 (1 videos) | 8 (2 videos) | 2 (1 videos) | none |
+| Urdu | 724 (1 videos) | 8 (2 videos) | 4 (1 videos) | none |
 | English | 0 (11 videos) | 0 (11 videos) | 0 (11 videos) | 0 (11 videos) |
 
 ## Themes
