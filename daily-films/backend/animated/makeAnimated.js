@@ -22,7 +22,7 @@ const VOICES = {
   cat: ['Leda', 'a small playful kitten in a cartoon'], rabbit: ['Zephyr', 'a small shy rabbit in a cartoon'], bird: ['Zephyr', 'a small cheerful bird in a cartoon'], zoya: ['Leda', 'a lively six year old girl'], noor: ['Zephyr', 'a tiny friendly spirit of light'], moon: ['Algieba', 'a gentle, shy moon'],
 };
 const FEEL = { happy: 'happy', sad: 'sad', angry: 'cross', scared: 'a little scared', surprised: 'surprised', calm: 'calm' };
-const FONTS = { en: 'Baloo2-Bold.ttf', hi: 'Baloo2-Bold.ttf', ar: 'NotoNaskhArabic-Bold.ttf', ur: 'NotoNastaliqUrdu-Bold.ttf' };
+const FONTS = { en: 'Baloo2-Bold.ttf', hi: 'NotoSansDevanagari-Bold.ttf', ar: 'NotoNaskhArabic-Bold.ttf', ur: 'NotoNastaliqUrdu-Bold.ttf' };
 const MORE = { en: 'See the full story on Kirdaar!', ur: 'پوری کہانی کردار پر دیکھیں!', ar: 'شاهد القصة كاملة على قناة كردار!', hi: 'पूरी कहानी किरदार पर देखें!' };
 const BYE = { en: 'A new video every day. Subscribe!', ur: 'ہر روز نئی ویڈیو۔ سبسکرائب کریں!', ar: 'فيديو جديد كل يوم. اشترك معنا!', hi: 'हर दिन नया वीडियो। सब्सक्राइब करें!' };
 // The hook at the end of every film and short: the real app being played on a phone, and one friendly line. It names mum and dad,
@@ -367,7 +367,22 @@ function cliff(lines, seconds) {
   return best[1];
 }
 
+// The letters a font file can draw. The server has no other fonts, so a letter missing here would be an empty box in the film.
+function lettersOf(file) {
+  const b = fs.readFileSync(file), set = new Set(); let o = 0; for (let i = 0; i < b.readUInt16BE(4); i++) if (b.toString('latin1', 12 + i * 16, 16 + i * 16) === 'cmap') o = b.readUInt32BE(20 + i * 16);
+  for (let i = 0; i < b.readUInt16BE(o + 2); i++) {
+    const q = o + b.readUInt32BE(o + 8 + i * 8), kind = b.readUInt16BE(q);
+    if (kind === 4) { const n = b.readUInt16BE(q + 6) / 2; for (let j = 0; j < n; j++) for (let u = b.readUInt16BE(q + 16 + n * 2 + j * 2), end = b.readUInt16BE(q + 14 + j * 2); u <= end && u < 65535; u++) set.add(u); }
+    if (kind === 12) for (let j = 0; j < b.readUInt32BE(q + 12); j++) for (let u = b.readUInt32BE(q + 16 + j * 12); u <= b.readUInt32BE(q + 20 + j * 12); u++) set.add(u);
+  }
+  return set;
+}
+function noLetters(lang, texts) {
+  const has = ['Baloo2-ExtraBold.ttf', FONTS[lang]].map(f => lettersOf(path.join(__dirname, '..', 'fonts', f)));
+  return [...new Set(texts.join('').replace(/[\s\u200b-\u200f\u2066-\u2069\ufe0f]/g, ''))].filter(c => !has.some(s => s.has(c.codePointAt(0))));
+}
 async function makeStory(story, lang, names) {
+  const boxes = noLetters(lang, [story.title[lang], (story.hook || {})[lang], ...story.lines.map(l => l[lang]), BYE[lang], MORE[lang], APP[lang], FORYOU[lang]].filter(Boolean)); if (boxes.length) throw new Error(`These letters cannot be drawn: ${boxes.join(' ')}`);
   if (!SPOKEN[lang]) throw new Error(`No voices set up for "${lang}"`);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kirdaar-'));
   try {
@@ -404,7 +419,7 @@ function checkFilm(file, least, size = '1920x1080') {
   if (!(long >= least) || !(loud > -30) || !/Video: h264/.test(said) || !said.includes(size)) throw new Error(`${path.basename(file)} is not right: ${Math.round(long)} seconds, sound ${loud} dB`);
 }
 
-module.exports = { HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
+module.exports = { noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
 if (require.main === module) {
   const [file, lang = 'ur', outDir = path.join(__dirname, '..', 'output')] = process.argv.slice(2);
   const story = JSON.parse(fs.readFileSync(file, 'utf-8')), base = path.join(outDir, `${story.id}-${lang}`);

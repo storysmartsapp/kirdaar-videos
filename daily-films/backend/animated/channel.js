@@ -7,13 +7,20 @@ const FIRST = 4; // the very first film waits this many days, so that others sta
 const mark = (n, lang, short) => `Kirdaar story ${n} · ${lang}${short ? ' short' : ''}`;
 const markOf = text => { const m = /Kirdaar story (\d+) · (ar|hi|ur|en)( short)?\s*$/.exec(text || ''); return m && { n: +m[1], lang: m[2], short: !!m[3] }; };
 
-// When the next film comes out: the day after the last one, never two on one day.
+// When the next film comes out: the first day without one, never two on one day.
 function slot(films, now = Date.now()) {
   const at = d => { const t = new Date(d); return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), HOUR); };
   const mine = films.filter(v => v.mark && !v.mark.short), last = Math.max(0, ...mine.map(v => +new Date(v.at)));
   let next = mine.length ? at(last) + DAY : at(now) + FIRST * DAY;
   while (next < now + 2 * 36e5) next += DAY;
+  const taken = new Set(mine.map(v => at(v.at))); if (mine.length) for (let d = Math.max(at(now), Math.min(...taken)); d < next; d += DAY) if (d >= now + 2 * 36e5 && !taken.has(d)) return new Date(d).toISOString(); // a day that became empty
   return new Date(next).toISOString();
+}
+// If the very next day has no film, one that waits for a later day comes forward: best the leading language.
+function forward(films, now, first) {
+  const at = d => { const t = new Date(d); return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), HOUR); }, mine = films.filter(v => v.mark && !v.mark.short); let day = at(now); if (day < now + 2 * 36e5) day += DAY;
+  if (!mine.length || mine.some(v => at(v.at) === day)) return null; const later = mine.filter(v => +new Date(v.at) > day && v.views === undefined).sort((a, b) => new Date(a.at) - new Date(b.at)), film = later.find(v => v.mark.lang === first) || later[later.length - 1];
+  return film ? { film, short: films.find(v => v.mark && v.mark.short && v.mark.n === film.mark.n && v.mark.lang === film.mark.lang), at: new Date(day).toISOString() } : null;
 }
 const waiting = (films, now = Date.now()) => films.filter(v => v.mark && !v.mark.short && new Date(v.at) > now).length;
 
@@ -34,4 +41,4 @@ async function films(youtube) {
   for (let i = 0; i < ids.length; i += 50) for (const v of (await youtube.videos.list({ part: ['snippet', 'status', 'statistics', 'contentDetails'], id: ids.slice(i, i + 50), maxResults: 50 }, opt)).data.items) { const m = markOf(v.snippet.description); out.push({ id: v.id, title: v.snippet.title, at: v.status.publishAt || v.snippet.publishedAt, mark: m, lang: m ? m.lang : v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage, short: m ? m.short : /#shorts/i.test(v.snippet.title + v.snippet.description), ...(isLong(v.snippet.description) ? { long: true } : {}), privacy: v.status.privacyStatus, state: v.status.uploadStatus, why: v.status.rejectionReason || v.status.failureReason, kids: v.status.madeForKids, views: v.status.privacyStatus === 'public' ? +(v.statistics || {}).viewCount || 0 : undefined }); }
   return out;
 }
-module.exports = { mark, markOf, slot, waiting, rival, films };
+module.exports = { forward, mark, markOf, slot, waiting, rival, films };

@@ -19,6 +19,8 @@ function asks(lead, day) {
   return [at(lead, day * 2), at(lead, day * 2 + 1), at(others[day % 3], day), at(others[(day + 1) % 3], day)];
 }
 // A film counts by its views a day, and more when a small channel made it: then the subject won, not the big name.
+// Dramas for grown-ups and frightening films are often found with the same words. They teach us nothing.
+const GROWN = /horror|scary|ghost|bhoot|chudail|darawn|aashiq|ashiq|shaadi|suhag|saas|bahu|sasural|dulhan|biwi|crorepati|murder|भूत|चुड़ैल|डरावन|हॉरर|बहू|ससुराल|सास|शादी|दुल्हन|कुआरी|कुंवारी|करोड़पति|आशिक|رعب|مرعب|مهجور|جن |زوج|عروس|طلاق|بھوت|چڑیل|ڈراؤن|شادی|ساس|بہو|طلاق/i;
 const power = v => v.perDay * Math.sqrt(Math.min(100, Math.max(1, v.views / Math.max(1000, v.fans || 1000))));
 
 async function look(youtube, lead, now) {
@@ -29,11 +31,12 @@ async function look(youtube, lead, now) {
   }
   for (const [l, set] of Object.entries(found)) {
     const ids = [...set], list = [];
-    for (let i = 0; i < ids.length; i += 50) list.push(...(await youtube.videos.list({ part: ['snippet', 'statistics', 'contentDetails'], id: ids.slice(i, i + 50) }, opt)).data.items || []);
+    for (let i = 0; i < ids.length; i += 50) list.push(...(await youtube.videos.list({ part: ['snippet', 'statistics', 'contentDetails', 'status'], id: ids.slice(i, i + 50) }, opt)).data.items || []);
     const owners = [...new Set(list.map(v => v.snippet.channelId))], fans = {};
     for (let i = 0; i < owners.length; i += 50) for (const c of (await youtube.channels.list({ part: ['statistics'], id: owners.slice(i, i + 50) }, opt)).data.items || []) fans[c.id] = +(c.statistics || {}).subscriberCount || 0;
-    out[l] = list.map(v => { const views = +(v.statistics || {}).viewCount || 0; return { title: v.snippet.title, views, perDay: Math.round(views / Math.max(1, (now - new Date(v.snippet.publishedAt)) / DAY)), long: seconds(v.contentDetails.duration), fans: fans[v.snippet.channelId] }; })
-      .filter(v => v.long >= 90 && v.perDay >= 50 && SCRIPT[l].test(v.title)).sort((a, b) => power(b) - power(a)).slice(0, 14);
+    out[l] = list.map(v => { const views = +(v.statistics || {}).viewCount || 0; return { title: v.snippet.title, kids: (v.status || {}).madeForKids === true, views, perDay: Math.round(views / Math.max(1, (now - new Date(v.snippet.publishedAt)) / DAY)), long: seconds(v.contentDetails.duration), fans: fans[v.snippet.channelId] }; })
+      
+      .filter(v => v.kids && !GROWN.test(v.title) && v.long >= 90 && v.perDay >= 20 && SCRIPT[l].test(v.title)).sort((a, b) => power(b) - power(a)).slice(0, 14);
     if (!out[l].length) delete out[l];
   }
   return out;
@@ -54,7 +57,7 @@ Our channel Kirdaar tells warm, original, everyday stories for children aged 3 t
 Answer in English as JSON:
 "subjects": which subjects and feelings make people open these films, in at most 50 words.
 "titles": for each language above, how the titles that work are built (what comes first, question or not, which search words), in at most 35 words, without copying one.
-"topics": 6 topics for new stories of our own that give the same feeling. Each is one plain sentence of 8 to 18 words about a child, a family or an animal in an ordinary day, with a small problem one wants to see solved. Never take a hero, a name, a brand or the plot of a film above. Nothing religious, frightening, cruel, magical or dangerous, nothing about weddings, money tricks or punishment.
+"topics": 6 topics for new stories of our own that give the same feeling. Each is one plain sentence of 8 to 18 words about a child, a family or an animal in an ordinary day. Something odd must be in it that makes a child ask "but why?" at once, and that has a warm, true, funny or touching reason, such as: a girl who carries one empty cup to school every morning. Not a task or a lesson (tidying up, learning to tie shoes, spilling juice). Never take a hero, a name, a brand or the plot of a film above. Nothing religious, frightening, cruel, magical or dangerous, nothing about weddings, money tricks or punishment.
 Not these, we have told them: ${told.slice(-25).join('; ') || 'none'}`;
 
 // New knowledge joins the old: topics stay three weeks, YouTube's own numbers are renewed every day.

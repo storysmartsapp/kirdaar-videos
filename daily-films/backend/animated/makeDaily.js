@@ -63,6 +63,23 @@ function real(upload) {
     keepDraft: v => { const f = path.join(TOLD, 'draft.json'); fs.mkdirSync(TOLD, { recursive: true }); if (v) fs.writeFileSync(f, JSON.stringify(v, null, 1)); else fs.rmSync(f, { force: true }); },
     // the content editor: first the drawn story, later the finished film. The question on the picture must still be true after his work.
     edit: async s => { const n = await editor.pictures(s, sheets); if (n && s.hook && s.hook.en) await askAgain(s); return n; },
+    // Films that turned out faulty while they still waited (told/redo.json): taken back, never deleted, and made again.
+    redo: async () => {
+      const list = read('redo.json', []), out = [];
+      while (list.length) {
+        const { n, lang } = list[0], f = path.join(TOLD, `${n}.json`), s = JSON.parse(fs.readFileSync(f, 'utf-8')), was = (s.sent || {})[lang];
+        if (was) {
+          for (const id of [was.id, was.short].filter(Boolean)) {
+            const v = (await youtube.videos.list({ part: ['snippet', 'status'], id: [id] }, { timeout: 30000 })).data.items[0]; if (!v || v.status.privacyStatus === 'public') continue;
+            const { title, categoryId, tags, defaultLanguage, defaultAudioLanguage } = v.snippet; await youtube.videos.update({ part: ['snippet', 'status'], requestBody: { id, snippet: { title, categoryId, tags, defaultLanguage, defaultAudioLanguage, description: v.snippet.description.replace(/Kirdaar story (\d+ · \w+(?: short)?)\s*$/, 'Taken back: $1') }, status: { privacyStatus: 'private', selfDeclaredMadeForKids: true } } }, { timeout: 30000 });
+          }
+          delete s.sent[lang]; s.back = [...(s.back || []), { lang, ...was }]; fs.writeFileSync(f, JSON.stringify(s, null, 1)); out.push(`story ${n} ${lang}`);
+        }
+        list.shift(); write('redo.json', list);
+      }
+      return out;
+    },
+    move: async (v, when) => { await youtube.videos.update({ part: ['status'], requestBody: { id: v.id, status: { privacyStatus: 'private', publishAt: when, selfDeclaredMadeForKids: true } } }, { timeout: 30000 }); },
     trend: () => read('trend.json', null),
     study: async (told, films, now) => { const t = await market.study({ look: () => market.look(youtube, learn.lead(films, now), now), ask: json, judge: words.judge }, read('trend.json', null), told.map(s => s.topic), now); if (t) write('trend.json', t); return t; },
     // Minutes watched, if the channel's login may read them. Without that permission everything goes on with views.
@@ -137,6 +154,7 @@ async function run(d, upload, say = console.log) {
   await d.ready(); const begun = d.now(), fresh = [], tried = []; let trend = d.trend ? d.trend() : null, made = 0, refused = 0, missed = 0;
   // YouTube may need some minutes before it lists what was just sent.
   const all = async () => { const seen = await d.films(); return [...seen, ...fresh.filter(v => !seen.some(q => q.id === v.id))]; };
+  if (upload && d.redo) { const back = await d.redo(); if (back.length) say(`↩️ Taken back and made again: ${back.join(', ')}`); }
   // What do families watch now? Known before the next story is chosen; if it cannot be found out, yesterday's knowledge stays.
   if (upload && d.study) try { trend = await d.study(d.told(), await all(), d.now()) || trend; say(`🔭 ${((trend || {}).topics || []).length} topics from what families watch now`); } catch (e) { say(`   nothing new from YouTube today: ${e.message.slice(0, 120)}`); }
   for (; !d.lookOnly;) {
@@ -186,6 +204,11 @@ async function run(d, upload, say = console.log) {
     }
   }
   if (!upload) return;
+  // Never an empty day: if nothing comes out next, a later film comes forward and the new ones fill its place.
+  if (d.move) try {
+    const seen = await all(), q = queue.forward(seen, d.now(), learn.lead(seen, d.now()));
+    if (q) { for (const v of [q.film, q.short].filter(Boolean)) await d.move(v, q.at); const s = d.told().find(t => t.n === q.film.mark.n); if (s && s.sent && s.sent[q.film.mark.lang]) { s.sent[q.film.mark.lang].at = q.at; d.keep(s); } say(`⏩ "${q.film.title}" comes out earlier, ${q.at}`); }
+  } catch (e) { say(`   no film brought forward: ${e.message.slice(0, 120)}`); }
   // One long film a week, better words for old films, and the look at yesterday. None of them can stop the films.
   if (d.longFilm) try { const t = await d.longFilm(await all(), d.now()); if (t) say(`🎞️ Long film: ${t}`); } catch (e) { say(`   no long film today: ${e.message.slice(0, 200)}`); }
   if (d.polish) try { const n = await d.polish(await all(), d.now()); if (n) say(`🪄 ${n} old films have better search words`); } catch (e) { say(`   old films not changed: ${e.message.slice(0, 120)}`); }
