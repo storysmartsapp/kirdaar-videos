@@ -87,18 +87,20 @@ const TYPED_LINE = { Urdu: 'Bachon ki Urdu kahani, sone se pehle ki kahani.', Hi
 const latinOf = v => { const t = String(v || '').replace(/\s+/g, ' ').trim(); return /^[A-Za-z][A-Za-z' ]{5,34}$/.test(t) ? t : ''; };
 function typed(title, langName, latin, short = false) {
   const tail = TYPED[langName]; if (!tail || /kahani/i.test(title)) return title;
-  const own = title.replace(/\s*#shorts/ig, '').trim(), end = short ? `${tail.split(' ').slice(0, 2).join(' ')} #Shorts` : tail, more = latinOf(latin), full = `${own} | ${more} | ${end}`;
+  const own = tidy(title.replace(/\s*#shorts/ig, '')), end = short ? `${tail.split(' ').slice(0, 2).join(' ')} #Shorts` : tail, more = latinOf(latin), full = `${own} | ${more} | ${end}`;
   if (more && [...full].length <= 95) return full; return `${clip(own, 95 - 3 - end.length)} | ${end}`;
 }
+// A title once went out as "... | | Urdu Kahani": the AI had ended it with a bar of its own.
+const tidy = t => String(t).replace(/\s*\|(?:\s*\|)+\s*/g, ' | ').replace(/^[\s|]+|[\s|]+$/g, '');
 const clip = (t, n) => [...t].slice(0, n).join('').trim();
 // Arabic and Urdu have look-alike letters. A title with the Urdu one in an Arabic word looks right and is not found.
 const LETTERS = { ar: { '\u06cc': '\u064a', '\u06a9': '\u0643', '\u06c1': '\u0647', '\u06d2': '\u064a' }, ur: { '\u064a': '\u06cc', '\u0649': '\u06cc', '\u0643': '\u06a9', '\u0647': '\u06c1' } };
 const rightLetters = (text, lang) => (LETTERS[lang] ? String(text).replace(/./gsu, c => LETTERS[lang][c] || c) : text);
-const rightWords = (m, lang) => ({ ...m, title: rightLetters(m.title, lang), description: rightLetters(m.description, lang), ...(m.tags ? { tags: m.tags.map(t => rightLetters(t, lang)) } : {}) });
+const rightWords = (m, lang) => ({ ...m, title: tidy(rightLetters(m.title, lang)), description: rightLetters(m.description, lang), ...(m.tags ? { tags: m.tags.map(t => rightLetters(t, lang)) } : {}) });
 function finish(story, langName, seo) {
   if (story.audience === 'parents') return seo;
   const words = KIND[langName] || KIND.English, known = /bedtime|for kids|قصة|قصص|कहानी|کہانی/i;
-  let title = String(seo.title || story.title).replace(/[<>]/g, '').trim();
+  let title = tidy(String(seo.title || story.title).replace(/[<>]/g, ''));
   if (TYPED[langName]) title = typed(title, langName, seo.latin); else if (!known.test(title) || (langName === 'English' && !/bedtime|for kids/i.test(title))) title = `${clip(title, 90 - words.length)} | ${words}`;
   const body = String(seo.description || `${story.title}\n\n${story.lesson}`).replace(/[<>]/g, '').replace(/#[^\s#]+/g, '').replace(/\n{3,}/g, '\n\n').trim();
   const tags = []; let size = 0; // YouTube refuses a video whose tags are over 500 characters together
