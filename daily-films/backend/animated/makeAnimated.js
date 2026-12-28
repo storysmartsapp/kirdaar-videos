@@ -35,9 +35,11 @@ const INVITE = {
   ar: 'هذا التطبيق لك! العب، وتعلّم أشياء كثيرة. حمّل كردار مع ماما أو بابا.', hi: 'यह ऐप आपके लिए है! खेलो, और बहुत कुछ सीखो। मम्मी पापा के साथ किरदार डाउनलोड करो।',
 };
 const HOOKS = ['paint', 'balloon', 'monster']; // animated/invite/<name>.jpg: 72 pictures of the app, 12 a second
+// On 28 December 2026 the Urdu one was said three times in a row, 19 seconds instead of 6.
+const once = (lang, pcm) => loudFor(pcm) <= 0.5 + INVITE[lang].length / 12;
 const invitation = async lang => {
-  const f = path.join(__dirname, 'invite', `${lang}.pcm`);
-  if (!fs.existsSync(f)) try { const [made] = await speakAll([{ text: INVITE[lang], voice: VOICES.narrator, mood: 'happy' }], lang); fs.copyFileSync(made, f); } catch (e) { console.log(`   the invitation is only shown today: ${e.message.slice(0, 80)}`); return null; }
+  const f = path.join(__dirname, 'invite', `${lang}.pcm`); if (fs.existsSync(f) && !once(lang, fs.readFileSync(f))) fs.rmSync(f);
+  if (!fs.existsSync(f)) try { const [made] = await speakAll([{ text: INVITE[lang], voice: VOICES.narrator, mood: 'happy' }], lang); if (!once(lang, fs.readFileSync(made))) { fs.rmSync(made); fs.rmSync(made.replace(/\.pcm$/, '.sure'), { force: true }); throw new Error('it is said more than once'); } fs.copyFileSync(made, f); } catch (e) { console.log(`   the invitation is only shown today: ${e.message.slice(0, 80)}`); return null; }
   return decode(f);
 };
 const SHORT = [24, 55]; // the upright teaser stops somewhere between these seconds of the story
@@ -165,7 +167,7 @@ async function speakAll(items, lang, again = 0) {
   // a second time, in another order and with other neighbours, and what does not fit is heard all alone.
   const sure = k => k.replace(/\.pcm$/, '.sure');
   const twice = async () => {
-    const left = [...new Set(items.map(v => keptAt(v, lang)))].filter(k => fs.existsSync(k) && !fs.existsSync(sure(k))), step = Math.max(1, Math.ceil(left.length / AT_ONCE)), long = left.map(k => { const { text } = items.find(v => keptAt(v, lang) === k); return [k, loudFor(fs.readFileSync(k)), text.length]; }), pace = long.map(([, t, n]) => t / n).sort((a, b) => a - b)[long.length >> 1] || 0, slow = new Set(long.filter(([, t, n]) => t > n * pace * 1.5 + 1.2).map(([k]) => k)), sets = Array.from({ length: step }, (_, i) => left.filter((_, j) => j % step === i).reverse()); let bad = 0;
+    const left = [...new Set(items.map(v => keptAt(v, lang)))].filter(k => fs.existsSync(k) && !fs.existsSync(sure(k))), step = Math.max(1, Math.ceil(left.length / AT_ONCE)), long = left.map(k => { const { text } = items.find(v => keptAt(v, lang) === k); return [k, loudFor(fs.readFileSync(k)), text.length]; }), pace = long.map(([, t, n]) => t / n).sort((a, b) => a - b)[long.length >> 1] || 0, slow = new Set(long.filter(([, t, n]) => t > (long.length > 4 ? n * pace * 1.5 + 1.2 : 1.5 + n / 10)).map(([k]) => k)), sets = Array.from({ length: step }, (_, i) => left.filter((_, j) => j % step === i).reverse()); let bad = 0;
     for (const set of sets) {
       const texts = await hearMany(set.map(k => fs.readFileSync(k)), lang).catch(e => { if (e.stop && !e.daily) throw e; return null; });
       for (const [j, k] of set.entries()) {
@@ -444,7 +446,7 @@ function checkFilm(file, least, size = '1920x1080') {
 function doubt(story, lang, wrong = []) {
   for (const l of story.lines) { const k = keptAt({ text: l[lang], voice: voiceFor(story, l.who), mood: FEEL[String((l.on || {})[l.who]).split(' ')[1]] }, lang); for (const f of [k.replace(/\.pcm$/, '.sure'), ...(wrong.includes(l[lang]) ? [k] : [])]) fs.rmSync(f, { force: true }); }
 }
-module.exports = { CARDS: [BYE, MORE, APP, FORYOU], doubt, stray, script, noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
+module.exports = { once, CARDS: [BYE, MORE, APP, FORYOU], doubt, stray, script, noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
 if (require.main === module) {
   const [file, lang = 'ur', outDir = path.join(__dirname, '..', 'output')] = process.argv.slice(2);
   const story = JSON.parse(fs.readFileSync(file, 'utf-8')), base = path.join(outDir, `${story.id}-${lang}`);

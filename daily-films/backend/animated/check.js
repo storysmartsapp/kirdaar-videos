@@ -21,6 +21,10 @@ function wrongSaid(said, lines, also, lang) {
   // One or two words in Latin letters are a noise written down ("ZOOM"), three are a sentence.
   const foreign = lang === 'en' ? [] : said.filter(s => (s.match(/[a-z]{2,}/gi) || []).filter(w => !text.toLowerCase().includes(w.toLowerCase()) && !/^kirdaar$/i.test(w)).length > 2); if (foreign.length) out.push({ what: 'foreign', near: near(foreign), text: `other words are heard: "${foreign[0]}"` });
   const extra = said.filter(s => letters(s).length >= 14 && share(grams(s), right) < 0.25); if (extra.length) out.push({ what: 'extra', near: near(extra), text: `something is said that is not in the story: "${extra[0]}"` });
+  // How often is each text heard, against how often it is written? Groups of three letters are counted, wherever a sentence begins or ends.
+  const count = list => { const t = letters(list.join(' ')), n = new Map(); for (let i = 0; i + 3 <= t.length; i++) { const k = t.slice(i, i + 3); n.set(k, (n.get(k) || 0) + 1); } return n; }, heard = count(said), written = count([...lines, ...also]);
+  const again = [...lines, ...also].filter(l => { const g = [...grams(l)]; return g.length >= 12 && g.filter(k => (heard.get(k) || 0) > (written.get(k) || 0)).length >= g.length * 0.75; });
+  if (again.length) out.push({ what: 'twice', near: again, text: `something is said more than once: "${again[0]}"` });
   const moved = astray(said, lines); if (moved.length) out.push({ what: 'order', near: [...moved, ...near(said.filter(t => moved.some(l => share(grams(l), grams(t)) >= 0.7)))], text: `a line is said in the wrong place: "${moved[0]}"` });
   return out;
 }
