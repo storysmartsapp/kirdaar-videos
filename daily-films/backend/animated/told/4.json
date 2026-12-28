@@ -1,0 +1,663 @@
+{
+ "n": 4,
+ "topic": "again: Ayaan, a boy; Zayd, a boy; Ammi, their mother. The same people as in our film \"Ayaan and the Tiny Red Car\", which children loved, on another day, with a new small problem that has the same kind of fun (Can two brothers drive one tiny car?). It must be understood without the first film and must not tell it again",
+ "turn": 20818,
+ "of": 1,
+ "title": {
+  "en": "The Leaf Ramp Race",
+  "ur": "پتوں والی ڈھلوان کی دوڑ"
+ },
+ "hook": {
+  "en": "Why is Zayd tucking a car into leaves?",
+  "ur": "زید کار کو پتوں میں کیوں چھپا رہا ہے؟"
+ },
+ "lesson": {
+  "en": "Obstacles can become part of the game.",
+  "ur": "راستے کی رکاوٹیں بھی کھیل کا مزہ بن سکتی ہیں۔"
+ },
+ "cast": {
+  "cat": {
+   "kind": "cat",
+   "skin": "#F7CDAE"
+  },
+  "ayaan": {
+   "kind": "boy",
+   "top": "#E8622B",
+   "skin": "#F7CDAE"
+  },
+  "zayd": {
+   "kind": "boy",
+   "top": "#2E7D32",
+   "skin": "#F7CDAE"
+  },
+  "ammi": {
+   "kind": "mother",
+   "top": "#8E24AA",
+   "skin": "#F7CDAE"
+  }
+ },
+ "lines": [
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "cat": "look surprised",
+    "ayaan": "run happy"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "Swoosh! A red car skittered across the stones, and the cat twitched her ears at the clatter.",
+   "ur": "سُووش! ایک سرخ کار پتھروں پر پھسلتی ہوئی آگے بڑھی، اور کھڑکھڑاہٹ سن کر بلی نے اپنے کان ہلائے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "cat": "think calm",
+    "ayaan": "hold happy"
+   },
+   "prop": [],
+   "en": "Humans were strange creatures, but Ayaan was the strangest one on two legs.",
+   "ur": "انسان بھی عجیب ہوتے ہیں، مگر دو ٹانگوں پر چلنے والوں میں ایان سب سے نرالا تھا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "wave angry",
+    "zayd": "stand surprised"
+   },
+   "prop": [],
+   "en": "Zayd, stop! The wheels need a smooth track!",
+   "ur": "زید، رکو! پہیوں کو تو بالکل ہموار راستہ چاہیے!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "cat": "sit calm",
+    "ayaan": "hold calm"
+   },
+   "prop": [],
+   "en": "Ayaan set the car down on the brick slope.",
+   "ur": "ایان نے کار اینٹوں والی ڈھلوان پر نیچے رکھی۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "zayd": "hold happy",
+    "ayaan": "look surprised"
+   },
+   "prop": [
+    "broom@zayd"
+   ],
+   "en": "Wait, Ayaan! The stone bricks are too cold!",
+   "ur": "ٹھہرو، ایان! یہ اینٹیں تو بہت ٹھنڈی ہیں!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "zayd": "hold happy",
+    "ayaan": "stand angry"
+   },
+   "prop": [
+    "broom@zayd",
+    "leaves@ground"
+   ],
+   "en": "Zayd swept green leaves directly across the path.",
+   "ur": "زید نے جھاڑو سے ہرے پتے سیدھے راستے کے بیچ بچھا دیے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "cat": "look surprised",
+    "zayd": "hold happy"
+   },
+   "prop": [
+    "leaves@ground"
+   ],
+   "en": "The cat watched from the fence, wondering why Zayd tucked the car into leaves.",
+   "ur": "بلی جنگلے پر بیٹھی دیکھتی رہی اور سوچنے لگی کہ زید بھلا کار کو پتوں میں کیوں لپیٹ رہا ہے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point angry",
+    "zayd": "stand surprised"
+   },
+   "prop": [
+    "broom@ayaan"
+   ],
+   "en": "No, Zayd! You covered the speed lane!",
+   "ur": "ارے نہیں، زید! تم نے تو تیز دوڑنے کا راستہ ہی ڈھانپ دیا!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "zayd": "hold calm",
+    "ayaan": "look angry"
+   },
+   "prop": [
+    "broom@ayaan"
+   ],
+   "en": "I am making a soft blanket to keep it warm!",
+   "ur": "میں تو اسے گرم رکھنے کے لیے ایک نرم سا کمبل بنا رہا ہوں!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "walk angry",
+    "zayd": "look sad"
+   },
+   "prop": [],
+   "en": "Come into the garden instead, away from your messy leaves!",
+   "ur": "چلو ان بکھرے پتوں کو چھوڑو اور ادھر باغیچے میں آ جاؤ!"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "cat": "walk calm",
+    "ayaan": "walk calm",
+    "zayd": "walk calm"
+   },
+   "prop": [],
+   "en": "They hurried into the garden where the flagstones lay dry.",
+   "ur": "وہ بھاگ کر باغیچے میں پہنچے جہاں فرش کے چوکور پتھر بالکل سوکھے پڑے تھے۔"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point happy"
+   },
+   "prop": [],
+   "en": "Look, clean stone from this bench to the grass!",
+   "ur": "دیکھو، اس بینچ سے لے کر گھاس تک کتنا صاف ستھرا راستہ ہے!"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "run happy",
+    "cat": "look happy"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "Vroom! The red car rolled straight toward the flowerbed.",
+   "ur": "وُروم! سرخ کار سیدھی پھولوں کی کیاری کی طرف دوڑی۔"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "zayd": "run happy",
+    "ayaan": "look surprised"
+   },
+   "prop": [
+    "broom@zayd"
+   ],
+   "en": "Watch out! It is shivering again!",
+   "ur": "سنبھلو! یہ تو پھر سے کانپ رہی ہے!"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "zayd": "hold happy",
+    "ayaan": "stand angry"
+   },
+   "prop": [
+    "broom@zayd",
+    "leaves@ground"
+   ],
+   "en": "Zayd flicked another armful of leaves across the flagstones.",
+   "ur": "زید نے پتھروں پر پتوں کا ایک اور ڈھیر لا کر اچھال دیا۔"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point angry",
+    "zayd": "stand calm"
+   },
+   "prop": [
+    "broom@zayd"
+   ],
+   "en": "Stop sweeping things right in front of my wheels!",
+   "ur": "میرے پہیوں کے آگے چیزیں پھینکنا بند کرو!"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "cat": "look sad",
+    "ayaan": "sit sad"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "Ayaan picked up his wheels and sat down, scowling.",
+   "ur": "ایان نے اپنی کار اٹھائی اور منہ بسور کر وہیں بیٹھ گیا۔"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "ammi",
+   "on": {
+    "ammi": "point happy",
+    "ayaan": "look surprised"
+   },
+   "prop": [
+    "book@ammi",
+    "car@ground"
+   ],
+   "en": "Look at the broad flat bumper on your car, Ayaan.",
+   "ur": "ایان، ذرا اپنی کار کا چوڑا اور چپٹا بمپر تو دیکھو۔"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ammi": "sit calm",
+    "ayaan": "sit surprised"
+   },
+   "prop": [
+    "book@ammi",
+    "car@ground"
+   ],
+   "en": "Ammi rested her open book upon her knees.",
+   "ur": "امی نے اپنی کھلی کتاب گھٹنوں پر رکھ دی۔"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "hold happy"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "The nose is flat like a big metal plow!",
+   "ur": "اس کا اگلا حصہ تو کسی بڑے دھاتی ہل جیسا بالکل چپٹا ہے!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "run happy",
+    "zayd": "run happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Back to the wide courtyard tiles, Zayd!",
+   "ur": "چلو زید، واپس صحن کے کھلے فرش پر چلتے ہیں!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "cat": "walk calm",
+    "ayaan": "stand happy",
+    "zayd": "stand happy"
+   },
+   "prop": [],
+   "en": "They trotted into the enclosed yard safely away from the street.",
+   "ur": "وہ دونوں گلی سے دور، صحن کی محفوظ چاردیواری میں آ گئے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "zayd": "hold happy",
+    "ayaan": "look happy"
+   },
+   "prop": [
+    "broom@zayd"
+   ],
+   "en": "Should I sweep more blankets here?",
+   "ur": "کیا میں یہاں پتوں کے اور کمبل بچھا دوں؟"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point happy",
+    "zayd": "hold happy"
+   },
+   "prop": [
+    "broom@zayd"
+   ],
+   "en": "Yes! Sweep the leaves into one long green row!",
+   "ur": "ہاں! پتوں کو سمیٹ کر ایک لمبی ہری قطار بنا دو!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "ayaan": "run happy",
+    "zayd": "hold happy"
+   },
+   "prop": [
+    "car@ground",
+    "leaves@ground"
+   ],
+   "en": "Ayaan drove the flat nose straight against the green border.",
+   "ur": "ایان نے کار کا چپٹا اگلا حصہ سیدھا پتوں کی قطار سے ٹکرا دیا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "zayd": "clap happy",
+    "ayaan": "run happy"
+   },
+   "prop": [
+    "leaves@ground"
+   ],
+   "en": "It pushes them all! It clears the road!",
+   "ur": "یہ تو سب کو دھکیل رہی ہے! یہ راستہ صاف کر رہی ہے!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "cat": "look happy",
+    "ayaan": "run happy"
+   },
+   "prop": [
+    "car@ground",
+    "leaves@ground"
+   ],
+   "en": "The red car shoved every crisp leaf toward Zayd's broom.",
+   "ur": "سرخ کار نے ہر سوکھے پتے کو زید کے جھاڑو کی طرف دھکیل دیا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "wave happy",
+    "zayd": "hold happy"
+   },
+   "prop": [
+    "leaves@ground"
+   ],
+   "en": "Pile them up thick! Make a hill at the finish line!",
+   "ur": "انہیں اور اونچا کرو! آخری لکیر پر ایک چھوٹا سا پہاڑ بنا دو!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "zayd": "hold happy",
+    "ayaan": "look happy"
+   },
+   "prop": [
+    "leaves@ground"
+   ],
+   "en": "Zayd brushed the foliage into a neat, sloping mound.",
+   "ur": "زید نے پتوں کو سمیٹ کر ایک خوبصورت ڈھلوان ٹیلہ بنا دیا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "zayd",
+   "on": {
+    "zayd": "point happy",
+    "ayaan": "hold happy"
+   },
+   "prop": [
+    "car@ground",
+    "leaves@ground"
+   ],
+   "en": "Now it is a ramp, not just a blanket!",
+   "ur": "اب یہ صرف کمبل نہیں، بلکہ چھلانگ لگانے والا ریمپ ہے!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Ready, set, go!",
+   "ur": "تیار، ہوشیار، جاؤ!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "cat": "jump happy",
+    "ayaan": "jump happy",
+    "zayd": "clap happy"
+   },
+   "prop": [
+    "car@ground",
+    "leaves@ground"
+   ],
+   "en": "The red car charged forward, leaped over the green mound, and landed smoothly.",
+   "ur": "سرخ کار تیزی سے آگے بڑھی، ہرے ٹیلے کے اوپر سے اڑی، اور آرام سے زمین پر آ ٹکی۔"
+  },
+  {
+   "place": "livingroom",
+   "time": "evening",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "walk happy",
+    "zayd": "walk happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Come into the parlor, Zayd! Let us check the tires.",
+   "ur": "زید، اندر بیٹھک میں آ جاؤ! چلو اس کے ٹائر چیک کرتے ہیں۔"
+  },
+  {
+   "place": "livingroom",
+   "time": "evening",
+   "who": "narrator",
+   "on": {
+    "cat": "walk calm",
+    "ayaan": "sit calm",
+    "zayd": "sit calm"
+   },
+   "prop": [
+    "car@ayaan",
+    "book@ground"
+   ],
+   "en": "The brothers sat on the low wool mat by the doorway.",
+   "ur": "دونوں بھائی دروازے کے پاس اونی چٹائی پر بیٹھ گئے۔"
+  },
+  {
+   "place": "livingroom",
+   "time": "evening",
+   "who": "zayd",
+   "on": {
+    "zayd": "wave happy",
+    "ayaan": "look happy"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "The car flew so high above my leaf ramp!",
+   "ur": "کار میرے پتوں والے ریمپ سے کتنی اونچی اڑی تھی!"
+  },
+  {
+   "place": "livingroom",
+   "time": "evening",
+   "who": "narrator",
+   "on": {
+    "cat": "think calm"
+   },
+   "prop": [],
+   "en": "The cat curled her paws underneath her chest, thinking.",
+   "ur": "بلی نے اپنے پنجے سینے تلے سمیٹے اور کچھ سوچنے لگی۔"
+  },
+  {
+   "place": "livingroom",
+   "time": "evening",
+   "who": "narrator",
+   "on": {
+    "cat": "look happy",
+    "ayaan": "sit happy"
+   },
+   "prop": [
+    "car@ayaan"
+   ],
+   "en": "Zayd started with a leafy blanket, but together they turned it into a racetrack hill.",
+   "ur": "زید نے شروعات پتوں کے کمبل سے کی تھی، مگر دونوں نے مل کر اسے دوڑ کی پٹری کا ٹیلہ بنا دیا۔"
+  },
+  {
+   "place": "livingroom",
+   "time": "evening",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "point happy",
+    "zayd": "look happy"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "The plow pushed everything right where we wanted it.",
+   "ur": "اس ہل نے سب کچھ وہیں دھکیل دیا جہاں ہم چاہتے تھے۔"
+  },
+  {
+   "place": "livingroom",
+   "time": "evening",
+   "who": "ammi",
+   "on": {
+    "ammi": "stand calm",
+    "ayaan": "look calm"
+   },
+   "prop": [
+    "book@ammi"
+   ],
+   "en": "Wash your hands for supper, boys. The courtyard is tidy now.",
+   "ur": "بچو، رات کے کھانے کے لیے ہاتھ دھو لو، اب صحن بھی صاف ہو گیا ہے۔"
+  },
+  {
+   "place": "livingroom",
+   "time": "evening",
+   "who": "narrator",
+   "on": {
+    "cat": "sit calm",
+    "ammi": "walk calm"
+   },
+   "prop": [],
+   "en": "Warm evening shadows spread across the parlor rug.",
+   "ur": "شام کے مدہم سائے بیٹھک کے قالین پر پھیل گئے۔"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "narrator",
+   "on": {
+    "ayaan": "walk calm",
+    "zayd": "walk calm"
+   },
+   "prop": [],
+   "en": "The boys went to their bedroom as the streetlamps flickered on.",
+   "ur": "باہر سڑک کی بتیاں جلیں تو دونوں بچے اپنے کمرے میں چلے گئے۔"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "narrator",
+   "on": {
+    "cat": "sit calm"
+   },
+   "prop": [
+    "car@ground"
+   ],
+   "en": "The red car rested quietly on the wooden floor.",
+   "ur": "سرخ کار لکڑی کے فرش پر خاموشی سے رکھی تھی۔"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "ayaan",
+   "on": {
+    "ayaan": "hug calm"
+   },
+   "prop": [],
+   "en": "Good night, Zayd.",
+   "ur": "شب بخیر، زید۔"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "zayd",
+   "on": {
+    "zayd": "sleep calm",
+    "ayaan": "sleep calm"
+   },
+   "prop": [],
+   "en": "Good night, Ayaan.",
+   "ur": "شب بخیر، ایان۔"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "narrator",
+   "on": {
+    "cat": "walk happy"
+   },
+   "prop": [
+    "leaf@ground"
+   ],
+   "en": "The cat purred in the moonlight, nudging a stray leaf into a cozy corner.",
+   "ur": "بلی چاندنی میں خر خر کرتی ہوئی ایک پتے کو آرام دہ کونے میں سرکانے لگی۔"
+  }
+ ],
+ "looked": true,
+ "app": "monster",
+ "sent": {
+  "ur": {
+   "id": "8XB1ss8DUyc",
+   "at": "2026-12-28T14:00:00.000Z",
+   "style": "picture",
+   "short": "UenW3hIPgBw"
+  }
+ }
+}
