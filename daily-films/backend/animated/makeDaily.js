@@ -15,7 +15,7 @@ const free = require('./free'); process.env.KIRDAAR_SMALL_MODEL = free.SMALL;
 const words = require('./writeStory'), queue = require('./channel'), learn = require('./learn'), market = require('./market'), long = require('./long');
 const OUT = path.join(__dirname, '..', 'output'), TOLD = path.join(__dirname, 'told');
 const ORDER = ['ar', 'hi', 'ur', 'en'], NAMES = { en: 'English', ar: 'Arabic', hi: 'Hindi', ur: 'Urdu' };
-const STOCK = 8, LOW = 3, MINUTES = +process.env.KIRDAAR_MINUTES || 100; // no new film is begun after this long
+const STOCK = 8, LOW = 3, MINUTES = +process.env.KIRDAAR_MINUTES || 100, LAST = 95; // no new film is begun after this long
 
 // Everything that touches the world, so that a test can put something else in its place.
 function real(upload) {
@@ -167,6 +167,8 @@ async function run(d, upload, say = console.log) {
     const films = await all(), why = upload && queue.rival(films, d.now()); if (why) throw new Error(`Nothing was made: ${why}`);
     if (upload && queue.waiting(films, d.now()) >= STOCK) { say(`${STOCK} films are waiting. Enough for now.`); spentAll = true; break; }
     if (made && (!upload || d.now() - begun > MINUTES * 6e4)) break;
+    // GitHub stops the whole job after 140 minutes, in the middle of an upload if need be. One more try takes up to 30.
+    if (upload && d.now() - begun > LAST * 6e4) { say('No time is left for another film today; the next start goes on from here.'); break; }
     let on = null, sending = false;
     try {
       const told = d.told(); const first = d.learns ? learn.lead(films, d.now()) : ORDER[0]; let work = d.learns ? learn.nextWork(told, films, d.now(), first, rests) : nextFilm(told, films, d.now());
