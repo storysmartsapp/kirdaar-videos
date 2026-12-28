@@ -124,7 +124,7 @@ function real(upload) {
     film: async (s, l) => {
       fs.mkdirSync(OUT, { recursive: true }); const f = { film: path.join(OUT, `kirdaar-${s.n}-${l}.mp4`), short: path.join(OUT, `kirdaar-${s.n}-${l}-short.mp4`), thumb: path.join(OUT, `kirdaar-${s.n}-${l}.png`) };
       await makeStory(s, l, f); checkFilm(f.film, s.lines.length * 2); checkFilm(f.short, 15, '1080x1920');
-      try { await check.whole(s, l, f); console.log(`   the whole film and its short were listened to and read: right`); } catch (e) { if (e.heard) doubt(s, l); throw e; } return f;
+      try { await check.whole(s, l, f); console.log(`   the whole film and its short were listened to and read: right`); } catch (e) { if (e.heard) doubt(s, l, e.lines); throw e; } return f;
     },
     send: async (s, l, f, publishAt, style = 'question', films = []) => {
       const meta = await filmWords(s, l, style, films, Date.now());

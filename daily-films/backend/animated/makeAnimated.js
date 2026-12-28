@@ -90,10 +90,10 @@ async function hearMany(pcms, lang, models = GENERAL) {
   if (!Array.isArray(got) || got.length !== pcms.length) throw new Error('not one text for each recording');
   return got.map(t => String(t).trim());
 }
-async function hear(pcm, lang) {
+async function hear(pcm, lang, careful) {
   // Letters of another script say nothing about the voice, only about the listener, so it is asked again.
   const wav = wavOf(pcm), how = HOW[lang], wrong = WRONG[lang]; let said = '';
-  for (let go = 1; go <= 3; go++) { const more = (await listen(go > 1 || lang === 'ur' ? GENERAL : EARS, { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav } }, { text: `Write down everything that is said, from the first second to the last, also when it sounds odd or wrong. ${how} If whole sentences are spoken in another language, such as instructions in English, write them down too, as they are. Only the words.` }] }], generationConfig: { temperature: go === 1 ? 0 : 0.6 } }).catch(e => { if (go === 1) throw e; return null; })); if (!more) break; said = more.text || ''; if (said && (!wrong.test(said) || /pause/i.test(said))) break; }
+  for (let go = 1; go <= 3; go++) { const more = (await listen(careful || go > 1 || lang === 'ur' ? GENERAL : EARS, { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav } }, { text: `Write down everything that is said, from the first second to the last, also when it sounds odd or wrong. ${how} If whole sentences are spoken in another language, such as instructions in English, write them down too, as they are. Only the words.` }] }], generationConfig: { temperature: go === 1 ? 0 : 0.6 } }).catch(e => { if (go === 1) throw e; return null; })); if (!more) break; said = more.text || ''; if (said && (!wrong.test(said) || /pause/i.test(said))) break; }
   return said.trim();
 }
 
@@ -120,7 +120,7 @@ function fit(heard, lines) {
 }
 
 // The voice once read its own instructions aloud before the line. Nobody needs that long for so few words.
-const tooLong = (text, pcm) => { const a = new Int16Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + (pcm.length & ~1))); let loud = 0; for (let i = 0; i + 480 <= a.length; i += 480) { let sum = 0; for (let k = 0; k < 480; k++) sum += a[i + k] ** 2; if (Math.sqrt(sum / 480) > 200) loud++; } return loud * 0.02 > 2.5 + text.length / 6; };
+const loudFor = pcm => { const a = new Int16Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + (pcm.length & ~1))); let loud = 0; for (let i = 0; i + 480 <= a.length; i += 480) { let sum = 0; for (let k = 0; k < 480; k++) sum += a[i + k] ** 2; if (Math.sqrt(sum / 480) > 200) loud++; } return loud * 0.02; }, tooLong = (text, pcm) => loudFor(pcm) > 2.5 + text.length / 6;
 
 // The pitch of a voice in Hz. A sleepy child once came out as a grown man.
 function pitch(pcm) {
@@ -160,23 +160,18 @@ async function speakAll(items, lang, again = 0) {
     if (score > held(item).score) { fs.writeFileSync(`${f}.pcm`, pcm); fs.writeFileSync(`${f}.json`, JSON.stringify({ score, heard })); }
     if (score >= 0.85) settle(item);
   };
-  // Recordings from before the notes were looked for are listened to once more, all of them, and marked.
-  const fine = k => k.replace(/\.pcm$/, '.clean'), old = [...new Set(items.map(v => keptAt(v, lang)))].filter(k => fs.existsSync(k) && !fs.existsSync(fine(k)));
-  for (let i = 0; i < old.length; i += AT_ONCE) {
-    const some = old.slice(i, i + AT_ONCE), texts = await hearMany(some.map(k => fs.readFileSync(k)), lang);
-    for (const [j, k] of some.entries()) { const text = items.find(v => keptAt(v, lang) === k).text; if (stray(texts[j], text) || plain(texts[j]).length > plain(text).length + 5 && stray(await hear(fs.readFileSync(k), lang), text)) { console.log(`   said its own notes, made again: ${texts[j]}`); fs.rmSync(k); } else fs.writeFileSync(fine(k), ''); }
-  }
   // On 27 December 2026 a film said "Feeling as in the brackets" where a story line belonged: the listener had heard
   // eight recordings in one question and given one of them the words of its neighbour. So every line that is kept is heard
   // a second time, in another order and with other neighbours, and what does not fit is heard all alone.
   const sure = k => k.replace(/\.pcm$/, '.sure');
   const twice = async () => {
-    const left = [...new Set(items.map(v => keptAt(v, lang)))].filter(k => fs.existsSync(k) && !fs.existsSync(sure(k))), step = Math.max(1, Math.ceil(left.length / AT_ONCE)), sets = Array.from({ length: step }, (_, i) => left.filter((_, j) => j % step === i).reverse()); let bad = 0;
+    const left = [...new Set(items.map(v => keptAt(v, lang)))].filter(k => fs.existsSync(k) && !fs.existsSync(sure(k))), step = Math.max(1, Math.ceil(left.length / AT_ONCE)), long = left.map(k => { const { text } = items.find(v => keptAt(v, lang) === k); return [k, loudFor(fs.readFileSync(k)), text.length]; }), pace = long.map(([, t, n]) => t / n).sort((a, b) => a - b)[long.length >> 1] || 0, slow = new Set(long.filter(([, t, n]) => t > n * pace * 1.5 + 1.2).map(([k]) => k)), sets = Array.from({ length: step }, (_, i) => left.filter((_, j) => j % step === i).reverse()); let bad = 0;
     for (const set of sets) {
       const texts = await hearMany(set.map(k => fs.readFileSync(k)), lang).catch(e => { if (e.stop && !e.daily) throw e; return null; });
       for (const [j, k] of set.entries()) {
         const { text } = items.find(v => keptAt(v, lang) === k), right = t => !stray(t, text) && alike(text, t) >= 0.7;
-        if (texts && alike(text, texts[j]) >= 0.85 && !stray(texts[j], text) || right(await hear(fs.readFileSync(k), lang))) fs.writeFileSync(sure(k), ''); else { bad++; console.log(`   does not say its line, made again: ${text}`); fs.rmSync(k); }
+        // Much more sound than the words need: something else is in it, whatever the first listener wrote.
+        if (!slow.has(k) && texts && alike(text, texts[j]) >= 0.85 && !stray(texts[j], text) || right(await hear(fs.readFileSync(k), lang, slow.has(k)))) fs.writeFileSync(sure(k), ''); else { bad++; console.log(`   does not say its line, made again: ${text}`); fs.rmSync(k); }
       }
     }
     return bad;
@@ -445,8 +440,10 @@ function checkFilm(file, least, size = '1920x1080') {
   if (!(long >= least) || !(loud > -30) || !/Video: h264/.test(said) || !said.includes(size)) throw new Error(`${path.basename(file)} is not right: ${Math.round(long)} seconds, sound ${loud} dB`);
 }
 
-// The next time a film with these lines is made, every recording is listened to again.
-function doubt(story, lang) { for (const l of story.lines) fs.rmSync(keptAt({ text: l[lang], voice: voiceFor(story, l.who), mood: FEEL[String((l.on || {})[l.who]).split(' ')[1]] }, lang).replace(/\.pcm$/, '.sure'), { force: true }); }
+// The next time a film with these lines is made, every recording is listened to again; those of `wrong` (texts) are made anew.
+function doubt(story, lang, wrong = []) {
+  for (const l of story.lines) { const k = keptAt({ text: l[lang], voice: voiceFor(story, l.who), mood: FEEL[String((l.on || {})[l.who]).split(' ')[1]] }, lang); for (const f of [k.replace(/\.pcm$/, '.sure'), ...(wrong.includes(l[lang]) ? [k] : [])]) fs.rmSync(f, { force: true }); }
+}
 module.exports = { CARDS: [BYE, MORE, APP, FORYOU], doubt, stray, script, noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
 if (require.main === module) {
   const [file, lang = 'ur', outDir = path.join(__dirname, '..', 'output')] = process.argv.slice(2);

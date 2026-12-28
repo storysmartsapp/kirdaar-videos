@@ -14,12 +14,14 @@ const share = (a, b) => { const g = [...a]; return g.length < 4 ? 1 : g.filter(v
 // What is wrong with what was heard? said: the sentences a listener wrote down; lines: what should be said.
 function wrongSaid(said, lines, also, lang) {
   const { stray } = require('./makeAnimated'), out = [], all = grams(said.join(' ')), right = grams([...lines, ...also].join(' ')), text = [...lines, ...also].join(' ');
-  const notes = said.filter(s => stray(s, text)); if (notes.length) out.push({ what: 'notes', text: `the voice says its own notes: "${notes[0]}"` });
-  const lost = lines.filter(l => share(grams(l), all) < 0.4); if (lost.length > Math.max(1, lines.length * 0.06)) out.push({ what: 'lost', text: `${lost.length} lines are not heard, such as "${lost[0]}"` });
+  // The lines whose recordings stand around a wrong sentence. They are recorded again; without them the same film came out four times.
+  const near = bad => { const i = said.map((_, k) => k).filter(k => bad.includes(said[k])), round = i.map(k => grams(said.slice(Math.max(0, k - 1), k + 2).join(' '))); return lines.filter(l => round.some(g => grams(l).size && [...grams(l)].filter(v => g.has(v)).length / grams(l).size >= 0.5)); };
+  const notes = said.filter(s => stray(s, text)); if (notes.length) out.push({ what: 'notes', near: near(notes), text: `the voice says its own notes: "${notes[0]}"` });
+  const lost = lines.filter(l => share(grams(l), all) < 0.4); if (lost.length > Math.max(1, lines.length * 0.06)) out.push({ what: 'lost', near: lost, text: `${lost.length} lines are not heard, such as "${lost[0]}"` });
   // One or two words in Latin letters are a noise written down ("ZOOM"), three are a sentence.
-  const foreign = lang === 'en' ? [] : said.filter(s => (s.match(/[a-z]{2,}/gi) || []).filter(w => !text.toLowerCase().includes(w.toLowerCase()) && !/^kirdaar$/i.test(w)).length > 2); if (foreign.length) out.push({ what: 'foreign', text: `other words are heard: "${foreign[0]}"` });
-  const extra = said.filter(s => letters(s).length >= 14 && share(grams(s), right) < 0.25); if (extra.length) out.push({ what: 'extra', text: `something is said that is not in the story: "${extra[0]}"` });
-  const moved = astray(said, lines); if (moved.length) out.push({ what: 'order', text: `a line is said in the wrong place: "${moved[0]}"` });
+  const foreign = lang === 'en' ? [] : said.filter(s => (s.match(/[a-z]{2,}/gi) || []).filter(w => !text.toLowerCase().includes(w.toLowerCase()) && !/^kirdaar$/i.test(w)).length > 2); if (foreign.length) out.push({ what: 'foreign', near: near(foreign), text: `other words are heard: "${foreign[0]}"` });
+  const extra = said.filter(s => letters(s).length >= 14 && share(grams(s), right) < 0.25); if (extra.length) out.push({ what: 'extra', near: near(extra), text: `something is said that is not in the story: "${extra[0]}"` });
+  const moved = astray(said, lines); if (moved.length) out.push({ what: 'order', near: [...moved, ...near(said.filter(t => moved.some(l => share(grams(l), grams(t)) >= 0.7)))], text: `a line is said in the wrong place: "${moved[0]}"` });
   return out;
 }
 // Lines that are clearly heard, but not where they belong.
@@ -75,7 +77,7 @@ async function whole(story, lang, files, t = tools) {
     const said = await t.listen(FIRST, sound, lang); let bad = judge(said), again;
     if (!said.length || !bad.some(f => f.what === 'notes') && (bad.length || !own(said, lang))) { again = await t.listen(SECOND, sound, lang); bad = judge(again).filter(f => f.what === 'notes' || !own(said, lang) || bad.some(b => b.what === f.what)); }
     if (!said.length && !(again || []).length) throw Object.assign(new Error('Nobody could listen to the film today'), { daily: true, stop: true });
-    if (bad.length) throw Object.assign(new Error(`The finished ${kind} is not right: ${bad.map(f => f.text).join('; ')}`), { heard: true });
+    if (bad.length) throw Object.assign(new Error(`The finished ${kind} is not right: ${bad.map(f => f.text).join('; ')}`), { heard: true, lines: [...new Set(bad.flatMap(f => f.near || []))] });
     const pictures = t.writingOf(files[kind], kind === 'film' ? files.thumb : null, kind === 'film' ? 8 : 4), texts = [...lines, (story.hook || {})[lang] || '', story.title[lang], ...card];
     const one = await t.reads(FIRST, pictures); if (one.length < pictures.length) throw Object.assign(new Error('The writing could not be read today'), { daily: true, stop: true });
     let faults = wrongWritten(one, texts); if (faults.length) { const two = wrongWritten(await t.reads(SECOND, pictures), texts); faults = faults.filter(f => two.some(q => q.n === f.n && q.what === f.what)); }
