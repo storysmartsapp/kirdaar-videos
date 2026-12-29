@@ -704,14 +704,7 @@
  ],
  "looked": true,
  "app": "monster",
- "sent": {
-  "ar": {
-   "id": "5YaxEMU9EkQ",
-   "at": "2026-12-27T14:00:00.000Z",
-   "style": "picture",
-   "short": "eUmdT4hDpoE"
-  }
- },
+ "sent": {},
  "back": [
   {
    "lang": "hi",
@@ -733,6 +726,13 @@
    "at": "2026-12-28T14:00:00.000Z",
    "style": "search",
    "short": "baTJd4gONTI"
+  },
+  {
+   "lang": "ar",
+   "id": "5YaxEMU9EkQ",
+   "at": "2026-12-27T14:00:00.000Z",
+   "style": "picture",
+   "short": "eUmdT4hDpoE"
   }
  ],
  "failed": [
