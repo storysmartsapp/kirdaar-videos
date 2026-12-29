@@ -2,7 +2,7 @@
 // is uploaded privately with a publishing time, and YouTube makes it public by itself, also when
 // this system, GitHub or the laptop is off. The last line of every description says which film it is.
 const { isLong } = require('./long');
-const DAY = 864e5, HOUR = 14; // 14:00 UTC = 5 pm in Qatar, 7 pm in Pakistan
+const DAY = 864e5, HOUR = 6; // 6:00 UTC = 9 am in Qatar, 11 am in Pakistan: made at night, there in the morning
 const FIRST = 4; // the very first film waits this many days, so that others stand behind it
 const mark = (n, lang, short) => `Kirdaar story ${n} · ${lang}${short ? ' short' : ''}`;
 const markOf = text => { const m = /Kirdaar story (\d+) · (ar|hi|ur|en)( short)?\s*$/.exec(text || ''); return m && { n: +m[1], lang: m[2], short: !!m[3] }; };

@@ -114,7 +114,7 @@ function real(upload) {
     longFilm: async (films, now) => {
       const l = learn.lead(films, now), done = read('long.json', []), pick = long.choose(long.keptFilms(), done, films, l, now); if (!pick) return '';
       fs.mkdirSync(OUT, { recursive: true }); const n = done.length + 1, file = path.join(OUT, `kirdaar-long-${n}-${l}.mp4`), seconds = await long.join(pick.list, file, require('ffmpeg-static')); checkFilm(file, seconds * 0.97);
-      const at = new Date(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), new Date(now).getUTCDate() + 1, 16)).toISOString(), title = long.titleOf(l, pick.list, seconds);
+      const at = new Date(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), new Date(now).getUTCDate() + 1, 8)).toISOString(), title = long.titleOf(l, pick.list, seconds);
       const text = [long.ABOUT[l](pick.list.length), seo.APP_CTA[NAMES[l]], long.chapters(pick.list), seo.HASHTAGS[NAMES[l]].join(' '), seo.MADE[NAMES[l]]].join('\n\n');
       const id = await tube.uploadOne(youtube, l, file, pick.list[0].thumb, { title, description: `${await withMore(text, l)}\n\n${long.markLong(n, l)}`, tags: seo.KEYWORDS[NAMES[l]] }, 'kids', at);
       write('long.json', [...done, { n, lang: l, id, at, fresh: pick.fresh, all: pick.list.map(k => k.n), title }]); fs.rmSync(file, { force: true });
@@ -213,7 +213,8 @@ async function run(d, upload, say = console.log) {
   }
   if (!upload) return;
   // The day is done when films were made or the free amount is used up. Until then the later starts of the day try again.
-  if (d.done && (made || spentAll)) d.done(new Date(d.now() - 8 * 36e5).toISOString().slice(0, 10));
+  // It is the day on which the work began, also when it ends after 8:00; otherwise the next night would do nothing.
+  if (d.done && (made || spentAll)) d.done(new Date(begun - 8 * 36e5).toISOString().slice(0, 10));
   // Never an empty day: if nothing comes out next, a later film comes forward and the new ones fill its place.
   if (d.move) try {
     const seen = await all(), q = queue.forward(seen, d.now(), learn.lead(seen, d.now()));
@@ -241,8 +242,8 @@ async function run(d, upload, say = console.log) {
   const films = await all(), left = queue.waiting(films, d.now()); say(`${made} made now, ${left} waiting.`);
   if (wrong.length) throw new Error(`Please look: ${wrong.join('; ')}`);
   if (!left) throw new Error('No film is waiting: tomorrow would stay empty. The next run tries again');
-  // Not in the first days, while the stock is still being built.
-  if (left < LOW && films.filter(v => v.mark && !v.mark.short).length > STOCK) throw new Error(`Only ${left} films are waiting. Please look at the last runs`);
+  // Not in the first days, while the stock is still being built, and not when a film was made: one a day is enough.
+  if (!made && left < LOW && films.filter(v => v.mark && !v.mark.short).length > STOCK) throw new Error(`Only ${left} films are waiting. Please look at the last runs`);
 }
 module.exports = { run, nextFilm, polished, ORDER };
 if (require.main === module) { const up = process.argv.includes('--upload'); run(real(up), up).then(() => console.log('Requests used:', free.used)).catch(e => { console.log('Requests used:', free.used); console.error('❌', e.message); process.exit(1); }); }
