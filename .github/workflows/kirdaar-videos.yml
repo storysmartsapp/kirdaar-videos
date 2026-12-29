@@ -3,7 +3,7 @@ name: Kirdaar videos
 # All of Kirdaar's video work, from the story to the app:
 #   films  once a day: makes the next film (one story, a new language each day: Arabic, Hindi,
 #          Urdu, English) with its short, and queues both on YouTube, which makes them public.
-#   app    every hour of the evening: tells the app which videos are public. This is the only thing
+#   app    all morning: tells the app which videos are public. This is the only thing
 #          that reaches the app's own project (kirdaarapp/Kirdaar), and only its two video lists.
 # Uses only GEMINI_FREE_KEY, a key without a payment card, so it can never cost anything.
 # It learns by itself: what people watched decides theme, kind of story, title and ending of the next films
@@ -13,11 +13,12 @@ name: Kirdaar videos
 # To pause it, press "Disable workflow" on its page. If a run fails, GitHub sends an email.
 on:
   schedule:
-    # Google's free daily amounts start again at 8:00. GitHub starts such jobs hours late or not at all, so it is asked
-    # three times; once the work of a day is done (told/done.json) the later ones stop at once.
-    - cron: '7 8,10,12 * * *'
-    # Films come out at 14:00. GitHub starts such jobs up to some hours late, so it is asked every hour; one look takes 15 seconds.
-    - cron: '23 14-22 * * *'
+    # Films are made at night (9 pm to 9 am in Qatar) and come out at 6:00 UTC, 9 am in Qatar. GitHub starts such jobs
+    # five to eight hours late and leaves most of them out, so it is asked every half hour from 12:00 UTC on;
+    # once the work of a day is done (told/done.json) the later ones stop at once.
+    - cron: '7,37 0-1,12-23 * * *'
+    # After films have come out, the app's list is brought up to date; one look takes 15 seconds.
+    - cron: '23,53 6-14 * * *'
   workflow_dispatch:
     inputs:
       part:
@@ -30,7 +31,7 @@ permissions:
 
 jobs:
   due:
-    if: github.event.schedule != '23 14-22 * * *' && inputs.part != 'only the app list'
+    if: github.event.schedule != '23,53 6-14 * * *' && inputs.part != 'only the app list'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
