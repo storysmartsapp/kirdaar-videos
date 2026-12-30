@@ -56,7 +56,10 @@ const alike = (a, b) => { const v = Math.max(near(plain(a), plain(b)), near(soun
 // The voice sometimes says its own notes aloud. "Long pause" was heard in the first Urdu films (27 December 2026), so
 // it is looked for in all four alphabets, and a recording that has it is never used.
 const NOTES = /\blong\W*pau[sz]|\bpau[sz]e\b|notes for the actor|speak only|not spoken|director.?s notes|\btranscript\b|\bbrackets?\b|completely silent|correct pronunciation|بریکٹ|بریکیٹ|براکيت|براكيت|ब्रैकेट|ब्रेकेट|(لانگ|لونگ|لونج|لونغ|لونق|لونك|لون)\s*(پ|ب)\S{0,4}(ز|س|ض)|(लॉ|लो|लौ|ला|लां)(न्|ं|ॉन्)?ग?\s*प(ॉ|ौ|ो|ा|ाउ|ॉउ)[ज़सज]/iu;
-const stray = (heard, text = '') => NOTES.test(String(heard).normalize('NFC')) && !NOTES.test(String(text).normalize('NFC'));
+// "Happy." and "Calm." were heard between two lines on 30 December 2026: the feeling of a line, said aloud. As a sentence of its own,
+// at the beginning or the end, such a word is a note, unless the line itself has it.
+const MOODS = 'happy|sad|cross|a little scared|surprised|calm|warm|gentle|ہیپی|ہیپّی|हैप्पी|هابي', MOOD = new RegExp(`^\\W*(${MOODS})\\s*[\\].!:)…۔।]|[.!?…۔।\\[(]\\s*(${MOODS})[^\\p{L}]*$|^\\W*(${MOODS})\\W*$`, 'iu');
+const stray = (heard, text = '') => { const h = String(heard).normalize('NFC'), t = String(text).normalize('NFC'), m = MOOD.exec(h); return NOTES.test(h) && !NOTES.test(t) || !!m && !new RegExp(`(^|[^\\p{L}])(${m[1] || m[2] || m[3]})($|[^\\p{L}])`, 'iu').test(t); };
 function whole(a, b) { a = sound(a); b = sound(b); const n = Math.min(6, a.length); return near(a.slice(0, n), b.slice(0, n)) >= 0.5 && near(a.slice(-n), b.slice(-n)) >= 0.5; }
 function near(a, b) {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -72,8 +75,8 @@ const asked = ({ text, voice: [, role], mood }, lang) => `Speak in ${SPOKEN[lang
 const keptAt = (item, lang) => path.join(__dirname, '..', 'output', 'voices', `${require('crypto').createHash('sha1').update((/2\.5-flash/.test(VOICE_MODEL) ? '' : VOICE_MODEL) + item.voice[0] + asked(item, lang)).digest('hex')}.pcm`);
 // The same voices also exist in a smaller model with a free amount of its own. It says what is left of a film
 // when the best one is used up for today, so that a day never passes without a film because of a few lines.
-const SPARE_VOICE = 'gemini-3.8-flash-lite-tts';
-const record = async (text, name, model = VOICE_MODEL) => { const d = (await call(model, { contents: [{ parts: [{ text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: name } } } } }).catch(e => { if (model === SPARE_VOICE || !e.daily) throw e; console.log('   the rest is said by the spare voice model'); return { spare: true }; })); if (d.spare) return record(text, name, SPARE_VOICE); return d.inlineData && Buffer.from(d.inlineData.data, 'base64'); };
+const SPARE_VOICE = 'gemini-3.8-flash-lite-tts'; // it gets the lines without their feelings in brackets, which it might read aloud
+const record = async (text, name, model = VOICE_MODEL) => { const d = (await call(model, { contents: [{ parts: [{ text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: name } } } } }).catch(e => { if (model === SPARE_VOICE || !e.daily) throw e; console.log('   the rest is said by the spare voice model'); return { spare: true }; })); if (d.spare) return record(text.replace(/^\[[^\]\n]*\] /gm, ''), name, SPARE_VOICE); return d.inlineData && Buffer.from(d.inlineData.data, 'base64'); };
 
 // The listener made for this comes first. One film needs up to 400 answers, so when the free amount of one is used up, the next takes over.
 async function listen(models, body) {
@@ -95,7 +98,7 @@ async function hearMany(pcms, lang, models = GENERAL) {
 async function hear(pcm, lang, careful) {
   // Letters of another script say nothing about the voice, only about the listener, so it is asked again.
   const wav = wavOf(pcm), how = HOW[lang], wrong = WRONG[lang]; let said = '';
-  for (let go = 1; go <= 3; go++) { const more = (await listen(careful || go > 1 || lang === 'ur' ? GENERAL : EARS, { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav } }, { text: `Write down everything that is said, from the first second to the last, also when it sounds odd or wrong. ${how} If whole sentences are spoken in another language, such as instructions in English, write them down too, as they are. Only the words.` }] }], generationConfig: { temperature: go === 1 ? 0 : 0.6 } }).catch(e => { if (go === 1) throw e; return null; })); if (!more) break; said = more.text || ''; if (said && (!wrong.test(said) || /pause/i.test(said))) break; }
+  for (let go = 1; go <= 3; go++) { const more = (await listen(careful || go > 1 || lang === 'ur' ? GENERAL : EARS, { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav } }, { text: `Write down everything that is said, from the first second to the last, also when it sounds odd or wrong. ${how} If whole sentences are spoken in another language, such as instructions in English, write them down too, as they are. Only the words.` }] }], generationConfig: { temperature: go === 1 ? 0 : 0.6 } }).catch(e => { if (go === 1) throw e; return null; })); if (!more) break; said = more.text || ''; if (said && (!wrong.test(said) || /pause/i.test(said) || stray(said))) break; }
   return said.trim();
 }
 
@@ -124,6 +127,25 @@ function fit(heard, lines) {
 // The voice once read its own instructions aloud before the line. Nobody needs that long for so few words.
 const loudFor = pcm => { const a = new Int16Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + (pcm.length & ~1))); let loud = 0; for (let i = 0; i + 480 <= a.length; i += 480) { let sum = 0; for (let k = 0; k < 480; k++) sum += a[i + k] ** 2; if (Math.sqrt(sum / 480) > 200) loud++; } return loud * 0.02; }, tooLong = (text, pcm) => loudFor(pcm) > 2.5 + text.length / 6;
 
+// A word that stands alone at the beginning or end of a recording: where could it be cut off? Both parts of every place are given.
+function edges(pcm) {
+  const a = new Int16Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + (pcm.length & ~1))), W = 480, n = Math.floor(a.length / W), loud = Array.from({ length: n }, (_, i) => { let sum = 0; for (let k = 0; k < W; k++) sum += a[i * W + k] ** 2; return Math.sqrt(sum / W) >= 200; }), all = loud.filter(Boolean).length, out = [];
+  for (let i = 0, from = -1, before = 0; i < n; i++) {
+    if (!loud[i]) { if (from < 0) from = i; continue; }
+    if (from > 0 && before && i - from >= 9) { const at = ((from + i) >> 1) * W * 2; if (before <= 60) out.push({ side: 'start', at, rest: pcm.subarray(at), piece: pcm.subarray(0, at), loud: before }); if (all - before <= 60) out.push({ side: 'end', at, rest: pcm.subarray(0, at), piece: pcm.subarray(at), loud: all - before }); }
+    from = -1; before++;
+  }
+  return [...out.filter(v => v.side === 'start').slice(0, 3), ...out.filter(v => v.side === 'end').slice(-3)];
+}
+// Does a piece not belong to its line? Both must be so: the rest alone says the whole line, and the piece is something else than the
+// first or last words of it. A listener likes to fill in what is missing ("little brother" was cut off and still written down), so one
+// answer alone is never enough. A breath or a click, for which nothing is written down, stays.
+function foreign(text, piece, rest, side) {
+  const w = text.split(/\s+/).filter(v => plain(v)), some = k => (side === 'start' ? w.slice(0, k) : w.slice(-k)).join(' '), v = k => near(sound((side === 'start' ? w.slice(k) : w.slice(0, w.length - k)).join(' ')), sound(rest)), full = v(0), p = sound(piece || '');
+  if (piece !== null && (p.length < 2 || w.some((_, i) => i < 6 && near(sound(some(i + 1)), p) >= 0.5))) return false; // null: not listened to yet
+  return full >= 0.8 && [1, 2, 3].filter(k => k < w.length).every(k => v(k) < full);
+}
+
 // The pitch of a voice in Hz. A sleepy child once came out as a grown man.
 function pitch(pcm) {
   const a = new Int16Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + (pcm.length & ~1))), d = new Float32Array(Math.floor(a.length / 3)), W = 400, found = [];
@@ -146,7 +168,24 @@ async function speakAll(items, lang, again = 0) {
   const missing = () => items.filter((v, i) => !fs.existsSync(keptAt(v, lang)) && items.findIndex(q => keptAt(q, lang) === keptAt(v, lang)) === i);
   // The best take so far of every line that is not good enough yet. It is kept, also for tomorrow.
   const note = k => k.replace(/\.pcm$/, '.maybe'), held = v => { const f = note(keptAt(v, lang)); try { return JSON.parse(fs.readFileSync(`${f}.json`, 'utf-8')); } catch (e) { return { score: -1 }; } };
-  const settle = v => { const k = keptAt(v, lang), f = note(k), { score, heard } = held(v); if (score < 0.85) console.log(`   ⚠️ listen to this line (${score.toFixed(2)}): ${v.text}\n      heard: ${heard}`); fs.renameSync(`${f}.pcm`, k); fs.rmSync(`${f}.json`); fs.writeFileSync(k.replace(/\.pcm$/, '.clean'), ''); };
+  const settle = v => { const k = keptAt(v, lang), f = note(k), { score, heard } = held(v); if (score < 0.85) console.log(`   ⚠️ listen to this line (${score.toFixed(2)}): ${v.text}\n      heard: ${heard}`); fs.renameSync(`${f}.pcm`, k); fs.rmSync(edged(k), { force: true }); fs.rmSync(`${f}.json`); fs.writeFileSync(k.replace(/\.pcm$/, '.clean'), ''); };
+  // The feeling of a line ("Happy.") or the first word of the next one ("Look.") once stood behind a pause at the end of a recording.
+  // Both listeners had left it out, so every such lonely word is now found by its sound, and cut off when the line is complete without it.
+  const edged = k => k.replace(/\.pcm$/, '.edge');
+  const trimmed = async () => {
+    const left = [...new Set(items.map(v => keptAt(v, lang)))].filter(k => !fs.existsSync(edged(k))), all = left.flatMap(k => edges(fs.readFileSync(k)).filter(v => v.loud >= 8).map(v => ({ ...v, k }))), text = k => items.find(v => keptAt(v, lang) === k).text;
+    for (let i = 0; i < all.length; i += AT_ONCE) {
+      const some = all.slice(i, i + AT_ONCE), said = await hearMany(some.map(v => v.rest), lang).catch(e => { if (e.stop && !e.daily) throw e; return null; });
+      for (const [j, v] of some.entries()) v.said = said ? said[j] : await hear(v.rest, lang);
+    }
+    // Few are left now. Each of these short pieces is heard all alone: together, their words were given to the wrong ones.
+    await Promise.all(all.filter(v => foreign(text(v.k), null, v.said, v.side)).map(async v => { v.word = await hear(v.piece, lang, true); }));
+    for (const k of left) {
+      const extra = all.filter(v => v.k === k && v.word && foreign(text(k), v.word, v.said, v.side)), start = Math.max(0, ...extra.filter(v => v.side === 'start').map(v => v.at)), pcm = fs.readFileSync(k), end = Math.min(pcm.length, ...extra.filter(v => v.side === 'end').map(v => v.at));
+      if (extra.length && start < end) { fs.writeFileSync(k, pcm.subarray(start, end)); console.log(`   an extra word cut off ${[start && 'before', end < pcm.length && 'after'].filter(Boolean).join(' and ')}: ${text(k)}`); }
+      fs.writeFileSync(edged(k), '');
+    }
+  };
   // What was heard is kept next to the recording: a film that stops halfway does not listen to it all again.
   const hearAll = async (cut, name) => {
     const left = cut.map((_, i) => i).filter(i => !fs.existsSync(name(i)));
@@ -218,12 +257,13 @@ async function speakAll(items, lang, again = 0) {
       const cut = pieces(pcm, g.length * 3), heard = await Promise.all(cut.map(c => hear(c, lang))), at = fit(heard, g.map(v => v.text));
       at.forEach((p, k) => {
         const v = want.find(q => q.text === g[k].text); if (!p || !v) return; const one = Buffer.concat(cut.slice(...p)), i = own.indexOf(v), next = pitch(one);
-        if (next > all[i] && !tooLong(v.text, one) && alike(v.text, heard.slice(...p).join(' ')) >= 0.85) { fs.writeFileSync(keptAt(v, lang), one); all[i] = next; }
+        if (next > all[i] && !tooLong(v.text, one) && alike(v.text, heard.slice(...p).join(' ')) >= 0.85) { fs.writeFileSync(keptAt(v, lang), one); fs.rmSync(edged(keptAt(v, lang)), { force: true }); all[i] = next; }
       });
     } } catch (e) { if (!e.stop) throw e; console.log(`   kept as it is: ${e.message.slice(0, 80)}`); }
     // What is still too deep is lifted to nearly the usual height, at the same speed.
     deep().forEach(v => { const i = own.indexOf(v), k = Math.min(1.5, usual * 0.92 / all[i]); fs.writeFileSync(keptAt(v, lang), lift(fs.readFileSync(keptAt(v, lang)), k)); console.log(`   lifted from ${Math.round(all[i])} to ${Math.round(at(v))} (usually ${Math.round(usual)}): ${v.text}`); });
   }
+  await trimmed();
   return items.map(v => keptAt(v, lang));
 }
 
@@ -446,7 +486,7 @@ function checkFilm(file, least, size = '1920x1080') {
 function doubt(story, lang, wrong = []) {
   for (const l of story.lines) { const k = keptAt({ text: l[lang], voice: voiceFor(story, l.who), mood: FEEL[String((l.on || {})[l.who]).split(' ')[1]] }, lang); for (const f of [k.replace(/\.pcm$/, '.sure'), ...(wrong.includes(l[lang]) ? [k] : [])]) fs.rmSync(f, { force: true }); }
 }
-module.exports = { once, CARDS: [BYE, MORE, APP, FORYOU], doubt, stray, script, noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor };
+module.exports = { once, CARDS: [BYE, MORE, APP, FORYOU], doubt, stray, script, noLetters, HOOKS, invitation, INVITE, VOICES, hearMany, sheets, cliff, cutOff, floats, FONTS, pieces, fit, hear, alike, pitch, tooLong, keptAt, makeStory, checkFilm, speakAll, voiceFor, edges, foreign };
 if (require.main === module) {
   const [file, lang = 'ur', outDir = path.join(__dirname, '..', 'output')] = process.argv.slice(2);
   const story = JSON.parse(fs.readFileSync(file, 'utf-8')), base = path.join(outDir, `${story.id}-${lang}`);
