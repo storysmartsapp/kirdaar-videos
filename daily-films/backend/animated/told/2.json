@@ -704,7 +704,14 @@
  ],
  "looked": true,
  "app": "monster",
- "sent": {},
+ "sent": {
+  "ur": {
+   "id": "A9dIfJ5DS1E",
+   "at": "2026-12-31T06:00:00.000Z",
+   "style": "question",
+   "short": "Z2fblep-ZxA"
+  }
+ },
  "back": [
   {
    "lang": "hi",
@@ -734,8 +741,5 @@
    "style": "picture",
    "short": "eUmdT4hDpoE"
   }
- ],
- "failed": [
-  1798449339957
  ]
 }
