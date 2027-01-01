@@ -1,12 +1,32 @@
 {
- "at": "2026-12-31T19:46:15.667Z",
- "subjects": "Viewers click for high-stakes excitement, relatable family routines, creative DIY projects, bedtime comfort, and funny animal antics. Feelings driving engagement are curiosity, fear-tinged suspense, cozy familiarity, holiday cheer, and joyful amusement through nursery songs, moral lessons, and vibrant 3D or 2D animation.",
+ "at": "2027-01-01T08:52:30.781Z",
+ "subjects": "Viewers are drawn by intense curiosity, mystery, suspense, comedic mischief, and warmth. Strong drivers include relatable family dynamics, protective parents, playful animals, magical gadgets, and reassuring faith-based morals that offer comfort, emotional resolution, and playful intrigue for young children.",
  "titles": {
   "ur": "Starts with dramatic mystery, using emojis and moral search terms.",
   "ar": "Puts main character or hook first, adding nursery and bedtime keywords.",
   "hi": "Opens with funny dialogue or family scenarios, highlighting comedy and travel."
  },
  "topics": [
+  {
+   "topic": "Tariq places three smooth river stones inside his left sneaker every single morning",
+   "at": "2027-01-01T08:52:30.781Z"
+  },
+  {
+   "topic": "Maya whispers a secret goodnight wish to the hallway rug before stepping into bed",
+   "at": "2027-01-01T08:52:30.781Z"
+  },
+  {
+   "topic": "A little goat walks backward across the yard whenever the grandfather comes outside",
+   "at": "2027-01-01T08:52:30.781Z"
+  },
+  {
+   "topic": "Samir keeps an empty wooden spoon in his backpack during every family walk",
+   "at": "2027-01-01T08:52:30.781Z"
+  },
+  {
+   "topic": "Laila wears her bright yellow rain boots only when the sun is shining brightly",
+   "at": "2027-01-01T08:52:30.781Z"
+  },
   {
    "topic": "A little boy wears his soft winter earmuffs to the dinner table every single evening",
    "at": "2026-12-31T19:46:15.667Z"
@@ -82,26 +102,6 @@
   {
    "topic": "A quiet street cat carries a single yellow leaf onto the front doorstep every sunny afternoon",
    "at": "2026-12-28T08:47:55.255Z"
-  },
-  {
-   "topic": "A young girl wears bright swimming goggles every evening while helping her mother slice onions",
-   "at": "2026-12-28T08:47:55.255Z"
-  },
-  {
-   "topic": "Two siblings keep an open umbrella upside down in the middle of their dry, sunny courtyard",
-   "at": "2026-12-28T08:47:55.255Z"
-  },
-  {
-   "topic": "A grandfather always draws a tiny smiley face on the bottom of every school lunch bag",
-   "at": "2026-12-28T08:47:55.255Z"
-  },
-  {
-   "topic": "A little boy wears two different colored socks every single day to keep his feet happy",
-   "at": "2026-12-27T19:17:39.559Z"
-  },
-  {
-   "topic": "A girl brings a clean dry yellow leaf to dinner every evening without saying a word",
-   "at": "2026-12-27T19:17:39.559Z"
   }
  ],
  "seen": {
@@ -109,126 +109,150 @@
    {
     "title": "Lahore Zoo Mein Bear Ka Khofnak Peecha! 🐻😱 | Islamic Story for Kids in Urdu",
     "kids": true,
-    "views": 112298,
-    "perDay": 79822,
+    "views": 118205,
+    "perDay": 60529,
     "long": 427,
-    "fans": 892
+    "fans": 901
    },
    {
-    "title": "Bismillah or shaitaan | اللہ کی حفاظت| Hamza Aur Haniya | Islamic Moral Story | Noor-e-Islam Cartoon",
+    "title": "Shero Ka Shararati Beta | Shero Ki Family Ka Funny Adventure| Urdu Cartoon Story",
     "kids": true,
-    "views": 394712,
-    "perDay": 34673,
-    "long": 491,
-    "fans": 6600
+    "views": 1048091,
+    "perDay": 46321,
+    "long": 325,
+    "fans": 1480
    },
    {
-    "title": "Andhere Jungle Mein Phans Gaye! 😱 | Allah Ne Kaise Madad Ki? | Urdu 3D Cartoon Story",
+    "title": "​Peer Baba Ya Shaitaan? | Allah Pe Bharosa | Urdu Moral Story #Shorts #ytshorts",
     "kids": true,
-    "views": 186608,
-    "perDay": 25383,
-    "long": 224,
-    "fans": 1250
-   },
-   {
-    "title": " Bunty Ki Zoo Adventure | Funny Animal Moments | Urdu Hindi Moral Cartoon Story",
-    "kids": true,
-    "views": 212382,
-    "perDay": 25077,
-    "long": 560,
-    "fans": 466
-   },
-   {
-    "title": "❤️ ایک باپ کا خواب جس نے پورے گاؤں کے بچوں کی زندگی بدل دی! | سبق آموز کہانی | Urdu Moral Story",
-    "kids": true,
-    "views": 119601,
-    "perDay": 21950,
-    "long": 179,
-    "fans": 7010
+    "views": 73864,
+    "perDay": 9512,
+    "long": 115,
+    "fans": 510
    },
    {
     "title": "Allah Say Dosti 🌙 | اللہ پر بھروسہ | Islamic Moral Story for Kids",
     "kids": true,
-    "views": 195336,
-    "perDay": 6680,
+    "views": 198085,
+    "perDay": 6650,
     "long": 358,
-    "fans": 2660
-   }
-  ],
-  "hi": [
-   {
-    "title": "चार बच्चों का अनोखा जुगाड़! 😍 | बनाया अपना छोटा सा हवाई जहाज़ | Hindi Animation",
-    "kids": true,
-    "views": 1710794,
-    "perDay": 103291,
-    "long": 327,
-    "fans": 17300
+    "fans": 2670
    },
    {
-    "title": "बच्चों ने मम्मी को दिया बड़ा सरप्राइज़ ❤️ | छत पर बसाया अपना गाँव | Family Friendly 2D Animation",
+    "title": " Aadhi Raat Ko Darwazay Par Kaun Aaya?!  | Bachay Ghar Mein Akele | Islamic Story | Urdu Cartoon",
     "kids": true,
-    "views": 1852245,
-    "perDay": 90033,
-    "long": 482,
-    "fans": 17300
+    "views": 40303,
+    "perDay": 6929,
+    "long": 345,
+    "fans": 226
    },
    {
-    "title": "जब पूरा परिवार ट्रेन से चला नानी के घर! इस मजेदार कहानी में देखिए बच्चों का शानदार ट्रेन सफर||story",
+    "title": "Bears Ko Moms Se Kaun Bachayega?😭👩‍👦☕- Cute Moments | Cartoon For Kids | @WeBareBearsHindi",
     "kids": true,
-    "views": 2010034,
-    "perDay": 79571,
-    "long": 727,
-    "fans": 17300
+    "views": 513027,
+    "perDay": 42185,
+    "long": 606,
+    "fans": 2530000
    }
   ],
   "en": [
    {
-    "title": "Beauty Salon at Home | Funny Hairstyles, Makeup and Daddy Becomes a Princess | Kids Funny Songs",
+    "title": "Hasbi Rabbi Jallallah Nasheed | 2D Cartoon Story | Allah Par Bharosa | Islamic Kids Video ",
     "kids": true,
-    "views": 110962230,
-    "perDay": 3778708,
-    "long": 129,
-    "fans": 8360000
+    "views": 371898,
+    "perDay": 33073,
+    "long": 259,
+    "fans": 2820
    },
    {
-    "title": "Jinga Lala Hu Hu 😂 Funny Dancing Kids Rhymes | Hindi Nursery Rhymes | Baby Dance Cartoon Song",
+    "title": "Bismillah or shaitaan | اللہ کی حفاظت| Hamza Aur Haniya | Islamic Moral Story | Noor-e-Islam Cartoon",
     "kids": true,
-    "views": 6964522,
-    "perDay": 912050,
-    "long": 273,
-    "fans": 12500
+    "views": 395931,
+    "perDay": 33189,
+    "long": 491,
+    "fans": 6610
    },
    {
-    "title": "బూచోడమ్మా బూచోడ | Boochodu Amma Boochodu | Telugu Kids Rhyme #బూచోడమ్మాబూచోడు #BoochoduAmmaBoochodu",
+    "title": "Laal Aankhon Wala Monster | New Ep 2026 | Kaneez Fatima Cartoon Series | Kids Land",
     "kids": true,
-    "views": 11621968,
-    "perDay": 438423,
-    "long": 123,
-    "fans": 6560
+    "views": 1703590,
+    "perDay": 239284,
+    "long": 392,
+    "fans": 22800000
    },
    {
-    "title": "The Robot Kite Thieves VS Shiva | Full Episode | Shiva Hindi Cartoon",
+    "title": "Usaid Ki Magic Smart Watch | Ghulam Rasool Cartoon Series | Islamic Cartoon | Kids Land",
     "kids": true,
-    "views": 3641957,
-    "perDay": 395040,
-    "long": 1044,
-    "fans": 48000
+    "views": 2087734,
+    "perDay": 129516,
+    "long": 506,
+    "fans": 22800000
    },
    {
-    "title": "ਠੰਡ ਹੈ ਆਈ 🥶| Thand Hai Aayi | Punjabi Kids Song | Winter Fun Song for Kids | Punjabi Nursery Rhymes",
+    "title": "Allah Say Dosti 🌙 | اللہ پر بھروسہ | Islamic Moral Story for Kids",
     "kids": true,
-    "views": 5507375,
-    "perDay": 243748,
-    "long": 123,
-    "fans": 11200
+    "views": 198085,
+    "perDay": 6650,
+    "long": 358,
+    "fans": 2670
    },
    {
-    "title": "Pink and Black | Rainbow Surprise with Magic Wands | Kids Funny Songs",
+    "title": "Omar & Hana 🍦😍🌞 | 120 Minutes Compilation | Islamic Series & Songs For Kids | Omar & Hana English",
     "kids": true,
-    "views": 22570725,
-    "perDay": 926343,
-    "long": 115,
-    "fans": 8360000
+    "views": 250745,
+    "perDay": 19405,
+    "long": 7278,
+    "fans": 4070000
+   }
+  ],
+  "ar": [
+   {
+    "title": "سُرقت خرفاني 🐑😱 | أغنية الخرفان الخمسة والذئب المكار 🐺 | أغاني الأطفالم",
+    "kids": true,
+    "views": 13200789,
+    "perDay": 1024095,
+    "long": 171,
+    "fans": 3780000
+   },
+   {
+    "title": "الذئب والعنزات السبع 🐺 قصة عن الحيلة والذكاء للأطفال | قصص أطفال قبل النوم",
+    "kids": true,
+    "views": 407671,
+    "perDay": 73581,
+    "long": 655,
+    "fans": 3010
+   },
+   {
+    "title": "دق الباب 🚪 في منزل أنثى السنجاب | أمهات الحيوانات وصغارها 🐄🐐🐎🐪 | أغاني الأطفال",
+    "kids": true,
+    "views": 9826909,
+    "perDay": 340024,
+    "long": 127,
+    "fans": 22100000
+   },
+   {
+    "title": "ماشا والدب 🐻👱‍♀️ لماذا ينبغي علينا تعلُّم الآداب الحميدة؟ 😊🌸 كرتون للأطفال",
+    "kids": true,
+    "views": 5215923,
+    "perDay": 325260,
+    "long": 2084,
+    "fans": 21500000
+   },
+   {
+    "title": "فلاد ونيكي - مغامرة الهروب من ثلاجة عملاقة للأطفال - قصص مضحكة مع كريس",
+    "kids": true,
+    "views": 7757695,
+    "perDay": 308320,
+    "long": 933,
+    "fans": 11700000
+   },
+   {
+    "title": "🚓 قصص شرطة العائلة | ألغاز الألعاب - مطاردات ومغامرات إنقاذ ممتعة | كرتون للأطفال",
+    "kids": true,
+    "views": 482659,
+    "perDay": 61496,
+    "long": 2701,
+    "fans": 7210000
    }
   ]
  }

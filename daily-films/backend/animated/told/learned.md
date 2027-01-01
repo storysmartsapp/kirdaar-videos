@@ -1,6 +1,6 @@
 # What the system has learned
 
-Written by itself on 2026-12-31. 0 is usual, +1 is twice as many views as usual, -1 half as many.
+Written by itself on 2027-01-01. 0 is usual, +1 is twice as many views as usual, -1 half as many.
 
 ## Usual views of one video
 
@@ -8,7 +8,7 @@ Written by itself on 2026-12-31. 0 is usual, +1 is twice as many views as usual,
 |---|---|---|---|---|
 | Arabic | 1 (12 videos) | 0 (9 videos) | 2.5 (12 videos) | 1 (9 videos) |
 | Hindi | 0 (12 videos) | 0.5 (10 videos) | 0 (12 videos) | 0 (10 videos) |
-| Urdu | 407 (2 videos) | none | 2 (2 videos) | none |
+| Urdu | 409 (2 videos) | none | 2 (2 videos) | none |
 | English | 0 (13 videos) | 0 (10 videos) | 0 (12 videos) | 0 (10 videos) |
 
 ## Themes
