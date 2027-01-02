@@ -1,77 +1,84 @@
-# Kirdaar today, 2027-01-01
+# Kirdaar today, 2027-01-02
 
 Written by itself every day.
 
 ## Is everything all right?
 
 - ✅ Every film of the last days is out as planned.
-- Next film: 2027-01-02, "ہینڈل پر پیلی جراب کیوں بندھی ہے؟ 🧦 بچوں کی سونے کی کہانی | Urdu Kahani for Kids"
+- Next film: 2027-01-03, "दरवाजे के हैंडल पर पीला मोज़ा 🧦 बच्चों की सोने से पहले की कहानी | Kirda | Hindi Kahani for Kid"
 
 ## Numbers
 
-- New views since the last look: 8
+- New views since the last look: 16
 - Watch time: not allowed to read yet (needs a permission of the channel)
 - Language that does best and gets every second film: Urdu
-- Best film of 30 days: "ایان اور چھوٹی لال کار 🚗 بچوں کی سونے کی کہانی", 788 views, a usual one has 0. That is a hit: it gets a second part.
+- Best film of 30 days: "ایان اور چھوٹی لال کار 🚗 بچوں کی سونے کی کہانی", 787 views, a usual one has 1. That is a hit: it gets a second part.
 
 ## The last week
 
 | Video | Language | Out since | Views | New since the last look | Minutes watched (28 days) |
 |---|---|---|---|---|---|
-| جورب أصفر على مقبض الباب 🧦 قصة نوم هادئة للأطفال قبل النوم من كِرْدَا | Arabic | 2027-01-01 | 0 | +0 | - |
+| ہینڈل پر پیلی جراب کیوں بندھی ہے؟ · Urdu Kahani #Shorts | Urdu short | 2027-01-02 | 0 | +0 | - |
+| ہینڈل پر پیلی جراب کیوں بندھی ہے؟ 🧦 بچوں کی سونے کی کہانی · Urdu Kaha | Urdu | 2027-01-02 | 1 | +1 | - |
+| جورب أصفر على مقبض الباب 🧦 قصة نوم هادئة للأطفال قبل النوم من كِرْدَا | Arabic | 2027-01-01 | 1 | +1 | - |
 | لماذا يوجد جورب أصفر على مقبض الباب؟ #Shorts | Arabic short | 2027-01-01 | 0 | +0 | - |
-| لائبریری کی کتاب پر اتنے پتے کیوں لگے ہیں؟ · Urdu Kahani #Shorts | Urdu short | 2026-12-31 | 1 | +1 | - |
-| لائبریری کی کتاب میں چھپے پتے آخر کیوں ہیں؟ 🍃 بچوں کی سونے کی کہانی · | Urdu | 2026-12-31 | 4 | +3 | - |
+| لائبریری کی کتاب پر اتنے پتے کیوں لگے ہیں؟ · Urdu Kahani #Shorts | Urdu short | 2026-12-31 | 1 | +0 | - |
+| لائبریری کی کتاب میں چھپے پتے آخر کیوں ہیں؟ 🍃 بچوں کی سونے کی کہانی · | Urdu | 2026-12-31 | 16 | +12 | - |
 | Bedtime story for kids: How Zayd and Ayaan build a leaf ramp 🚗 | English | 2026-12-30 | 1 | +0 | - |
 | Why is Zayd covering Ayaan's red car? #Shorts | English short | 2026-12-30 | 0 | +0 | - |
 | زید کار کو پتوں سے کیوں ڈھانپ رہا ہے؟ · Urdu Kahani #Shorts | Urdu short | 2026-12-28 | 1 | +0 | - |
-| زید کار کو پتوں میں کیوں لپیٹ رہا ہے؟ 🏎️ بچوں کی سونے کی کہانی · Urdu | Urdu | 2026-12-28 | 30 | +1 | - |
-| Kirdaar: Quran, Kids Learning Games and Bedtime Stories in One Free Ap | English | 2026-12-27 | 0 | +0 | - |
+| زید کار کو پتوں میں کیوں لپیٹ رہا ہے؟ 🏎️ بچوں کی سونے کی کہانی · Urdu | Urdu | 2026-12-28 | 30 | +0 | - |
+| Kirdaar: Quran, Kids Learning Games and Bedtime Stories in One Free Ap | English | 2026-12-27 | 1 | +1 | - |
 | Can Two Brothers Drive One Tiny Car? 🚗 A Bedtime Story for Kids | English | 2026-12-26 | 11 | +0 | - |
 | Can two brothers share one tiny car? #Shorts | English short | 2026-12-26 | 0 | +0 | - |
 | अयान और छोटी लाल कार - बच्चों की प्यारी कहानी 🚗 · Kirdaar Bedtime Sto | Hindi | 2026-12-25 | 28 | +0 | - |
 | अयान की छोटी लाल कार के साथ क्या हुआ? #Shorts | Hindi short | 2026-12-25 | 2 | +0 | - |
-| سر السيارة الحمراء في الكوب الأزرق! #Shorts | Arabic short | 2026-12-24 | 66 | +0 | - |
 
 ## Rising now
 
 | Video | Language | Out since | Views | New since the last look | Minutes watched (28 days) |
 |---|---|---|---|---|---|
-| لائبریری کی کتاب میں چھپے پتے آخر کیوں ہیں؟ 🍃 بچوں کی سونے کی کہانی · | Urdu | 2026-12-31 | 4 | +3 | - |
-| ایان اور چھوٹی لال کار 🚗 بچوں کی سونے کی کہانی | Urdu | 2026-12-23 | 788 | +3 | - |
-| لائبریری کی کتاب پر اتنے پتے کیوں لگے ہیں؟ · Urdu Kahani #Shorts | Urdu short | 2026-12-31 | 1 | +1 | - |
-| زید کار کو پتوں میں کیوں لپیٹ رہا ہے؟ 🏎️ بچوں کی سونے کی کہانی · Urdu | Urdu | 2026-12-28 | 30 | +1 | - |
+| لائبریری کی کتاب میں چھپے پتے آخر کیوں ہیں؟ 🍃 بچوں کی سونے کی کہانی · | Urdu | 2026-12-31 | 16 | +12 | - |
+| ہینڈل پر پیلی جراب کیوں بندھی ہے؟ 🧦 بچوں کی سونے کی کہانی · Urdu Kaha | Urdu | 2027-01-02 | 1 | +1 | - |
+| جورب أصفر على مقبض الباب 🧦 قصة نوم هادئة للأطفال قبل النوم من كِرْدَا | Arabic | 2027-01-01 | 1 | +1 | - |
+| Kirdaar: Quran, Kids Learning Games and Bedtime Stories in One Free Ap | English | 2026-12-27 | 1 | +1 | - |
+| سر النجاح مع الأطفال: درس في المرونة🍋 · قناة كيردار للتربية | Arabic | 2026-12-06 | 7 | +1 | - |
 
 ## What people watch now
 
-Viewers are drawn by intense curiosity, mystery, suspense, comedic mischief, and warmth. Strong drivers include relatable family dynamics, protective parents, playful animals, magical gadgets, and reassuring faith-based morals that offer comfort, emotional resolution, and playful intrigue for young children.
+High-performing titles trigger clicks using mild danger, curious predicaments, beloved animals, and bedtime comfort. Audiences seek urgency, moral values, cozy weather, and comic relief, balanced by familiar folklore and reassuring family resolutions.
 
 **Urdu**
-- Lahore Zoo Mein Bear Ka Khofnak Peecha! 🐻😱 | Islamic Story for Kids in Urdu (60529 views a day)
-- Shero Ka Shararati Beta | Shero Ki Family Ka Funny Adventure| Urdu Cartoon Story (46321 views a day)
-- ​Peer Baba Ya Shaitaan? | Allah Pe Bharosa | Urdu Moral Story #Shorts #ytshorts (9512 views a day)
-- Allah Say Dosti 🌙 | اللہ پر بھروسہ | Islamic Moral Story for Kids (6650 views a day)
--  Aadhi Raat Ko Darwazay Par Kaun Aaya?!  | Bachay Ghar Mein Akele | Islamic Story | Urdu Cartoon (6929 views a day)
-- Bears Ko Moms Se Kaun Bachayega?😭👩‍👦☕- Cute Moments | Cartoon For Kids | @WeBareBearsHindi (42185 views a day)
-
-**English**
-- Hasbi Rabbi Jallallah Nasheed | 2D Cartoon Story | Allah Par Bharosa | Islamic Kids Video  (33073 views a day)
-- Bismillah or shaitaan | اللہ کی حفاظت| Hamza Aur Haniya | Islamic Moral Story | Noor-e-Islam Cartoon (33189 views a day)
-- Laal Aankhon Wala Monster | New Ep 2026 | Kaneez Fatima Cartoon Series | Kids Land (239284 views a day)
-- Usaid Ki Magic Smart Watch | Ghulam Rasool Cartoon Series | Islamic Cartoon | Kids Land (129516 views a day)
-- Allah Say Dosti 🌙 | اللہ پر بھروسہ | Islamic Moral Story for Kids (6650 views a day)
-- Omar & Hana 🍦😍🌞 | 120 Minutes Compilation | Islamic Series & Songs For Kids | Omar & Hana English (19405 views a day)
+- Lahore Zoo Mein Bear Ka Khofnak Peecha! 🐻😱 | Islamic Story for Kids in Urdu (41860 views a day)
+-  Bunty Ki Zoo Adventure | Funny Animal Moments | Urdu Hindi Moral Cartoon Story (21511 views a day)
+- Andhere Jungle Mein Phans Gaye! 😱 | Allah Ne Kaise Madad Ki? | Urdu 3D Cartoon Story (21061 views a day)
+- Ek Kauwa Pyasa Tha, एक कौवा प्यासा था, Hindi Kahani for Kids (103912 views a day)
+- Christmas Fun At Chocolate Factory | Santa Claus | Cartoon Videos | Hindi Kahani | PunToon Kids (23338 views a day)
+- Jhoot Ki Saza | Punishment for Lying | Urdu Moral Story for Kids |  (3530 views a day)
 
 **Arabic**
-- سُرقت خرفاني 🐑😱 | أغنية الخرفان الخمسة والذئب المكار 🐺 | أغاني الأطفالم (1024095 views a day)
-- الذئب والعنزات السبع 🐺 قصة عن الحيلة والذكاء للأطفال | قصص أطفال قبل النوم (73581 views a day)
-- دق الباب 🚪 في منزل أنثى السنجاب | أمهات الحيوانات وصغارها 🐄🐐🐎🐪 | أغاني الأطفال (340024 views a day)
-- ماشا والدب 🐻👱‍♀️ لماذا ينبغي علينا تعلُّم الآداب الحميدة؟ 😊🌸 كرتون للأطفال (325260 views a day)
-- فلاد ونيكي - مغامرة الهروب من ثلاجة عملاقة للأطفال - قصص مضحكة مع كريس (308320 views a day)
-- 🚓 قصص شرطة العائلة | ألغاز الألعاب - مطاردات ومغامرات إنقاذ ممتعة | كرتون للأطفال (61496 views a day)
+- قصة الأطفال ذوي الشعر الذهبي ورابونزل 😱✨ (192954 views a day)
+- قصة أطفال: ريم ومدينة السحاب | مغامرة مشوقة عن الثقة بالنفس #sho (96269 views a day)
+- القمر يأخذ الأطفال الذين لا ينامون 🌕 | قصة قبل النوم (101966 views a day)
+- الذئب والعنزات السبع 🐺 قصة عن الحيلة والذكاء للأطفال | قصص أطفال قبل النوم (63397 views a day)
+- لوليا فتاة الجبال | مغامرة مع الذئب | قصص للاطفال  | حرف اللام (56508 views a day)
+- 🐺 الذئب الماكر والخراف الثلاثة | قصة أطفال مشوقة قبل النوم | اسمع كلام ماما! #shorts #قصص (27644 views a day)
+
+**Hindi**
+- The Robot Kite Thieves VS Shiva | Full Episode | Shiva Hindi Cartoon (385832 views a day)
+- सांता छत पर कैसे फंस गए? 😱🎅 #shorts #christmas (140194 views a day)
+- चिड़िया के चार नन्हें बच्चे | chidiya wala kahani | Barish me Maa chidiya ghar |Komal chidiya kahani (90419 views a day)
+- ठंड में चिड़िया का इग्लू का घर | Chidiya Wala Cartoon | Hindi Kahani (39248 views a day)
+- मेहनती लड़की और चतुर गधा | गरीब लड़की की किस्मत | Kahani | Hindi Kahani | Moral Stories (45012 views a day)
+- hindi cartoon story|90s cartoon story|family comedy cartoon|hindi kahani  (29406 views a day)
 
 ## Our own topics from that, waiting
 
+- A little girl puts three dry pumpkin seeds inside her right sneaker before walking outside
+- Two young brothers quietly take turns whispering into a cold metal soup ladle every morning
+- A stray street kitten persistently carries a dry brown leaf onto the same sunny welcome mat
+- A boy carefully places a folded paper handkerchief under his pillow before leaving for nursery
+- A mother insists on keeping a painted wooden spoon inside her cloth shopping bag all day
 - Tariq places three smooth river stones inside his left sneaker every single morning
 - Maya whispers a secret goodnight wish to the hallway rug before stepping into bed
 - A little goat walks backward across the yard whenever the grandfather comes outside
@@ -91,8 +98,3 @@ Viewers are drawn by intense curiosity, mystery, suspense, comedic mischief, and
 - Zayd carries a tiny wooden spoon in his coat pocket whenever he walks to the park
 - Ammi places a bright red apple on the hallway rug every time it starts to rain
 - A little cat sits on the breakfast table only when grandfather reads his morning paper
-- Ayaan whispers a secret joke into his winter shoes before putting them on each morning
-- Zayd tiptoes into the kitchen every evening to leave two dry leaves under Ammi’s teacup
-- A little boy puts two mismatched socks on the mailbox every morning before the postman arrives
-- Grandpa quietly hums a lullaby whenever he taps the lid of his empty metal biscuit tin
-- A quiet street cat carries a single yellow leaf onto the front doorstep every sunny afternoon

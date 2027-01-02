@@ -1,0 +1,656 @@
+{
+ "n": 6,
+ "topic": "being the new child",
+ "turn": 20822,
+ "title": {
+  "en": "The Leaf Tail on the Wind",
+  "ur": "ہوا میں پتوں کی دم"
+ },
+ "hook": {
+  "en": "Why bury a paper kite under heavy leaves?",
+  "ur": "کاغذ کی پتنگ کو بھاری پتوں کے نیچے کیوں دبانا؟"
+ },
+ "lesson": {
+  "en": "Different needs can balance each other when joined.",
+  "ur": "جب مختلف ضرورتیں مل جائیں تو ایک دوسرے میں توازن پیدا کر دیتی ہیں۔"
+ },
+ "cast": {
+  "tariq": {
+   "kind": "boy",
+   "top": "#3FA66B",
+   "skin": "#D99A6C"
+  },
+  "baba": {
+   "kind": "father",
+   "top": "#4A6984",
+   "skin": "#D99A6C"
+  },
+  "hana": {
+   "kind": "girl",
+   "top": "#E27D60",
+   "skin": "#D99A6C"
+  }
+ },
+ "lines": [
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "hold calm",
+    "baba": "stand calm"
+   },
+   "prop": [
+    "kite@tariq"
+   ],
+   "en": "I promise I will keep the new paper kite safe, Baba.",
+   "ur": "بابا، میں وعدہ کرتا ہوں کہ اس نئی کاغذی پتنگ کو سنبھال کر رکھوں گا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "baba",
+   "on": {
+    "tariq": "hold calm",
+    "baba": "hold calm"
+   },
+   "prop": [
+    "kite@tariq",
+    "cup@baba"
+   ],
+   "en": "The courtyard wind is strong today, Tariq. Keep the paper pinned flat.",
+   "ur": "طارق، آج صحن میں ہوا تیز ہے۔ اس کاغذ کو سیدھا دبائے رکھنا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "look calm",
+    "baba": "stand calm"
+   },
+   "prop": [
+    "kite@tariq"
+   ],
+   "en": "I will cover it so the sudden gusts cannot snap its thin ribs.",
+   "ur": "میں اسے ڈھانپ دوں گا تاکہ ہوا کے تیز جھونکے اس کی پتلی تیلیوں کو توڑ نہ سکیں۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "walk calm",
+    "baba": "wave calm"
+   },
+   "prop": [
+    "kite@tariq"
+   ],
+   "en": "Tariq walked with his bright paper kite toward the garden trees to find broad leaves.",
+   "ur": "طارق اپنی چمکدار کاغذی پتنگ لے کر باغ میں چوڑے پتے ڈھونڈنے کے لیے درختوں کی طرف گیا۔"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "look surprised"
+   },
+   "prop": [
+    "kite@tariq",
+    "leaves@ground"
+   ],
+   "en": "Under the tall trees lay broad, brown leaves, heavy and thick.",
+   "ur": "اونچے درختوں کے نیچے چوڑے، بھورے پتے پڑے تھے جو بھاری اور موٹے تھے۔"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "hold happy"
+   },
+   "prop": [
+    "kite@tariq",
+    "leaves@tariq"
+   ],
+   "en": "Four wide leaves. These will hold my kite flat against the ground.",
+   "ur": "چار چوڑے پتے۔ یہ میری پتنگ کو زمین پر سیدھا رکھیں گے۔"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "walk calm",
+    "baba": "sit calm"
+   },
+   "prop": [
+    "kite@tariq",
+    "cup@baba",
+    "leaves@tariq"
+   ],
+   "en": "Baba sat on the courtyard bench sipping tea as Tariq gathered the heaviest leaves from the grass.",
+   "ur": "بابا صحن کے بنچ پر بیٹھے چائے پی رہے تھے جب طارق گھاس سے سب سے بھاری پتے چن رہا تھا۔"
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "walk calm",
+    "baba": "stand calm"
+   },
+   "prop": [
+    "leaves@tariq"
+   ],
+   "en": "Tariq carried the heavy brown leaves back to the wide courtyard.",
+   "ur": "طارق وہ بھاری بھورے پتے اٹھا کر واپس کھلے صحن میں لے آیا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "sit calm",
+    "baba": "sit calm"
+   },
+   "prop": [
+    "kite@tariq",
+    "leaves@baba"
+   ],
+   "en": "In the breezy courtyard, Tariq set his diamond kite flat and weighed each corner down with a leaf.",
+   "ur": "ہوا دار صحن میں، طارق نے اپنی ہیرے کی شکل کی پتنگ کو سیدھا رکھا اور ہر کونے پر ایک پتا رکھ کر وزن ڈال دیا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "sit calm",
+    "hana": "walk calm"
+   },
+   "prop": [
+    "kite@ground",
+    "leaves@ground"
+   ],
+   "en": "A new girl from next door, Hana, stepped into the sunny courtyard.",
+   "ur": "پڑوس سے ایک نئی لڑکی، حنا، دھوپ سے بھرے صحن میں آئی۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "hana",
+   "on": {
+    "tariq": "sit surprised",
+    "hana": "point angry"
+   },
+   "prop": [
+    "kite@ground",
+    "leaves@ground"
+   ],
+   "en": "Hello! I am Hana. Why are you burying that paper kite under broad leaves?",
+   "ur": "سلام! میں حنا ہوں۔ تم اس کاغذی پتنگ کو چوڑے پتوں کے نیچے کیوں دبا رہے ہو؟"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "hold calm",
+    "hana": "stand angry"
+   },
+   "prop": [
+    "kite@ground",
+    "leaves@tariq"
+   ],
+   "en": "I am Tariq. My father says strong winds break light kites, so I am pinning it.",
+   "ur": "میں طارق ہوں۔ میرے بابا کہتے ہیں کہ تیز ہوا ہلکی پتنگوں کو توڑ دیتی ہے، اس لیے میں اسے دبا رہا ہوں۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "hana",
+   "on": {
+    "tariq": "sit calm",
+    "hana": "walk angry"
+   },
+   "prop": [
+    "leaves@tariq"
+   ],
+   "en": "Those wide leaves are flyer leaves! If you fling them, they spin in the wind.",
+   "ur": "یہ چوڑے پتے تو اڑنے والے پتے ہیں! اگر تم انہیں پھینکو تو یہ ہوا میں چکر کھاتے ہیں۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "point angry",
+    "hana": "stand angry"
+   },
+   "prop": [
+    "kite@sky",
+    "leaves@tariq"
+   ],
+   "en": "They are weights today. Sudden gusts will ruin a paper kite without weights.",
+   "ur": "آج یہ وزن کا کام دے رہے ہیں۔ وزن کے بغیر ہوا کے اچانک جھونکے کاغذی پتنگ کو خراب کر دیں گے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "hana",
+   "on": {
+    "tariq": "sit angry",
+    "hana": "stand angry"
+   },
+   "prop": [
+    "leaves@tariq"
+   ],
+   "en": "A flying toy trapped under garden leaves cannot fly at all!",
+   "ur": "باغ کے پتوں کے نیچے پھنسا ہوا اڑنے والا کھلونا بالکل بھی نہیں اڑ سکتا!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "hold angry",
+    "hana": "stand angry"
+   },
+   "prop": [
+    "kite@ground",
+    "leaves@tariq"
+   ],
+   "en": "It cannot break if it stays still under these leaves!",
+   "ur": "اگر یہ ان پتوں کے نیچے چپ چاپ پڑی رہے تو ٹوٹ نہیں سکتی!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "hana",
+   "on": {
+    "tariq": "sit surprised",
+    "hana": "hold angry"
+   },
+   "prop": [
+    "leaves@hana"
+   ],
+   "en": "Give me two leaves! You cannot keep every leaf for paper weights.",
+   "ur": "مجھے دو پتے دو! تم سارے پتے پتنگ کو دبانے کے لیے نہیں رکھ سکتے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "sit angry",
+    "hana": "walk happy"
+   },
+   "prop": [
+    "kite@ground",
+    "leaves@hana"
+   ],
+   "en": "Hana snatched two wide brown leaves and stepped away across the courtyard grass.",
+   "ur": "حنا نے دو چوڑے بھورے پتے چھینے اور صحن کی گھاس پر آگے بڑھ گئی۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "hold calm"
+   },
+   "prop": [
+    "leaves@tariq"
+   ],
+   "en": "Take them. My kite will stay safe under the rest.",
+   "ur": "لے لو۔ میری پتنگ باقی پتوں کے نیچے محفوظ رہے گی۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "hana": "jump happy"
+   },
+   "prop": [
+    "leaves@hana"
+   ],
+   "en": "Whoosh! Hana threw her two leaves high into the bright sky.",
+   "ur": "شُوں! حنا نے اپنے دو پتے چمکتے ہوئے آسمان میں اونچے اچھال دیے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "hana": "look surprised"
+   },
+   "prop": [],
+   "en": "The wind caught the leaves, flipped them sideways, and dropped them to the ground.",
+   "ur": "ہوا نے پتوں کو پکڑا، انہیں دائیں بائیں موڑا اور زمین پر گرا دیا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "hana",
+   "on": {
+    "hana": "look sad"
+   },
+   "prop": [],
+   "en": "They flew for two seconds! Then they just fell.",
+   "ur": "وہ دو سیکنڈ کے لیے اڑے! اور پھر بس گر گئے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "hana": "sit sad"
+   },
+   "prop": [],
+   "en": "Hana sat on the courtyard grass, watching the empty sky alone.",
+   "ur": "حنا صحن کی گھاس پر بیٹھ گئی اور اکیلی خالی آسمان کو دیکھنے لگی۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "sit calm"
+   },
+   "prop": [
+    "kite@sky",
+    "leaves@ground"
+   ],
+   "en": "Tariq sat by his paper kite. Not a single corner moved.",
+   "ur": "طارق اپنی کاغذی پتنگ کے پاس بیٹھ گیا۔ ایک کونہ بھی نہیں ہلا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "think sad"
+   },
+   "prop": [
+    "kite@ground",
+    "leaves@ground"
+   ],
+   "en": "It is safe. No rips at all.",
+   "ur": "یہ محفوظ ہے۔ بالکل بھی نہیں پھٹی۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "look sad"
+   },
+   "prop": [
+    "kite@sky"
+   ],
+   "en": "But the kite lay flat and silent like a plain sheet of wrapping paper.",
+   "ur": "لیکن پتنگ لپیٹنے والے سادے کاغذ کی طرح خاموش اور سیدھی پڑی رہی۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "think sad"
+   },
+   "prop": [
+    "kite@sky"
+   ],
+   "en": "A pinned kite has no life. It is just paper sitting on stone.",
+   "ur": "دبی ہوئی پتنگ میں کوئی جان نہیں ہوتی۔ وہ تو بس پتھر پر رکھا ایک کاغذ ہے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "look calm",
+    "hana": "sit sad"
+   },
+   "prop": [],
+   "en": "Across the courtyard, Hana watched a cloud drift across the sky.",
+   "ur": "صحن کے دوسرے کونے میں، حنا آسمان پر بادل کو تیرتے ہوئے دیکھ رہی تھی۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "hana",
+   "on": {
+    "tariq": "look calm",
+    "hana": "think sad"
+   },
+   "prop": [],
+   "en": "Leaves with no strings just blow away instantly.",
+   "ur": "دھاگے کے بغیر پتے فوراً ہی اڑ جاتے ہیں۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "wave calm",
+    "hana": "look surprised"
+   },
+   "prop": [
+    "kite@sky"
+   ],
+   "en": "Hana! Look down at the bottom of the soft cotton string!",
+   "ur": "حنا! نرم سوتی دھاگے کے نچلے سرے پر دیکھو!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "hana",
+   "on": {
+    "tariq": "hold calm",
+    "hana": "walk calm"
+   },
+   "prop": [
+    "kite@sky"
+   ],
+   "en": "Four small loops tied in the thread.",
+   "ur": "دھاگے میں چار چھوٹے حلقے بندھے ہوئے تھے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "point calm",
+    "hana": "look calm"
+   },
+   "prop": [
+    "kite@tariq"
+   ],
+   "en": "Baba said a kite needs balance on its tail so it does not spin.",
+   "ur": "بابا نے کہا تھا کہ پتنگ کی دم پر توازن ہونا چاہیے تاکہ وہ چکر نہ کھائے۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "hana",
+   "on": {
+    "tariq": "look surprised",
+    "hana": "point happy"
+   },
+   "prop": [
+    "kite@sky",
+    "leaves@tariq"
+   ],
+   "en": "The leaf stems! We can slide one leaf stem into each soft loop!",
+   "ur": "پتوں کی ڈنڈیاں! ہم پتوں کی ڈنڈیوں کو نرم حلقوں میں پرو سکتے ہیں!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "tariq",
+   "on": {
+    "tariq": "hold happy",
+    "hana": "hold happy"
+   },
+   "prop": [
+    "kite@sky",
+    "leaves@hana"
+   ],
+   "en": "Then the leaves give weight to the tail, and the kite stays steady!",
+   "ur": "پھر پتے دم کو وزن دیں گے اور پتنگ سیدھی رہے گی!"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "hold happy",
+    "hana": "hold happy"
+   },
+   "prop": [
+    "kite@sky",
+    "leaves@hana"
+   ],
+   "en": "Hana slotted each thick leaf stem through a cotton loop, pulling the thread snug.",
+   "ur": "حنا نے ہر موٹی ڈنڈی کو سوتی حلقے میں ڈالا اور دھاگے کو کس دیا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "stand happy",
+    "hana": "jump happy"
+   },
+   "prop": [
+    "kite@sky",
+    "leaves@sky"
+   ],
+   "en": "Together they lifted the paper kite toward the rushing courtyard wind.",
+   "ur": "دونوں نے مل کر کاغذی پتنگ کو صحن کی تیز ہوا کی طرف اٹھایا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "day",
+   "who": "narrator",
+   "on": {
+    "tariq": "stand happy",
+    "hana": "jump happy"
+   },
+   "prop": [
+    "kite@sky",
+    "leaves@sky"
+   ],
+   "en": "Flutter! The kite surged into the air, its leaf tail dancing in balance!",
+   "ur": "فر فر! پتنگ ہوا میں لہرائی اور اس کی پتوں والی دم توازن کے ساتھ ناچنے لگی!"
+  },
+  {
+   "place": "courtyard",
+   "time": "evening",
+   "who": "hana",
+   "on": {
+    "tariq": "hold happy",
+    "hana": "look happy"
+   },
+   "prop": [
+    "kite@tariq"
+   ],
+   "en": "Look how high they climb! The heavy leaves keep it from flipping over!",
+   "ur": "دیکھو وہ کتنی اونچی جا رہی ہے! بھاری پتے اسے الٹنے نہیں دیتے!"
+  },
+  {
+   "place": "courtyard",
+   "time": "evening",
+   "who": "tariq",
+   "on": {
+    "tariq": "hold calm",
+    "hana": "wave calm"
+   },
+   "prop": [
+    "kite@tariq"
+   ],
+   "en": "The soft cotton string feels steady in my hands. It does not shake.",
+   "ur": "میرے ہاتھوں میں نرم سوتی دھاگہ مضبوط محسوس ہو رہا ہے۔ یہ ہل نہیں رہا۔"
+  },
+  {
+   "place": "courtyard",
+   "time": "evening",
+   "who": "narrator",
+   "on": {
+    "tariq": "stand calm",
+    "hana": "stand happy"
+   },
+   "prop": [
+    "kite@sky"
+   ],
+   "en": "The brown leaves balanced the kite as it danced against the golden evening sky.",
+   "ur": "بھورے پتوں نے پتنگ کو توازن دیا اور وہ شام کے سنہرے آسمان میں ناچنے لگی۔"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "narrator",
+   "on": {
+    "tariq": "walk calm"
+   },
+   "prop": [
+    "kite@tariq"
+   ],
+   "en": "Inside his bedroom, Tariq leaned the kite frame gently against the wall.",
+   "ur": "اپنے کمرے میں، طارق نے پتنگ کو آرام سے دیوار کے ساتھ ٹکا کر رکھ دیا۔"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "narrator",
+   "on": {
+    "tariq": "stand calm"
+   },
+   "prop": [
+    "kite@tariq"
+   ],
+   "en": "The broad brown leaves hung quiet along the soft cotton tail.",
+   "ur": "چوڑے بھورے پتے نرم سوتی دم پر خاموشی سے لٹک رہے تھے۔"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "tariq",
+   "on": {
+    "tariq": "look happy"
+   },
+   "prop": [
+    "kite@tariq"
+   ],
+   "en": "The leaf tail held the whole sky, Baba.",
+   "ur": "پتوں کی دم نے پورے آسمان کو تھام رکھا تھا، بابا۔"
+  },
+  {
+   "place": "bedroom",
+   "time": "night",
+   "who": "tariq",
+   "on": {
+    "tariq": "sleep calm"
+   },
+   "prop": [
+    "kite@tariq"
+   ],
+   "en": "Will the courtyard wind come dance with our kite again tomorrow?",
+   "ur": "کیا صحن کی ہوا کل پھر ہماری پتنگ کے ساتھ ناچنے آئے گی؟"
+  }
+ ],
+ "looked": true,
+ "app": "balloon",
+ "sent": {
+  "ur": {
+   "id": "sUgNGF5Iq8g",
+   "at": "2027-01-04T06:00:00.000Z",
+   "style": "question",
+   "short": "vxLOO3BvThg"
+  }
+ }
+}
